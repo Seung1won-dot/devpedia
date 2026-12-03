@@ -13,6 +13,9 @@ export function Footer({ generatedAt }: { generatedAt: string | null }) {
         </div>
         <ul className="footer__links">
           <li>
+            <a href={toHash({ kind: 'quiz' })}>퀴즈</a>
+          </li>
+          <li>
             <a href={toHash({ kind: 'stats' })}>통계</a>
           </li>
           {REPO_URL && (

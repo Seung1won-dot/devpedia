@@ -52,6 +52,10 @@ export function Header({ route, categories, counts, starredCount, onOpenSearch, 
             <span className="hbtn__label">별표</span>
             {starredCount > 0 && <span className="hbtn__count">{starredCount}</span>}
           </a>
+          <a className="hbtn" href={toHash({ kind: 'quiz' })} aria-current={route.kind === 'quiz' ? 'page' : undefined}>
+            <Icon name="quiz" size={16} />
+            <span className="hbtn__label">퀴즈</span>
+          </a>
           <a className="hbtn" href={toHash({ kind: 'stats' })} aria-current={route.kind === 'stats' ? 'page' : undefined}>
             <Icon name="chart" size={16} />
             <span className="hbtn__label">통계</span>

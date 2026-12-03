@@ -19,6 +19,7 @@ import { CategoryPage } from './pages/CategoryPage'
 import { TermPage } from './pages/TermPage'
 import { StarredPage } from './pages/StarredPage'
 import { StatsPage } from './pages/StatsPage'
+import { QuizPage } from './pages/QuizPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { APP_NAME } from './config'
 import { PAGE } from './lib/motion'
@@ -55,6 +56,8 @@ function titleFor(route: Route, data: ReadyData): string {
       return `별표 · ${APP_NAME}`
     case 'stats':
       return `통계 · ${APP_NAME}`
+    case 'quiz':
+      return `퀴즈 · ${APP_NAME}`
     case 'notFound':
       return `찾을 수 없음 · ${APP_NAME}`
     default:
@@ -191,6 +194,9 @@ export function App() {
         break
       case 'stats':
         page = <StatsPage ctx={ctx} />
+        break
+      case 'quiz':
+        page = !route.code || data.categories.has(route.code) ? <QuizPage ctx={ctx} code={route.code} /> : <NotFoundPage ctx={ctx} what="분야" name={route.code} />
         break
       default:
         page = <NotFoundPage ctx={ctx} what="페이지" name={route.path} />

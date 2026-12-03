@@ -3,7 +3,7 @@ import type { SVGProps } from 'react'
 export type IconName =
   | 'search' | 'x' | 'star' | 'star-filled' | 'sun' | 'moon' | 'monitor' | 'chart'
   | 'link' | 'arrow-left' | 'arrow-right' | 'chevron-right' | 'chevron-left' | 'chevron-down' | 'github' | 'external'
-  | 'book' | 'inbox' | 'grid' | 'clock' | 'check' | 'enter'
+  | 'book' | 'inbox' | 'grid' | 'clock' | 'check' | 'enter' | 'quiz'
 
 const PATHS: Record<IconName, string> = {
   search: 'M11 4a7 7 0 1 0 4.2 12.6l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0 0 11 4zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
@@ -27,6 +27,7 @@ const PATHS: Record<IconName, string> = {
   github: 'M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z',
   external: 'M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14V4zM5 6h6v2H6v10h10v-5h2v7H4V6h1z',
   book: 'M5 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v11.2c.3-.1.7-.2 1-.2h10V5H6zm0 13v1h11v-1H7a1 1 0 0 0-1 0z',
+  quiz: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm-1 10h2v2h-2v-2zm1-8a3 3 0 0 1 3 3c0 1.3-.8 2-1.5 2.5-.4.3-.5.5-.5 1h-2c0-1.4.7-2.1 1.3-2.6.5-.4.7-.6.7-.9a1 1 0 0 0-2 0H9a3 3 0 0 1 3-3z',
   inbox: 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v7h3.5a3.5 3.5 0 0 0 7 0H19V6H5zm0 9v3h14v-3h-2.3a5.5 5.5 0 0 1-9.4 0H5z',
 }
 

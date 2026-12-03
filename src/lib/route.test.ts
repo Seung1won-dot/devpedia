@@ -12,6 +12,9 @@ describe('parseHash', () => {
     expect(parseHash('#/c/network?p=dns')).toEqual({ kind: 'category', code: 'network', preview: 'dns' })
     expect(parseHash('#/starred')).toEqual({ kind: 'starred' })
     expect(parseHash('#/stats')).toEqual({ kind: 'stats' })
+    expect(parseHash('#/quiz')).toEqual({ kind: 'quiz' })
+    expect(parseHash('#/quiz/network')).toEqual({ kind: 'quiz', code: 'network' })
+    expect(parseHash('#/quiz/Bad_Code').kind).toBe('notFound')
   })
 
   it('still reads legacy share links', () => {
@@ -43,6 +46,8 @@ describe('toHash / canonicalHash', () => {
       { kind: 'term', id: 'reverse-proxy' },
       { kind: 'starred' },
       { kind: 'stats' },
+      { kind: 'quiz' },
+      { kind: 'quiz', code: 'infra' },
     ]
     for (const r of routes) expect(parseHash(toHash(r))).toEqual(r)
   })

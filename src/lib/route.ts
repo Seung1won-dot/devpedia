@@ -4,6 +4,7 @@
 //   #/t/<id>        용어
 //   #/starred       별표
 //   #/stats         통계
+//   #/quiz          퀴즈 (선택: #/quiz/<code> 분야 하나만)
 // 예전 주소(#ssh, #/ssh, #c/os, #starred, #stats)도 그대로 읽고, useRoute 가 새 주소로 바꿔 준다(replaceState).
 export type Route =
   | { kind: 'home' }
@@ -11,6 +12,7 @@ export type Route =
   | { kind: 'term'; id: string }
   | { kind: 'starred' }
   | { kind: 'stats' }
+  | { kind: 'quiz'; code?: string }
   | { kind: 'notFound'; path: string }
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -36,6 +38,7 @@ export function parseHash(hash: string): Route {
     const [a] = segs
     if (a === 'starred') return { kind: 'starred' }
     if (a === 'stats') return { kind: 'stats' }
+    if (a === 'quiz') return { kind: 'quiz' }
     if (ID.test(a) && a !== 'c' && a !== 't') return { kind: 'term', id: a } // 예전 공유 링크 #ssh
   }
   if (segs.length === 2) {
@@ -45,6 +48,7 @@ export function parseHash(hash: string): Route {
       return p && ID.test(p) ? { kind: 'category', code: b, preview: p } : { kind: 'category', code: b }
     }
     if (a === 't' && ID.test(b)) return { kind: 'term', id: b }
+    if (a === 'quiz' && SLUG.test(b)) return { kind: 'quiz', code: b }
   }
   return { kind: 'notFound', path: pathPart }
 }
@@ -61,6 +65,8 @@ export function toHash(r: Route): string {
       return '#/starred'
     case 'stats':
       return '#/stats'
+    case 'quiz':
+      return r.code ? `#/quiz/${r.code}` : '#/quiz'
     case 'notFound':
       return `#/${r.path.replace(/^\/+/, '')}`
   }

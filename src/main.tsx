@@ -9,6 +9,7 @@ import './styles/category.css'
 import './styles/home.css'
 import './styles/palette.css'
 import './styles/stats.css'
+import './styles/quiz.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

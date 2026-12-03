@@ -145,6 +145,18 @@ describe('App pages', () => {
     expect(screen.getByRole('link', { name: /리버스 프록시/ })).toBeTruthy()
   })
 
+  it('opens the quiz from the header and reports unknown quiz categories as not found', async () => {
+    render(<App />)
+    await screen.findByRole('heading', { level: 1 })
+    const link = within(screen.getByRole('navigation', { name: '주 메뉴' })).getByRole('link', { name: '퀴즈' })
+    expect(link.getAttribute('href')).toBe('#/quiz')
+    await setHash('#/quiz')
+    expect(await screen.findByRole('heading', { level: 1, name: '용어 퀴즈' })).toBeTruthy()
+    expect(document.title).toMatch(/^퀴즈 · /)
+    await setHash('#/quiz/nope')
+    expect(await screen.findByRole('heading', { level: 1, name: '분야를 찾을 수 없어요' })).toBeTruthy()
+  })
+
   it('shows an empty state on the starred page and lists starred terms', async () => {
     window.location.hash = '#/starred'
     render(<App />)

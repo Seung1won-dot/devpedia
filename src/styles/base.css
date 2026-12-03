@@ -352,7 +352,12 @@ kbd {
 
 .hsearch__text {
   flex: 1;
+  min-width: 0;
   font-size: var(--text-md);
+  /* 헤더 버튼이 늘어 좁은 화면에서 자리가 모자라도 두 줄로 꺾이지 않게 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hsearch__keys {
