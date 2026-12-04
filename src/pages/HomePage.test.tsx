@@ -28,7 +28,7 @@ describe('HomePage', () => {
 
   it('shows the hero, totals, today’s term and one tile per category', async () => {
     render(<App />)
-    expect((await screen.findByRole('heading', { level: 1 })).textContent).toMatch(/10초/)
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toMatch(/순서대로/)
     expect(screen.getByText(/개 용어 ·/).textContent).toMatch(/4개 용어 · 3개 분야/)
     expect(screen.getByRole('heading', { name: '오늘의 용어' })).toBeTruthy()
     const tiles = within(screen.getByRole('region', { name: '분야' })).getAllByRole('link')

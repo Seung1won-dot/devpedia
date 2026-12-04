@@ -9,7 +9,7 @@ export function Footer({ generatedAt }: { generatedAt: string | null }) {
       <div className="footer__inner">
         <div className="footer__brand">
           <span className="brand__mark brand__mark--sm" aria-hidden="true">D</span>
-          <span>{APP_NAME} — 카테고리별 IT 용어 사전</span>
+          <span>{APP_NAME} — 컴공 전공 로드맵과 용어 사전</span>
         </div>
         <ul className="footer__links">
           <li>

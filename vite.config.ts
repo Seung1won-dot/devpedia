@@ -17,7 +17,7 @@ function pagesFallback(basePath: string): Plugin {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Devpedia — IT 용어 사전</title>
+    <title>Devpedia — 컴공 전공 로드맵과 용어 사전</title>
     <script>
       ;(function () {
         var base = ${JSON.stringify(basePath)}
@@ -52,9 +52,9 @@ export default defineConfig({
       registerType: 'prompt', // 새 버전은 UpdatePrompt 가 안내하고 사용자가 새로고침
       includeAssets: ['icon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Devpedia — IT 용어 사전',
+        name: 'Devpedia — 컴공 전공 로드맵과 용어 사전',
         short_name: 'Devpedia',
-        description: '카테고리별 IT 용어 사전 — 한 줄 정의, 비유, 예시, 관련 용어로 10초 안에 이해하기',
+        description: '컴퓨터공학 1~4학년 과목을 단원 순서로 읽고 퀴즈로 확인하는 전공 로드맵과 용어 사전',
         lang: 'ko',
         start_url: './',
         scope: './',

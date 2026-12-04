@@ -176,6 +176,7 @@ export function HomePage({ ctx }: { ctx: PageContext }) {
   const starred = terms.filter((t) => stars.has(t.id))
   const added = useMemo(() => recentlyAdded(terms, 6), [terms])
   const todayCat = today ? data.categories.get(today.category) : undefined
+  const courseCount = data.bundle.curriculum?.courses.length ?? 0
 
   // 첫 화면 인트로 (anime.js): 페인트 전에 숨겨 두고, 글자 하나씩 떠오르게 한다. 세션당 한 번.
   const heroRef = useRef<HTMLElement>(null)
@@ -191,12 +192,12 @@ export function HomePage({ ctx }: { ctx: PageContext }) {
       <section className="hero" ref={heroRef}>
         <div className="container hero__inner">
           <p className="hero__eyebrow" data-intro>
-            IT 용어 사전
+            컴공 전공 로드맵 · 용어 사전
           </p>
           <h1 className="hero__title">
-            <SplitTitle text="모르는 용어를, 10초 안에." accent="10초" />
+            <SplitTitle text="전공 4년을, 순서대로." accent="순서대로" />
           </h1>
-          <p className="hero__lead" data-intro>한 줄 정의 · 비유 · 예시 · 헷갈리기 쉬운 것. 컴공 학부생과 연구실 신입을 위한 용어 사전.</p>
+          <p className="hero__lead" data-intro>1~4학년 과목을 단원 순서로 읽고, 과목 퀴즈로 확인하세요. 카드마다 한 줄 정의 · 비유 · 예시 · 헷갈리기 쉬운 것.</p>
           <button type="button" className="hero__search" onClick={openSearch} aria-haspopup="dialog" data-intro>
             <Icon name="search" size={20} />
             <span className="hero__placeholder">SSH, 리버스 프록시, ㄹㅂㅅ …</span>
@@ -211,6 +212,14 @@ export function HomePage({ ctx }: { ctx: PageContext }) {
           <p className="hero__stats" data-intro>
             <strong>{stats.total}</strong>개 용어 · <strong>{categories.length}</strong>개 분야 · 한글·영문·약어·초성 검색
           </p>
+          {courseCount > 0 && (
+            <p className="hero__actions" data-intro>
+              <a className="btn btn--primary" href={toHash({ kind: 'roadmap' })}>
+                로드맵에서 시작하기 <Icon name="arrow-right" size={16} />
+              </a>
+              <span className="hero__actionsnote">{courseCount}과목 · 읽은 만큼 진도가 쌓여요</span>
+            </p>
+          )}
         </div>
       </section>
 

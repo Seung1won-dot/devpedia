@@ -72,7 +72,7 @@ function titleFor(route: Route, data: ReadyData): string {
     case 'notFound':
       return `찾을 수 없음 · ${APP_NAME}`
     default:
-      return `${APP_NAME} — IT 용어 사전`
+      return `${APP_NAME} — 컴공 전공 로드맵과 용어 사전`
   }
 }
 

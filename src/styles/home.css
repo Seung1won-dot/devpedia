@@ -120,6 +120,19 @@
   font-size: var(--text-sm);
 }
 
+.hero__actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hero__actionsnote {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
 .hero__stats strong {
   color: var(--text-2);
   font-family: var(--font-mono);
