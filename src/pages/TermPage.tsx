@@ -3,6 +3,7 @@ import type { Term } from '../types'
 import type { PageContext } from '../App'
 import { toHash } from '../lib/route'
 import { neighbors } from '../lib/terms'
+import { EMPTY_CURRICULUM, coursesOfTerm, stepInCourse } from '../lib/curriculum'
 import { KIND_LABEL } from '../lib/kind'
 import { REPO_URL } from '../config'
 import { Breadcrumb } from '../components/Breadcrumb'
@@ -24,6 +25,51 @@ function shareUrl(id: string): string {
 }
 
 const COLLAPSED = 6
+
+/** 이 카드가 나오는 과목과, 그 과목 안에서 다음에 읽을 카드 (로드맵을 따라 읽는 흐름) */
+function CourseTrail({ ctx, term }: { ctx: PageContext; term: Term }) {
+  const cur = ctx.data.bundle.curriculum ?? EMPTY_CURRICULUM
+  const found = coursesOfTerm(cur, term.id)
+  if (found.length === 0) return null
+  return (
+    <section className="doc__section trail" aria-labelledby="h-trail">
+      <h2 id="h-trail">로드맵에서</h2>
+      <ul className="trail__list">
+        {found.map(({ course, unit }) => {
+          const step = stepInCourse(course, term.id)
+          const next = step.next ? ctx.data.byId.get(step.next) : undefined
+          return (
+            <li key={course.id} className="trail__row">
+              <a className="trail__course" href={toHash({ kind: 'course', id: course.id })}>
+                <span className="trail__name">
+                  {course.year}학년 · {course.name}
+                </span>
+                <span className="trail__unit">
+                  {unit} · {step.index + 1} / {step.total}
+                </span>
+              </a>
+              {next ? (
+                <a className="trail__next" href={toHash({ kind: 'term', id: next.id })}>
+                  <span className="trail__dir">다음 카드</span>
+                  <span className="trail__term">
+                    {next.term} <Icon name="arrow-right" size={14} />
+                  </span>
+                </a>
+              ) : (
+                <a className="trail__next" href={toHash({ kind: 'quiz', course: course.id })}>
+                  <span className="trail__dir">마지막 카드예요</span>
+                  <span className="trail__term">
+                    과목 퀴즈 풀기 <Icon name="arrow-right" size={14} />
+                  </span>
+                </a>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
 
 function RelatedGrid({ ids, ctx, label, collapsible = false }: { ids: string[]; ctx: PageContext; label: string; collapsible?: boolean }) {
   const [expanded, setExpanded] = useState(false)
@@ -207,6 +253,8 @@ export function TermPage({ ctx, term }: { ctx: PageContext; term: Term }) {
               </ul>
             </section>
           )}
+
+          <CourseTrail ctx={ctx} term={term} />
 
           {(prev || next) && (
             <nav className="pager" aria-label={`${cat?.name ?? '같은 분야'} 안에서 이동`}>

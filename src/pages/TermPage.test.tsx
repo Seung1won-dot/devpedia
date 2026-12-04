@@ -23,6 +23,7 @@ function ctxWith(over: Partial<PageContext> = {}, withBodies = true): PageContex
     route: { kind: 'home' },
     navigate: vi.fn(),
     stars: new Set(),
+    seen: new Set(),
     toggleStar: vi.fn(),
     recentTerms: [],
     openSearch: vi.fn(),

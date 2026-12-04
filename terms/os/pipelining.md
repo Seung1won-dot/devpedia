@@ -4,9 +4,6 @@ term: 파이프라이닝
 aliases:
   - Pipelining
   - 명령어 파이프라인
-  - 파이프라인 해저드
-  - 분기 예측
-  - Branch Prediction
 category: os
 tags:
   - 컴퓨터구조
@@ -19,7 +16,8 @@ related:
   - von-neumann
   - interrupt
   - memory-hierarchy
-  - sorting
+  - pipeline-hazard
+  - branch-prediction
 status: review
 created: 2026-09-29
 updated: 2026-09-29

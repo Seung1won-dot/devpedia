@@ -1,4 +1,4 @@
-import type { BodyBundle, Bundle, Category, Term, TermBody } from '../types'
+import type { BodyBundle, Bundle, Category, Curriculum, Term, TermBody } from '../types'
 
 export const CATEGORIES: Category[] = [
   { code: 'network', name: '네트워크', icon: '🌐', description: '', order: 0 },
@@ -68,6 +68,28 @@ export const BODIES: Record<string, TermBody> = {
 
 export const BODY_MAP = new Map(Object.entries(BODIES))
 
+export const CURRICULUM: Curriculum = {
+  years: [
+    { year: 1, title: '기초', summary: '첫 해.' },
+    { year: 3, title: '핵심 전공', summary: '셋째 해.' },
+  ],
+  courses: [
+    {
+      id: 'net-basics', year: 1, track: 'foundation', name: '네트워크 기초', aka: ['인터넷 개론'],
+      summary: '주소와 포트.', why: '뒤 과목의 바탕.', prereq: [],
+      units: [{ title: '주소', goal: '포트를 설명할 수 있다.', terms: ['port'] }],
+    },
+    {
+      id: 'server-ops', year: 3, track: 'core', name: '서버 운영', aka: [],
+      summary: '원격 접속과 프록시.', why: '서비스를 띄우려면 필요하다.', prereq: ['net-basics'],
+      units: [
+        { title: '원격 접속', goal: 'SSH 로 접속할 수 있다.', terms: ['ssh', 'port'] },
+        { title: '프록시', goal: '리버스 프록시를 설명할 수 있다.', terms: ['reverse-proxy'] },
+      ],
+    },
+  ],
+}
+
 export const BUNDLE: Bundle = {
   version: 1,
   generatedAt: '2026-09-25T00:00:00.000Z',
@@ -83,6 +105,7 @@ export const BUNDLE: Bundle = {
     avgRelated: 1.25,
     orphanCount: 0,
   },
+  curriculum: CURRICULUM,
 }
 
 export const BODY_BUNDLE: BodyBundle = { version: 1, generatedAt: BUNDLE.generatedAt, bodies: BODIES }

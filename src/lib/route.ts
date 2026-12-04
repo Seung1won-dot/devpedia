@@ -4,7 +4,9 @@
 //   #/t/<id>        용어
 //   #/starred       별표
 //   #/stats         통계
-//   #/quiz          퀴즈 (선택: #/quiz/<code> 분야 하나만)
+//   #/quiz          퀴즈 (선택: #/quiz/<code> 분야 하나만, #/quiz/course/<id> 과목 하나만)
+//   #/roadmap       전공 로드맵 (학년별 과목)
+//   #/roadmap/<id>  과목 하나 (단원 순서대로 카드)
 // 예전 주소(#ssh, #/ssh, #c/os, #starred, #stats)도 그대로 읽고, useRoute 가 새 주소로 바꿔 준다(replaceState).
 export type Route =
   | { kind: 'home' }
@@ -12,7 +14,9 @@ export type Route =
   | { kind: 'term'; id: string }
   | { kind: 'starred' }
   | { kind: 'stats' }
-  | { kind: 'quiz'; code?: string }
+  | { kind: 'quiz'; code?: string; course?: string }
+  | { kind: 'roadmap' }
+  | { kind: 'course'; id: string }
   | { kind: 'notFound'; path: string }
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -39,6 +43,7 @@ export function parseHash(hash: string): Route {
     if (a === 'starred') return { kind: 'starred' }
     if (a === 'stats') return { kind: 'stats' }
     if (a === 'quiz') return { kind: 'quiz' }
+    if (a === 'roadmap') return { kind: 'roadmap' }
     if (ID.test(a) && a !== 'c' && a !== 't') return { kind: 'term', id: a } // 예전 공유 링크 #ssh
   }
   if (segs.length === 2) {
@@ -49,6 +54,11 @@ export function parseHash(hash: string): Route {
     }
     if (a === 't' && ID.test(b)) return { kind: 'term', id: b }
     if (a === 'quiz' && SLUG.test(b)) return { kind: 'quiz', code: b }
+    if (a === 'roadmap' && SLUG.test(b)) return { kind: 'course', id: b }
+  }
+  if (segs.length === 3) {
+    const [a, b, c] = segs
+    if (a === 'quiz' && b === 'course' && SLUG.test(c)) return { kind: 'quiz', course: c }
   }
   return { kind: 'notFound', path: pathPart }
 }
@@ -66,7 +76,11 @@ export function toHash(r: Route): string {
     case 'stats':
       return '#/stats'
     case 'quiz':
-      return r.code ? `#/quiz/${r.code}` : '#/quiz'
+      return r.course ? `#/quiz/course/${r.course}` : r.code ? `#/quiz/${r.code}` : '#/quiz'
+    case 'roadmap':
+      return '#/roadmap'
+    case 'course':
+      return `#/roadmap/${r.id}`
     case 'notFound':
       return `#/${r.path.replace(/^\/+/, '')}`
   }

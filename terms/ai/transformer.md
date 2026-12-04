@@ -3,9 +3,7 @@ id: transformer
 term: Transformer/어텐션
 aliases:
   - Transformer
-  - Attention
   - 트랜스포머
-  - 어텐션
 category: ai
 tags:
   - 딥러닝
@@ -19,7 +17,7 @@ related:
   - context-window
   - embedding
   - rnn
-  - moe
+  - attention
 see_also:
   - https://arxiv.org/abs/1706.03762
 status: review

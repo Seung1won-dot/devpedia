@@ -22,6 +22,7 @@ function ctxWith(over: Partial<PageContext> = {}): PageContext {
     route: { kind: 'quiz' },
     navigate: vi.fn(),
     stars: new Set(),
+    seen: new Set(),
     toggleStar: vi.fn(),
     recentTerms: [],
     openSearch: vi.fn(),

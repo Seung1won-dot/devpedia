@@ -1,0 +1,504 @@
+/* ==========================================================================
+   전공 로드맵 (RoadmapPage · CoursePage) · 용어 페이지의 "로드맵에서"
+   - 과목 성격(기초·핵심·선택)은 색이 아니라 글자와 테두리 모양으로 구분한다. 강조색은 "핵심"에만.
+   ========================================================================== */
+
+.pbar {
+  display: block;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pbar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur-fast) var(--ease);
+}
+
+/* ---------- 로드맵 머리: 전체 진도 + 범례 ---------- */
+
+.roadmap__top {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-16);
+}
+
+@media (min-width: 900px) {
+  .roadmap__top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+}
+
+.roadmap__total {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.roadmap__totalnum {
+  color: var(--text-2);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.roadmap__totalnum strong {
+  color: var(--text);
+  font-weight: inherit;
+}
+
+.roadmap__totalnum span {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+}
+
+.roadmap__note,
+.roadmap__foot {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.roadmap__foot {
+  margin-top: var(--space-16);
+}
+
+.roadmap__legend {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.roadmap__legend > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.roadmap__legend dd {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+/* ---------- 과목 타일 ---------- */
+
+.roadmap__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.roadmap__grid > li {
+  display: grid;
+}
+
+.ctile {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.ctile:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.ctile__track {
+  justify-self: start;
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 1.5;
+}
+
+.ctile__track--core {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ctile__track--elective {
+  border-style: dashed;
+}
+
+.ctile__name {
+  margin-top: var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+}
+
+.ctile__sum {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.ctile__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.ctile__done {
+  color: var(--text-2);
+}
+
+/* ---------- 과목 페이지 ---------- */
+
+.course__intro {
+  display: grid;
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
+}
+
+@media (min-width: 900px) {
+  .course__intro {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-12);
+    align-items: start;
+  }
+}
+
+.course__h {
+  margin-bottom: var(--space-3);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.01em;
+}
+
+.course__why p {
+  max-width: var(--prose-max);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  word-break: keep-all;
+}
+
+.course__why .course__aka {
+  margin-top: var(--space-4);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.course__aka span {
+  margin-right: var(--space-2);
+  color: var(--text-3);
+}
+
+.course__side {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+}
+
+.course__pct {
+  color: var(--text-2);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.course__pct strong {
+  color: var(--text);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-black);
+}
+
+.course__pct span {
+  color: var(--text-3);
+}
+
+.course__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.course__actions .btn {
+  height: auto;
+  min-height: 36px;
+  padding-block: 6px;
+  text-align: left;
+}
+
+.course__alldone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.course__rels {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.course__rel dt {
+  margin-bottom: var(--space-2);
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+
+.course__rel dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.course__chip {
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.course__chip:hover {
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+/* ---------- 단원 ---------- */
+
+.units {
+  display: grid;
+  gap: var(--space-16);
+  list-style: none;
+  padding: 0;
+}
+
+.unit {
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+.unit__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.unit__no {
+  flex: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: 1.9;
+}
+
+.unit__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.unit__title {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+}
+
+.unit__goal {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.unit__count {
+  flex: none;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 2.2;
+}
+
+/* ---------- 카드의 "읽음" 표시 ---------- */
+
+.tcard__seen {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- 용어 페이지: 로드맵에서 ---------- */
+
+.trail__list {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+.trail__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.trail__course,
+.trail__next {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-4) var(--space-5);
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.trail__next {
+  border-left: 1px solid var(--line);
+  text-align: right;
+}
+
+.trail__course:hover,
+.trail__next:hover {
+  background: var(--surface-1);
+}
+
+.trail__name,
+.trail__term {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.trail__term {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.trail__next:hover .trail__term {
+  color: var(--accent);
+}
+
+.trail__unit,
+.trail__dir {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 560px) {
+  .trail__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trail__next {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .trail__term {
+    justify-content: flex-start;
+  }
+}
+
+@media (forced-colors: active) {
+  .pbar > span {
+    background: Highlight;
+  }
+}
+
+/* ---------- 홈: 로드맵 입구 ---------- */
+
+.yeargrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.yeargrid > li {
+  display: grid;
+}
+
+.yeartile {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.yeartile:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+
+.yeartile__year {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.yeartile__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-title);
+}
+
+.yeartile__courses {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.yeartile__foot {
+  margin-top: var(--space-2);
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.yeargrid__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}

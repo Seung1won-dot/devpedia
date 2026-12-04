@@ -157,6 +157,28 @@ describe('App pages', () => {
     expect(await screen.findByRole('heading', { level: 1, name: '분야를 찾을 수 없어요' })).toBeTruthy()
   })
 
+  it('opens the roadmap, a course, and records a card as read when it is opened', async () => {
+    render(<App />)
+    await screen.findByRole('heading', { level: 1 })
+    expect(within(screen.getByRole('navigation', { name: '주 메뉴' })).getByRole('link', { name: '로드맵' }).getAttribute('href')).toBe('#/roadmap')
+    await setHash('#/roadmap')
+    expect(await screen.findByRole('heading', { level: 1, name: '컴퓨터공학 4년, 과목 순서대로' })).toBeTruthy()
+    expect(screen.getByTestId('roadmap-total').textContent).toContain('0 / 3')
+    await setHash('#/roadmap/server-ops')
+    expect(await screen.findByRole('heading', { level: 1, name: '서버 운영' })).toBeTruthy()
+    expect(document.title).toMatch(/^서버 운영 · /)
+    await setHash('#/t/ssh')
+    await screen.findByRole('heading', { level: 1, name: 'SSH' })
+    expect(JSON.parse(localStorage.getItem('devpedia:seen') ?? '[]')).toEqual(['ssh'])
+    expect(screen.getByRole('heading', { level: 2, name: '로드맵에서' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: /다음 카드.*포트/ }).getAttribute('href')).toBe('#/t/port')
+    await setHash('#/roadmap/nope')
+    expect(await screen.findByRole('heading', { level: 1, name: '과목을 찾을 수 없어요' })).toBeTruthy()
+    await setHash('#/quiz/course/server-ops')
+    expect(await screen.findByRole('heading', { level: 1, name: '용어 퀴즈' })).toBeTruthy()
+    expect((screen.getByRole('combobox') as HTMLSelectElement).value).toBe('course:server-ops')
+  })
+
   it('shows an empty state on the starred page and lists starred terms', async () => {
     window.location.hash = '#/starred'
     render(<App />)

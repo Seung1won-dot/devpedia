@@ -10,6 +10,7 @@ import './styles/home.css'
 import './styles/palette.css'
 import './styles/stats.css'
 import './styles/quiz.css'
+import './styles/roadmap.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

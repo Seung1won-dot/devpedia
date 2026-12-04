@@ -25,7 +25,9 @@ terms/**/*.md ──validate(zod)──▶ scripts/build-terms.ts ──▶ publ
 | `#/t/ssh` | 용어 하나 (공유용) |
 | `#/starred` | 별표 목록 |
 | `#/stats` | 통계 |
-| `#/quiz` | 퀴즈 (`#/quiz/network` 는 그 분야가 미리 골라진 상태) |
+| `#/quiz` | 퀴즈 (`#/quiz/network` 는 그 분야, `#/quiz/course/operating-systems` 는 그 과목이 미리 골라진 상태) |
+| `#/roadmap` | 전공 로드맵 (학년별 과목) |
+| `#/roadmap/operating-systems` | 과목 하나 (단원 순서대로 카드) |
 
 예전 주소 `#ssh` `#/ssh` `#c/network` `#starred` `#stats` 는 방문 기록을 쌓지 않고 새 주소로 바뀐다. 없는 주소는 404 화면(비슷한 용어 추천).
 

@@ -45,6 +45,14 @@ export function Header({ route, categories, counts, starredCount, onOpenSearch, 
           {categories.length > 0 && <CategoryMenu categories={categories} counts={counts} activeCode={activeCode} />}
           <a
             className="hbtn"
+            href={toHash({ kind: 'roadmap' })}
+            aria-current={route.kind === 'roadmap' || route.kind === 'course' ? 'page' : undefined}
+          >
+            <Icon name="book" size={16} />
+            <span className="hbtn__label">로드맵</span>
+          </a>
+          <a
+            className="hbtn"
             href={toHash({ kind: 'starred' })}
             aria-current={route.kind === 'starred' ? 'page' : undefined}
           >
@@ -56,7 +64,7 @@ export function Header({ route, categories, counts, starredCount, onOpenSearch, 
             <Icon name="quiz" size={16} />
             <span className="hbtn__label">퀴즈</span>
           </a>
-          <a className="hbtn" href={toHash({ kind: 'stats' })} aria-current={route.kind === 'stats' ? 'page' : undefined}>
+          <a className="hbtn hbtn--wide" href={toHash({ kind: 'stats' })} aria-current={route.kind === 'stats' ? 'page' : undefined}>
             <Icon name="chart" size={16} />
             <span className="hbtn__label">통계</span>
           </a>

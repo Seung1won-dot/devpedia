@@ -4,8 +4,6 @@ term: RNN
 aliases:
   - Recurrent Neural Network
   - 순환 신경망
-  - LSTM
-  - GRU
   - 알엔엔
 category: ai
 tags:
@@ -20,6 +18,7 @@ related:
   - backpropagation
   - llm
   - ecg
+  - lstm
 status: review
 created: 2026-09-29
 updated: 2026-10-02

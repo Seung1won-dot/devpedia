@@ -5,13 +5,18 @@ import { loadTaxonomy } from './lib/taxonomy'
 import { collectTermFiles } from './lib/files'
 import { parseTermMarkdown } from './lib/parse'
 import { validateTerms, formatIssues, summarize } from './lib/validate'
+import { loadCurriculum } from './lib/curriculum'
 
 export function runValidation(root: string, lenient: boolean) {
   const taxonomy = loadTaxonomy(join(root, 'taxonomy'))
   const sources = collectTermFiles(root)
   const raws = sources.map((s) => parseTermMarkdown(s.source, s.file))
-  const result = validateTerms(raws, taxonomy, { lenient })
-  return { taxonomy, result, fileCount: sources.length }
+  const terms = validateTerms(raws, taxonomy, { lenient })
+  // 전공 로드맵(taxonomy/curriculum.yml)이 가리키는 카드·과목이 실제로 있는지도 같이 본다
+  const cur = loadCurriculum(root, new Set(terms.terms.map((t) => t.fm.id)))
+  const issues = [...terms.issues, ...cur.issues]
+  const result = { ...terms, issues, ok: !issues.some((i) => i.level === 'error') }
+  return { taxonomy, result, fileCount: sources.length, curriculum: cur.curriculum }
 }
 
 const isMain = process.argv[1]?.replace(/\\/g, '/').endsWith('scripts/validate.ts')

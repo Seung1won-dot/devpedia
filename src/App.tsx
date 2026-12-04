@@ -20,6 +20,9 @@ import { TermPage } from './pages/TermPage'
 import { StarredPage } from './pages/StarredPage'
 import { StatsPage } from './pages/StatsPage'
 import { QuizPage } from './pages/QuizPage'
+import { RoadmapPage } from './pages/RoadmapPage'
+import { CoursePage } from './pages/CoursePage'
+import { useSeen } from './hooks/useSeen'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { APP_NAME } from './config'
 import { PAGE } from './lib/motion'
@@ -33,6 +36,8 @@ export interface PageContext {
   navigate: (r: Route, opts?: { replace?: boolean }) => void
   stars: Set<string>
   toggleStar: (id: string) => void
+  /** 읽은 카드 (로드맵 진도) */
+  seen: Set<string>
   recentTerms: string[]
   openSearch: () => void
 }
@@ -58,6 +63,12 @@ function titleFor(route: Route, data: ReadyData): string {
       return `통계 · ${APP_NAME}`
     case 'quiz':
       return `퀴즈 · ${APP_NAME}`
+    case 'roadmap':
+      return `전공 로드맵 · ${APP_NAME}`
+    case 'course': {
+      const c = data.bundle.curriculum?.courses.find((x) => x.id === route.id)
+      return c ? `${c.name} · ${APP_NAME}` : `찾을 수 없음 · ${APP_NAME}`
+    }
     case 'notFound':
       return `찾을 수 없음 · ${APP_NAME}`
     default:
@@ -91,6 +102,7 @@ export function App() {
   const data = useBundle()
   const [route, navigate] = useRoute()
   const { stars, toggle: toggleStar } = useStars()
+  const { seen, mark: markSeen } = useSeen()
   const theme = useTheme()
   const recentTerms = useRecentList(RECENT_TERMS_KEY, 12)
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -142,8 +154,11 @@ export function App() {
   // 최근 본 용어
   const pushRecent = recentTerms.push
   useEffect(() => {
-    if (data.state === 'ready' && route.kind === 'term' && data.byId.has(route.id)) pushRecent(route.id)
-  }, [data, route, pushRecent])
+    if (data.state === 'ready' && route.kind === 'term' && data.byId.has(route.id)) {
+      pushRecent(route.id)
+      markSeen(route.id)
+    }
+  }, [data, route, pushRecent, markSeen])
 
   useEffect(() => {
     if (data.state === 'ready') document.title = titleFor(route, data)
@@ -176,7 +191,8 @@ export function App() {
       </div>
     )
   } else {
-    const ctx: PageContext = { data, route, navigate, stars, toggleStar, recentTerms: recentTerms.list, openSearch }
+    const courses = data.bundle.curriculum?.courses ?? []
+    const ctx: PageContext = { data, route, navigate, stars, toggleStar, seen, recentTerms: recentTerms.list, openSearch }
     switch (route.kind) {
       case 'home':
         page = <HomePage ctx={ctx} />
@@ -196,8 +212,18 @@ export function App() {
         page = <StatsPage ctx={ctx} />
         break
       case 'quiz':
-        page = !route.code || data.categories.has(route.code) ? <QuizPage ctx={ctx} code={route.code} /> : <NotFoundPage ctx={ctx} what="분야" name={route.code} />
+        if (route.course && !courses.some((c) => c.id === route.course)) page = <NotFoundPage ctx={ctx} what="과목" name={route.course} />
+        else if (route.code && !data.categories.has(route.code)) page = <NotFoundPage ctx={ctx} what="분야" name={route.code} />
+        else page = <QuizPage ctx={ctx} code={route.code} course={route.course} />
         break
+      case 'roadmap':
+        page = <RoadmapPage ctx={ctx} />
+        break
+      case 'course': {
+        const c = courses.find((x) => x.id === route.id)
+        page = c ? <CoursePage ctx={ctx} course={c} /> : <NotFoundPage ctx={ctx} what="과목" name={route.id} />
+        break
+      }
       default:
         page = <NotFoundPage ctx={ctx} what="페이지" name={route.path} />
     }

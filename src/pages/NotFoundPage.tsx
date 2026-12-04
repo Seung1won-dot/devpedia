@@ -6,7 +6,7 @@ import { EmptyState } from '../components/EmptyState'
 import { TermCard } from '../components/TermCard'
 
 /** 404 — 없는 용어·분야·주소. 주소의 단어로 검색해 비슷한 용어를 추천한다. */
-export function NotFoundPage({ ctx, what, name }: { ctx: PageContext; what: '용어' | '분야' | '페이지'; name: string }) {
+export function NotFoundPage({ ctx, what, name }: { ctx: PageContext; what: '용어' | '분야' | '과목' | '페이지'; name: string }) {
   const { data } = ctx
   const guess = name.replace(/[-_/]+/g, ' ').trim()
   const suggestions: Term[] = useMemo(() => {
@@ -22,7 +22,7 @@ export function NotFoundPage({ ctx, what, name }: { ctx: PageContext; what: '용
       <EmptyState
         asPage
         icon="inbox"
-        title={`${what}를 찾을 수 없어요`}
+        title={`${what}${what === '과목' ? '을' : '를'} 찾을 수 없어요`}
         hint={
           <>
             <code>{name || '/'}</code> 은(는) 없거나 주소가 바뀌었어요. 공유받은 링크라면 용어 id 가 바뀌었을 수 있어요.

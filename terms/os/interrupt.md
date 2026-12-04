@@ -21,7 +21,7 @@ related:
   - context-switching
   - pcb
   - gpio
-  - pwm
+  - bus-dma
 status: review
 created: 2026-09-29
 updated: 2026-10-03

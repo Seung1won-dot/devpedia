@@ -18,7 +18,7 @@ related:
   - file-system
   - dom
   - trie
-  - segment-tree
+  - tree-traversal
 status: review
 created: 2026-09-25
 updated: 2026-10-02

@@ -19,6 +19,7 @@ related:
   - coordinate-transform
   - texture-mapping
   - gpu-cuda
+  - lighting-shading
 see_also:
   - https://www.khronos.org/opengl/wiki/Core_Language_(GLSL)
 status: review

@@ -23,7 +23,7 @@ related:
   - clinical-trial
   - data-leakage
   - probability-basics
-  - growth-hacking
+  - association-rule
 see_also:
   - https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html
 status: review

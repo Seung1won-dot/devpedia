@@ -447,6 +447,10 @@ kbd {
 }
 
 @media (max-width: 560px) {
+  /* 좁은 화면에서는 통계 버튼을 헤더에서 뺀다 (푸터에 링크가 있다) */
+  .hbtn--wide {
+    display: none;
+  }
   .brand__name {
     position: absolute;
     width: 1px;

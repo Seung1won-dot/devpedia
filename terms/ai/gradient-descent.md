@@ -5,7 +5,6 @@ aliases:
   - Gradient Descent
   - SGD
   - 확률적 경사하강법
-  - Adam
   - 학습률
   - Learning Rate
   - 옵티마이저
@@ -19,11 +18,11 @@ kind: concept
 related:
   - backpropagation
   - neural-network
-  - pytorch
   - overfitting
   - training-inference
   - loss-function
   - hyperparameter
+  - optimizer
 status: review
 created: 2026-09-29
 updated: 2026-10-02

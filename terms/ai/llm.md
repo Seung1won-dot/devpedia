@@ -18,6 +18,7 @@ related:
   - context-window
   - model-parameters
   - local-llm
+  - generative-model
 status: review
 created: 2026-09-25
 updated: 2026-09-25

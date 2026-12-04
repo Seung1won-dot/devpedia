@@ -57,6 +57,44 @@ export interface Stats {
   orphanCount: number
 }
 
+/** 과목의 성격. 학교마다 필수 지정은 다르므로 "대부분의 학교에서 어떻게 다루는가"로 나눈다. */
+export type CourseTrack = 'foundation' | 'core' | 'elective'
+
+/** 과목 안의 한 단원: 이 순서대로 읽으면 되는 카드 묶음 */
+export interface CourseUnit {
+  title: string
+  /** 이 단원을 마치면 설명할 수 있어야 하는 것 (한 문장) */
+  goal: string
+  terms: string[]
+}
+
+export interface Course {
+  id: string
+  year: 1 | 2 | 3 | 4
+  track: CourseTrack
+  name: string
+  /** 학교에 따라 쓰는 다른 과목명 */
+  aka: string[]
+  summary: string
+  /** 왜 배우는지, 뒤의 어떤 과목·일에 쓰이는지 */
+  why: string
+  /** 먼저 들어 두면 좋은 과목 id */
+  prereq: string[]
+  units: CourseUnit[]
+}
+
+export interface CurriculumYear {
+  year: 1 | 2 | 3 | 4
+  title: string
+  summary: string
+}
+
+/** 전공 로드맵 (taxonomy/curriculum.yml). 학년 → 과목 → 단원 → 카드 */
+export interface Curriculum {
+  years: CurriculumYear[]
+  courses: Course[]
+}
+
 export interface Bundle {
   version: 1
   generatedAt: string
@@ -64,6 +102,8 @@ export interface Bundle {
   tags: string[]
   terms: Term[]
   stats: Stats
+  /** 예전에 캐시된 terms.json 에는 없을 수 있다 */
+  curriculum?: Curriculum
 }
 
 export interface BodyBundle {

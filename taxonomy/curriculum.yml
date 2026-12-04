@@ -1,0 +1,922 @@
+# 전공 로드맵 — 학년 → 과목 → 단원 → 카드.
+# 여러 대학 컴퓨터공학·소프트웨어 학과 교과과정에 공통으로 나오는 과목을 묶은 것이다(조사 기록: docs/roadmap.md).
+# 과목 id 는 주소(#/roadmap/<id>)에 쓰이므로 바꾸지 않는다. terms 에는 존재하는 카드 id 만 적는다(빌드가 검사).
+# track: foundation(전공 전에 깔아 두는 과목) · core(대부분 필수) · elective(골라 듣는 과목)
+years:
+  - year: 1
+    title: 컴퓨터와 수학의 기초
+    summary: 코드를 처음 짜 보고, 전공 수업이 기대는 수학을 깔아 두는 해. 여기서 배운 변수·함수·포인터·증명이 4년 내내 다시 나온다.
+  - year: 2
+    title: 전공의 뼈대
+    summary: 자료구조·컴퓨터구조·객체지향처럼 뒤의 모든 과목이 전제로 삼는 과목을 듣는 해. 취업 면접의 CS 질문도 대부분 여기서 시작한다.
+  - year: 3
+    title: 핵심 전공
+    summary: 운영체제·네트워크·데이터베이스·알고리즘. 컴퓨터가 실제로 어떻게 굴러가는지 배우고, 관심 분야 선택 과목을 고르기 시작한다.
+  - year: 4
+    title: 심화와 프로젝트
+    summary: AI·보안·분산 시스템 같은 심화 과목을 골라 듣고, 캡스톤 프로젝트로 배운 것을 하나의 결과물로 묶는다.
+
+courses:
+  # ------------------------------------------------------------------ 1학년
+  - id: computing-intro
+    year: 1
+    track: foundation
+    name: 컴퓨터 개론
+    aka: [컴퓨팅 사고, 컴퓨터공학 개론, 소프트웨어 개론]
+    summary: 컴퓨터가 0과 1로 숫자·글자·프로그램을 다루는 방식과, 전공에서 배울 분야 전체의 지도.
+    why: 뒤의 과목들은 "비트로 표현한다", "CPU 가 명령을 실행한다" 같은 말을 설명 없이 쓴다. 이 과목에서 전체 그림을 한 번 그려 두면 2학년 컴퓨터구조·자료구조에서 낯선 말이 줄어든다.
+    units:
+      - title: 0과 1로 표현하기
+        goal: 10진수를 2진수·16진수로 바꾸고, 음수·실수·글자가 비트로 어떻게 저장되는지 설명할 수 있다.
+        terms: [number-system, twos-complement, floating-point, character-encoding, bitwise]
+      - title: 컴퓨터의 구성
+        goal: CPU·메모리·저장장치가 각각 무엇을 하고 어떻게 연결되는지 말할 수 있다.
+        terms: [von-neumann, cpu, ram, storage-types, memory-hierarchy]
+      - title: 운영체제와 프로그램
+        goal: 내가 짠 코드가 실행 파일이 되고 운영체제 위에서 프로세스로 도는 과정을 큰 줄기로 설명할 수 있다.
+        terms: [compiler-interpreter, process, file-system, shell, linux-basic-commands]
+      - title: 인터넷이 동작하는 방식
+        goal: 주소창에 URL 을 넣고 화면이 뜰 때까지 일어나는 일을 순서대로 말할 수 있다.
+        terms: [ip-address, dns, http, url-to-render]
+      - title: 문제를 푸는 방법
+        goal: 문제를 작은 단계로 쪼개 알고리즘으로 적고, 그 효율을 어림할 수 있다.
+        terms: [computational-thinking, abstraction, big-o]
+
+  - id: programming-basics
+    year: 1
+    track: foundation
+    name: 프로그래밍 기초
+    aka: [C 프로그래밍, 컴퓨터 프로그래밍, 파이썬 프로그래밍, 프로그래밍 입문]
+    summary: 변수·조건·반복·함수로 프로그램을 짜고, C 의 포인터와 메모리까지 직접 다뤄 보는 첫 코딩 과목.
+    why: 자료구조·시스템 프로그래밍·운영체제 과제는 포인터와 메모리를 안다는 전제로 나온다. 여기서 "값이 어디에 저장되고 누가 치우는가"를 몸에 익혀 두지 않으면 2학년부터 과제가 디버깅 지옥이 된다.
+    units:
+      - title: 값과 타입
+        goal: 변수에 타입이 왜 필요한지, 정수·실수 연산에서 생기는 함정(오버플로·오차)을 설명할 수 있다.
+        terms: [variable-type, operator-expression, static-dynamic-typing]
+      - title: 흐름 제어와 함수
+        goal: 조건문·반복문·함수로 문제를 나누어 풀고, 값 전달과 참조 전달의 차이를 설명할 수 있다.
+        terms: [control-flow, function, scope, call-by-value-reference, recursion]
+      - title: 배열과 문자열
+        goal: 배열이 메모리에 연속으로 놓인다는 것과 C 문자열이 널 문자로 끝난다는 것을 그림으로 그릴 수 있다.
+        terms: [array, c-string]
+      - title: 포인터와 메모리
+        goal: 포인터로 주소를 다루고, 스택과 힙의 차이, malloc 한 메모리를 왜 직접 해제해야 하는지 설명할 수 있다.
+        terms: [pointer, stack-heap-memory, dynamic-memory-allocation, struct, memory-leak]
+      - title: 프로그램을 만들고 고치기
+        goal: 소스 파일 여러 개가 실행 파일이 되는 과정을 설명하고, 디버거로 버그의 위치를 찾을 수 있다.
+        terms: [preprocessor-header, compilation-pipeline, linker, file-io, debugger, debugging]
+
+  - id: calculus
+    year: 1
+    track: foundation
+    name: 미적분학
+    aka: [미분적분학, 공학수학, 일반수학]
+    summary: 변화율(미분)과 누적(적분). 머신러닝의 학습과 그래픽스·신호 처리가 기대는 수학.
+    why: 딥러닝의 학습은 "손실을 줄이는 방향으로 조금씩 움직이기"이고 그 방향을 구하는 것이 미분이다. 편미분과 연쇄 법칙을 모르면 역전파가 공식 암기로만 남는다.
+    units:
+      - title: 함수와 극한
+        goal: 지수·로그 함수의 모양을 그리고, 극한이 "한없이 가까워진다"를 어떻게 엄밀하게 말하는지 설명할 수 있다.
+        terms: [log-exp, limit]
+      - title: 미분
+        goal: 도함수를 순간 변화율로 해석하고, 합성함수를 연쇄 법칙으로 미분할 수 있다.
+        terms: [derivative, chain-rule]
+      - title: 다변수 함수
+        goal: 편미분과 그래디언트가 무엇을 가리키는 벡터인지 설명할 수 있다.
+        terms: [partial-derivative-gradient]
+      - title: 적분과 근사
+        goal: 적분을 넓이·누적으로 해석하고, 복잡한 함수를 다항식으로 근사하는 이유를 말할 수 있다.
+        terms: [integral, taylor-series]
+      - title: 어디에 쓰이나
+        goal: 경사 하강법과 역전파가 미분을 어떻게 쓰는지 한 문단으로 설명할 수 있다.
+        terms: [gradient-descent, backpropagation]
+
+  - id: discrete-math
+    year: 1
+    track: foundation
+    name: 이산수학
+    aka: [이산구조, 전산수학]
+    summary: 논리·집합·증명·경우의 수·그래프. 알고리즘이 맞다는 것을 말로 설득하는 도구.
+    why: 알고리즘 수업에서 "이 방법이 항상 맞는가", "몇 번 만에 끝나는가"를 따지려면 귀납법과 점화식이 필요하다. 논리회로·데이터베이스·오토마타도 이 과목의 논리와 집합을 그대로 가져다 쓴다.
+    units:
+      - title: 논리
+        goal: 명제를 기호로 적고 진리표로 따지며, "모든"과 "어떤"이 들어간 문장을 부정할 수 있다.
+        terms: [propositional-logic, predicate-logic, boolean-algebra]
+      - title: 증명
+        goal: 직접 증명·귀류법·수학적 귀납법 중 알맞은 것을 골라 간단한 명제를 증명할 수 있다.
+        terms: [proof-techniques, proof-by-induction]
+      - title: 집합·함수·관계
+        goal: 단사·전사 함수를 구분하고, 동치 관계와 순서 관계가 각각 무엇을 묶고 줄 세우는지 설명할 수 있다.
+        terms: [set-relation, function-injective-surjective, equivalence-relation, partial-order]
+      - title: 세기
+        goal: 순열·조합·비둘기집 원리로 경우의 수를 세고, 점화식으로 수열을 표현할 수 있다.
+        terms: [combinatorics, pigeonhole-principle, recurrence-relation]
+      - title: 그래프와 수
+        goal: 그래프·트리의 용어를 쓰고, 한붓그리기 문제와 나머지 연산이 어디에 쓰이는지 말할 수 있다.
+        terms: [graph, tree, euler-hamilton-path, modular-arithmetic]
+
+  # ------------------------------------------------------------------ 2학년
+  - id: linear-algebra
+    year: 1
+    track: foundation
+    name: 선형대수
+    aka: [선형대수학, 공학선형대수]
+    summary: 벡터와 행렬로 데이터와 변환을 다루는 수학. 머신러닝·그래픽스·검색의 공용어.
+    why: 신경망의 한 층은 행렬 곱이고, 3D 그래픽스의 회전·이동도 행렬 곱이며, 추천·검색의 임베딩은 벡터다. 4학년 AI·그래픽스 과목은 이 과목의 표기법을 설명 없이 쓴다.
+    prereq: [calculus]
+    units:
+      - title: 벡터
+        goal: 벡터의 크기와 내적을 계산하고, 내적이 "얼마나 같은 방향인가"를 재는 이유를 설명할 수 있다.
+        terms: [vector, vector-norm, dot-product]
+      - title: 행렬과 연립방정식
+        goal: 연립방정식을 행렬로 적고 가우스 소거법으로 풀며, 해가 없거나 무수히 많은 경우를 판별할 수 있다.
+        terms: [matrix, gaussian-elimination, inverse-matrix, determinant]
+      - title: 공간과 변환
+        goal: 기저·차원·랭크가 무엇을 세는지, 행렬이 공간을 어떻게 옮기는 변환인지 설명할 수 있다.
+        terms: [basis-rank, linear-transformation, orthogonal-projection]
+      - title: 고유값과 분해
+        goal: 고유벡터가 "변환해도 방향이 안 바뀌는 벡터"임을 설명하고, PCA 가 왜 차원을 줄일 수 있는지 말할 수 있다.
+        terms: [eigenvalue, svd-pca]
+
+  - id: data-structures
+    year: 2
+    track: core
+    name: 자료구조
+    aka: [자료구조론, 데이터구조]
+    summary: 배열·리스트·트리·해시·그래프. 데이터를 어떻게 담느냐에 따라 연산 속도가 달라진다는 것을 배운다.
+    why: 알고리즘·데이터베이스·운영체제가 전부 이 과목의 구조 위에 서 있다(인덱스는 B-트리, 스케줄러는 큐, 파일 시스템은 트리). 코딩테스트와 기술 면접의 첫 질문도 여기서 나온다.
+    prereq: [programming-basics, discrete-math]
+    units:
+      - title: 복잡도로 비교하기
+        goal: 코드의 시간·공간 복잡도를 빅오로 적고, 두 구현 중 무엇이 더 빠른지 근거를 댈 수 있다.
+        terms: [abstract-data-type, big-o, space-complexity]
+      - title: 선형 구조
+        goal: 배열과 연결 리스트의 삽입·삭제·접근 비용을 비교하고, 스택·큐를 둘 중 하나로 구현할 수 있다.
+        terms: [array, linked-list, stack-queue, deque]
+      - title: 트리
+        goal: 이진 탐색 트리의 삽입·탐색을 설명하고, 트리가 한쪽으로 쏠리면 왜 느려지는지와 그 해결책을 말할 수 있다.
+        terms: [tree, tree-traversal, binary-search-tree, balanced-tree, b-tree, trie]
+      - title: 힙과 우선순위 큐
+        goal: 힙이 최댓값·최솟값을 빠르게 꺼내는 원리를 배열 그림으로 설명할 수 있다.
+        terms: [heap, priority-queue]
+      - title: 해시
+        goal: 해시 테이블이 평균 O(1) 인 이유와 충돌을 처리하는 두 가지 방법을 설명할 수 있다.
+        terms: [hash-table, hash-collision, set-map]
+      - title: 그래프
+        goal: 그래프를 인접 행렬·인접 리스트로 저장하고 BFS·DFS 로 순회할 수 있다.
+        terms: [graph, adjacency-matrix-list, bfs-dfs, union-find]
+      - title: 정렬과 탐색
+        goal: 대표 정렬 알고리즘의 복잡도와 안정성을 비교하고, 정렬된 배열에서 이분 탐색을 구현할 수 있다.
+        terms: [sorting, stable-sort, binary-search]
+
+  - id: object-oriented-programming
+    year: 2
+    track: core
+    name: 객체지향 프로그래밍
+    aka: [객체지향 언어, Java 프로그래밍, C++ 프로그래밍]
+    summary: 클래스·상속·다형성으로 큰 프로그램을 역할 단위로 나누는 방법. 보통 Java 나 C++ 로 배운다.
+    why: 수백 줄을 넘는 프로그램은 "누가 무엇을 책임지는가"를 나누지 않으면 고칠 수 없게 된다. 소프트웨어 공학·모바일·백엔드 프레임워크가 모두 객체지향 용어(인터페이스, 의존성 주입)로 설명된다.
+    prereq: [programming-basics]
+    units:
+      - title: 클래스와 객체
+        goal: 클래스와 인스턴스의 차이, 생성자가 하는 일, 캡슐화가 왜 버그를 줄이는지 설명할 수 있다.
+        terms: [oop, class-instance, constructor-destructor, encapsulation, abstraction]
+      - title: 상속과 다형성
+        goal: 오버라이딩으로 같은 호출이 다른 동작을 하게 만들고, 인터페이스와 추상 클래스를 구분해 쓸 수 있다.
+        terms: [inheritance-polymorphism, overloading-overriding, interface-abstract-class, generics]
+      - title: 객체의 수명과 예외
+        goal: 얕은 복사와 깊은 복사의 차이, 가비지 컬렉션이 언제 객체를 치우는지, 예외를 어디서 잡아야 하는지 말할 수 있다.
+        terms: [shallow-deep-copy, immutability, garbage-collection, exception]
+      - title: 좋은 설계
+        goal: SOLID 원칙을 예로 설명하고, 클래스 다이어그램으로 설계를 그릴 수 있다.
+        terms: [uml-class-diagram, coupling-cohesion, solid, dependency-injection]
+      - title: 디자인 패턴
+        goal: 자주 쓰는 패턴 네 가지가 각각 어떤 문제를 푸는지 설명할 수 있다.
+        terms: [design-pattern, factory-pattern, strategy-pattern, observer-pattern, singleton]
+
+  - id: digital-logic
+    year: 2
+    track: core
+    name: 논리회로
+    aka: [디지털 논리설계, 디지털 논리회로, 디지털 시스템]
+    summary: AND·OR 게이트를 엮어 덧셈기와 기억 소자를 만들고, 그것으로 "계산하는 기계"를 설계하는 과목.
+    why: 컴퓨터구조에서 배우는 ALU·레지스터·제어 장치는 이 과목의 가산기·플립플롭·상태 기계를 조립한 것이다. 여기를 건너뛰면 CPU 가 마법 상자로 남는다. 임베디드·FPGA 쪽 진로의 출발점이기도 하다.
+    prereq: [discrete-math]
+    units:
+      - title: 수와 논리
+        goal: 2진 덧셈·뺄셈을 손으로 하고, 논리식을 진리표와 게이트 그림으로 오갈 수 있다.
+        terms: [number-system, twos-complement, boolean-algebra, logic-gate, truth-table]
+      - title: 논리식 간소화
+        goal: 카르노 맵으로 논리식을 가장 적은 게이트로 줄일 수 있다.
+        terms: [karnaugh-map]
+      - title: 조합 회로
+        goal: 가산기·멀티플렉서·디코더가 무엇을 하는 회로인지 설명하고 블록으로 조립할 수 있다.
+        terms: [combinational-circuit, adder, multiplexer-decoder]
+      - title: 순차 회로
+        goal: 플립플롭이 1비트를 기억하는 원리와, 클록이 회로 전체의 박자를 맞추는 이유를 설명할 수 있다.
+        terms: [sequential-circuit, flip-flop, clock-timing, counter-shift-register]
+      - title: 상태 기계와 설계 도구
+        goal: 자판기 같은 동작을 상태도로 그리고 회로로 옮기는 절차를 말할 수 있다.
+        terms: [mealy-moore-fsm, finite-automata, verilog-hdl, fpga]
+
+  - id: computer-architecture
+    year: 2
+    track: core
+    name: 컴퓨터구조
+    aka: [컴퓨터 구조론, 컴퓨터 조직, 컴퓨터 시스템 구조]
+    summary: CPU 가 명령어를 가져와 실행하는 과정, 파이프라인, 캐시와 메모리 계층. 하드웨어와 소프트웨어가 만나는 지점.
+    why: 같은 일을 하는 두 코드의 속도가 왜 다른가의 답은 대부분 캐시와 파이프라인에 있다. 운영체제(가상 메모리, 인터럽트)와 컴파일러(레지스터 할당, 호출 규약)는 이 과목을 전제로 한다.
+    prereq: [digital-logic, programming-basics]
+    units:
+      - title: 성능을 재는 법
+        goal: 실행 시간을 명령어 수·CPI·클록 주기로 나누어 계산하고, 암달의 법칙으로 개선 한계를 구할 수 있다.
+        terms: [von-neumann, cpu-performance, amdahls-law]
+      - title: 명령어
+        goal: 고급 언어 한 줄이 어떤 기계 명령어들로 바뀌는지, RISC 와 CISC 가 어떻게 다른지 설명할 수 있다.
+        terms: [instruction-set-architecture, assembly-language, addressing-mode, register, calling-convention]
+      - title: 수의 표현과 연산
+        goal: 정수·실수 연산이 ALU 에서 어떻게 이루어지고 바이트 순서가 왜 문제가 되는지 말할 수 있다.
+        terms: [twos-complement, floating-point, endianness, alu]
+      - title: 프로세서
+        goal: 명령어 한 개가 인출·해독·실행되는 경로를 그리고, 제어 장치가 무엇을 결정하는지 설명할 수 있다.
+        terms: [cpu, instruction-cycle, datapath-control-unit]
+      - title: 파이프라인
+        goal: 파이프라인이 처리량을 늘리는 원리와 세 가지 해저드, 분기 예측이 필요한 이유를 설명할 수 있다.
+        terms: [pipelining, pipeline-hazard, branch-prediction]
+      - title: 메모리 계층
+        goal: 캐시가 지역성 덕분에 효과가 있는 이유를 설명하고, 주소를 태그·인덱스·오프셋으로 나눌 수 있다.
+        terms: [memory-hierarchy, locality, cache-memory, cache-mapping, ram, virtual-memory, tlb]
+      - title: 입출력과 병렬
+        goal: 인터럽트와 DMA 가 CPU 의 기다림을 어떻게 줄이는지, 멀티코어에서 메모리 접근이 왜 복잡해지는지 말할 수 있다.
+        terms: [interrupt, bus-dma, raid, numa]
+
+  - id: probability-statistics
+    year: 2
+    track: foundation
+    name: 확률과 통계
+    aka: [확률 및 통계, 공학통계, 확률통계]
+    summary: 불확실한 것을 수로 다루는 방법. 확률 분포, 추정, 검정.
+    why: 머신러닝 모델의 출력은 확률이고, 실험 결과가 우연인지 아닌지는 검정으로 따진다. 네트워크·운영체제의 성능 분석과 A/B 테스트도 이 과목의 언어를 쓴다.
+    prereq: [calculus]
+    units:
+      - title: 확률의 기본
+        goal: 조건부 확률을 계산하고, 베이즈 정리로 "검사가 양성일 때 실제로 병일 확률"을 구할 수 있다.
+        terms: [probability-basics, conditional-probability, bayes-theorem]
+      - title: 확률 변수와 분포
+        goal: 기댓값과 분산을 계산하고, 이항·정규 분포가 어떤 상황을 모델링하는지 설명할 수 있다.
+        terms: [random-variable, expectation-variance, probability-distribution, normal-distribution]
+      - title: 표본과 극한 정리
+        goal: 표본 평균이 왜 정규 분포에 가까워지는지 말하고, 표본 수가 늘면 무엇이 좋아지는지 설명할 수 있다.
+        terms: [law-of-large-numbers, central-limit-theorem, descriptive-stats]
+      - title: 추정과 검정
+        goal: 신뢰 구간과 p-값을 올바르게 해석하고, 최대 가능도 추정이 무엇을 최대화하는지 말할 수 있다.
+        terms: [mle, confidence-interval, hypothesis-test]
+      - title: 두 변수의 관계
+        goal: 공분산·상관계수를 해석하고, 상관이 인과가 아닌 예를 들 수 있다.
+        terms: [covariance-correlation, correlation-causation, entropy]
+
+  - id: system-programming
+    year: 2
+    track: core
+    name: 시스템 프로그래밍
+    aka: [시스템 소프트웨어, 유닉스 프로그래밍, 리눅스 시스템 프로그래밍]
+    summary: 프로그램이 운영체제와 직접 이야기하는 방법. 시스템 콜, 프로세스 생성, 링킹, 메모리 배치를 C 와 리눅스로 직접 다룬다.
+    why: 운영체제 수업이 "커널 안"을 배운다면 이 과목은 "커널을 쓰는 쪽"을 배운다. 셸·서버·디버거를 직접 만들어 보면서 프로세스와 파일이 추상 개념에서 손에 잡히는 것으로 바뀐다. 보안(버퍼 오버플로)과 성능 문제를 이해하는 바탕이다.
+    prereq: [programming-basics, computer-architecture]
+    units:
+      - title: 리눅스 환경
+        goal: 셸에서 파일·프로세스를 다루고, make 로 여러 파일을 빌드할 수 있다.
+        terms: [linux-basic-commands, shell, environment-variable, makefile]
+      - title: 프로그램의 기계 수준 표현
+        goal: C 함수 호출이 스택 프레임으로 바뀌는 모습을 그리고, 버퍼 오버플로가 왜 위험한지 설명할 수 있다.
+        terms: [assembly-language, calling-convention, process-memory-layout, buffer-overflow]
+      - title: 링킹과 실행 파일
+        goal: 정적 링킹과 동적 링킹의 차이, 실행 파일 안에 무엇이 들어 있는지 설명할 수 있다.
+        terms: [compilation-pipeline, linker, static-dynamic-library, elf]
+      - title: 시스템 콜과 파일 입출력
+        goal: 시스템 콜이 일반 함수 호출과 어떻게 다른지, 파일 디스크립터가 무엇을 가리키는지 말할 수 있다.
+        terms: [system-call, kernel-user-mode, file-descriptor, pipe-redirection]
+      - title: 프로세스 제어
+        goal: fork 와 exec 로 새 프로그램을 실행하고, 시그널과 좀비 프로세스를 처리하는 코드를 짤 수 있다.
+        terms: [process, fork-exec, signal, zombie-process, daemon]
+      - title: 동시성과 네트워크
+        goal: 스레드와 소켓으로 여러 클라이언트를 받는 서버의 구조를 설명할 수 있다.
+        terms: [thread, race-condition, mutex, socket, blocking-nonblocking, io-multiplexing]
+
+  - id: web-programming
+    year: 2
+    track: elective
+    name: 웹 프로그래밍
+    aka: [웹 프로그래밍 기초, 인터넷 프로그래밍, 웹 응용]
+    summary: HTML·CSS·JavaScript 로 화면을 만들고, 서버와 데이터베이스를 붙여 동작하는 웹 서비스를 완성해 본다.
+    why: 캡스톤과 개인 프로젝트의 대부분이 웹으로 만들어진다. 화면·서버·DB 가 어떻게 주고받는지 한 번 끝까지 만들어 보면 네트워크·데이터베이스 수업의 내용이 어디에 쓰이는지 보인다.
+    prereq: [programming-basics]
+    units:
+      - title: 화면 만들기
+        goal: 의미에 맞는 태그로 문서를 짜고 flex·grid 로 반응형 배치를 만들 수 있다.
+        terms: [html-css-js, semantic-html, flexbox-grid, responsive-design, a11y]
+      - title: 브라우저에서 동작시키기
+        goal: DOM 을 조작하고 이벤트를 처리하며, fetch 로 서버에서 데이터를 받아 화면에 그릴 수 있다.
+        terms: [dom, event-bubbling, fetch, json, promise-async-await]
+      - title: HTTP 와 API
+        goal: 요청·응답의 구조를 읽고, REST 규칙에 맞는 API 주소를 설계할 수 있다.
+        terms: [http, http-methods, http-status-code, rest, api, cors]
+      - title: 서버와 데이터
+        goal: 웹 프레임워크로 CRUD API 를 만들고 로그인 상태를 유지하는 두 가지 방식을 설명할 수 있다.
+        terms: [web-framework, crud, sql, cookie-vs-session, authentication-authorization, validation]
+      - title: 요즘의 프론트엔드
+        goal: 컴포넌트 기반 개발과 CSR·SSR 의 차이를 설명할 수 있다.
+        terms: [react, component-props-state, spa-mpa, csr-ssr-ssg, static-hosting]
+
+  - id: open-source-software
+    year: 2
+    track: elective
+    name: 오픈소스 소프트웨어
+    aka: [오픈소스 SW 개론, 오픈소스 기초 프로젝트, 소프트웨어 개발 도구]
+    summary: Git·GitHub·리눅스 명령줄로 다른 사람과 함께 코드를 만드는 방법.
+    why: 3학년부터의 팀 과제와 캡스톤, 그리고 취업 후의 모든 협업이 Git 과 풀 리퀘스트 위에서 이루어진다. 도구에 서툴면 팀 프로젝트의 절반을 충돌 해결에 쓴다.
+    prereq: [programming-basics]
+    units:
+      - title: 명령줄과 개발 환경
+        goal: 터미널에서 파일을 다루고 패키지 관리자로 라이브러리를 설치할 수 있다.
+        terms: [linux-basic-commands, shell, package-manager, virtualenv]
+      - title: Git 으로 기록하기
+        goal: 커밋·브랜치·머지의 관계를 그림으로 그리고, 충돌을 직접 해결할 수 있다.
+        terms: [git, commit-branch-merge, gitignore, merge-conflict, rebase]
+      - title: GitHub 로 협업하기
+        goal: 이슈를 만들고 풀 리퀘스트로 리뷰를 받아 병합하는 흐름을 끝까지 해 볼 수 있다.
+        terms: [github-issues, pull-request, git-flow, semantic-commit, readme]
+      - title: 오픈소스의 규칙
+        goal: MIT·GPL 같은 라이선스의 차이를 설명하고, 버전 번호가 뜻하는 바를 읽을 수 있다.
+        terms: [open-source-license, semver, coding-convention, linter-formatter]
+      - title: 자동화
+        goal: 푸시할 때마다 테스트가 자동으로 도는 설정을 만들 수 있다.
+        terms: [ci-cd, github-actions]
+
+  # ------------------------------------------------------------------ 3학년
+  - id: algorithms
+    year: 3
+    track: core
+    name: 알고리즘
+    aka: [알고리즘 분석, 알고리즘 설계와 분석, 컴퓨터 알고리즘]
+    summary: 분할 정복·탐욕·동적 계획법 같은 설계 기법과, 알고리즘이 맞고 빠르다는 것을 증명하는 방법.
+    why: 문제를 보고 "이건 DP 다", "이건 최단 경로다"라고 틀을 알아보는 눈을 기른다. 코딩테스트의 본체이고, 풀 수 없는 문제(NP-완전)를 알아보고 포기할 줄 아는 것도 여기서 배운다.
+    prereq: [data-structures, discrete-math]
+    units:
+      - title: 분석 도구
+        goal: 재귀 알고리즘의 수행 시간을 점화식으로 세우고 마스터 정리로 풀 수 있다.
+        terms: [big-o, recurrence-relation, master-theorem, amortized-analysis]
+      - title: 분할 정복과 정렬
+        goal: 병합 정렬·퀵 정렬을 분할 정복으로 설명하고, 비교 정렬이 O(n log n) 보다 빨라질 수 없는 이유를 말할 수 있다.
+        terms: [divide-and-conquer, sorting, binary-search]
+      - title: 탐욕과 동적 계획법
+        goal: 탐욕법이 통하는 조건을 말하고, 겹치는 부분 문제를 찾아 DP 점화식을 세울 수 있다.
+        terms: [greedy, dynamic-programming, memoization, backtracking]
+      - title: 그래프 알고리즘
+        goal: 상황에 맞는 최단 경로 알고리즘을 고르고, 최소 신장 트리와 위상 정렬을 구현할 수 있다.
+        terms: [bfs-dfs, topological-sort, dijkstra, bellman-ford, floyd-warshall, mst, union-find, network-flow]
+      - title: 문자열과 구간
+        goal: KMP 가 불일치 후 어디까지 건너뛰는지 설명하고, 구간 질의를 빠르게 처리하는 구조를 고를 수 있다.
+        terms: [kmp, two-pointers, segment-tree, trie]
+      - title: 풀기 어려운 문제
+        goal: P·NP·NP-완전의 뜻을 구분하고, 어떤 문제가 NP-완전임을 보이는 절차를 말할 수 있다.
+        terms: [p-vs-np, np-complete, reduction]
+
+  - id: operating-systems
+    year: 3
+    track: core
+    name: 운영체제
+    aka: [운영체제론, 오퍼레이팅 시스템]
+    summary: 프로세스·스레드·동기화·메모리·파일 시스템. 여러 프로그램이 한 컴퓨터를 나눠 쓰게 하는 소프트웨어.
+    why: 서버가 느려지거나 멈출 때의 원인(교착 상태, 메모리 부족, 컨텍스트 스위칭)이 전부 이 과목의 주제다. 기술 면접에서 가장 많이 묻는 과목이고, 컨테이너·가상화·분산 시스템을 이해하는 바탕이다.
+    prereq: [computer-architecture, data-structures, system-programming]
+    units:
+      - title: 운영체제의 구조
+        goal: 커널 모드와 사용자 모드를 나누는 이유, 시스템 콜과 인터럽트가 커널로 들어가는 길임을 설명할 수 있다.
+        terms: [kernel, kernel-user-mode, system-call, interrupt, boot-process]
+      - title: 프로세스와 스레드
+        goal: 프로세스와 스레드의 차이, 컨텍스트 스위칭 때 무엇이 저장되는지 설명할 수 있다.
+        terms: [process, pcb, context-switching, thread, multiprocess-multithread, ipc]
+      - title: CPU 스케줄링
+        goal: FCFS·SJF·RR·우선순위 스케줄링의 간트 차트를 그리고 평균 대기 시간을 계산할 수 있다.
+        terms: [scheduler, scheduling-algorithms, concurrency-parallelism]
+      - title: 동기화
+        goal: 경쟁 상태가 생기는 코드를 찾아 뮤텍스·세마포어로 고치고, 생산자-소비자 문제를 풀 수 있다.
+        terms: [race-condition, critical-section, synchronization, mutex, semaphore, monitor-condition-variable, classic-sync-problems]
+      - title: 교착 상태
+        goal: 교착 상태의 네 가지 조건을 대고, 예방·회피·탐지 방법을 구분할 수 있다.
+        terms: [deadlock, bankers-algorithm]
+      - title: 메모리 관리
+        goal: 가상 주소가 물리 주소로 바뀌는 과정을 그리고, 페이지 교체 알고리즘별 페이지 폴트 수를 셀 수 있다.
+        terms: [virtual-memory, paging-segmentation, tlb, page-fault, page-replacement, thrashing]
+      - title: 저장 장치와 파일 시스템
+        goal: 파일이 디스크 블록에 저장되는 방식과 아이노드의 역할, 디스크 스케줄링이 줄이려는 것을 설명할 수 있다.
+        terms: [file-system, inode, file-descriptor, disk-scheduling, raid]
+      - title: 가상화
+        goal: 가상 머신과 컨테이너가 각각 무엇을 격리하는지 설명할 수 있다.
+        terms: [virtualization, hypervisor, vm-vs-container]
+
+  - id: database-systems
+    year: 3
+    track: core
+    name: 데이터베이스
+    aka: [데이터베이스 시스템, 데이터베이스 개론, 데이터베이스 설계]
+    summary: 관계형 모델·SQL·정규화·인덱스·트랜잭션. 데이터를 잃지 않고 빠르게 찾게 하는 방법.
+    why: 거의 모든 서비스가 DB 위에 있다. 테이블을 잘못 나누면 데이터가 꼬이고, 인덱스를 모르면 느려지고, 트랜잭션을 모르면 돈이 두 번 빠진다. 백엔드 면접의 단골 주제다.
+    prereq: [data-structures]
+    units:
+      - title: 관계형 모델
+        goal: 현실의 요구 사항을 ER 다이어그램으로 그리고 테이블과 키로 옮길 수 있다.
+        terms: [rdbms, schema, erd, primary-foreign-key, constraint, relational-algebra]
+      - title: SQL
+        goal: 조인·서브쿼리·집계를 써서 여러 테이블에서 원하는 결과를 뽑을 수 있다.
+        terms: [sql, crud, join, subquery, group-by-aggregate, view]
+      - title: 정규화
+        goal: 함수 종속을 찾아 테이블을 3정규형까지 나누고, 일부러 합치는 경우를 설명할 수 있다.
+        terms: [functional-dependency, normalization, denormalization]
+      - title: 저장과 질의 처리
+        goal: B-트리 인덱스가 검색을 빠르게 하는 원리를 설명하고, 실행 계획을 읽어 느린 이유를 찾을 수 있다.
+        terms: [index, b-tree, query-plan, n-plus-one]
+      - title: 트랜잭션과 동시성
+        goal: ACID 를 예로 설명하고, 격리 수준마다 생길 수 있는 이상 현상을 구분할 수 있다.
+        terms: [transaction-acid, isolation-level, db-lock, two-phase-locking, mvcc, optimistic-pessimistic-lock]
+      - title: 장애와 복구
+        goal: 로그를 먼저 쓰는 이유와, 장애 뒤에 무엇을 다시 하고 무엇을 되돌리는지 설명할 수 있다.
+        terms: [wal-recovery, backup-restore, replication]
+      - title: 관계형 너머
+        goal: NoSQL 의 종류와 CAP 정리가 말하는 선택을 설명할 수 있다.
+        terms: [nosql, document-db, key-value-store, cap-theorem, sharding]
+
+  - id: computer-networks
+    year: 3
+    track: core
+    name: 컴퓨터 네트워크
+    aka: [데이터 통신, 컴퓨터 통신, 네트워크 프로그래밍]
+    summary: 계층 모델을 따라 내려가며 HTTP·TCP·IP·이더넷이 각각 무엇을 책임지는지 배운다.
+    why: 서비스 장애의 절반은 네트워크에서 난다. "연결이 안 된다"를 DNS 문제인지, 포트 문제인지, TCP 재전송 문제인지 층별로 나눠 볼 수 있어야 한다. 분산 시스템·보안·클라우드가 이 과목 위에 선다.
+    prereq: [system-programming]
+    units:
+      - title: 계층과 패킷
+        goal: 데이터가 계층을 내려가며 헤더가 붙는 과정을 그리고, 지연과 처리량을 구분할 수 있다.
+        terms: [osi-model, packet, network-encapsulation, latency-bandwidth]
+      - title: 응용 계층
+        goal: DNS 조회와 HTTP 요청·응답의 흐름을 순서대로 설명할 수 있다.
+        terms: [http, http-versions, dns, dns-record, socket, port]
+      - title: 전송 계층
+        goal: TCP 가 신뢰성을 만드는 방법(순서 번호, 재전송, 창)을 설명하고, 흐름 제어와 혼잡 제어를 구분할 수 있다.
+        terms: [tcp-udp, reliable-data-transfer, three-way-handshake, four-way-handshake, flow-control, congestion-control]
+      - title: 네트워크 계층
+        goal: 서브넷 마스크로 주소 범위를 계산하고, 라우터가 다음 홉을 정하는 방식을 설명할 수 있다.
+        terms: [ip-address, ipv4-ipv6, subnet-cidr, nat, dhcp, router-switch, routing-algorithm, bgp, icmp]
+      - title: 링크 계층
+        goal: 같은 네트워크 안에서 프레임이 MAC 주소로 전달되는 과정과 오류 검출 방법을 설명할 수 있다.
+        terms: [mac-address, arp, ethernet-csma, error-detection-crc, mtu]
+      - title: 보안과 현대 웹
+        goal: HTTPS 가 무엇을 암호화하고 무엇을 보증하는지, CDN 과 로드 밸런서가 어디에 놓이는지 설명할 수 있다.
+        terms: [https, tls, firewall, load-balancer, cdn, websocket]
+
+  - id: software-engineering
+    year: 3
+    track: core
+    name: 소프트웨어 공학
+    aka: [소프트웨어 공학 개론, 소프트웨어 설계, 객체지향 설계]
+    summary: 요구 사항 → 설계 → 구현 → 테스트 → 유지보수. 여럿이 오래 쓸 소프트웨어를 만드는 절차와 원칙.
+    why: 혼자 짜는 과제와 팀이 1년 넘게 고치는 제품은 전혀 다른 문제다. 캡스톤과 실무에서 겪을 "요구가 바뀐다", "남의 코드를 고쳐야 한다", "테스트가 없다"를 다루는 언어를 준다.
+    prereq: [object-oriented-programming]
+    units:
+      - title: 개발 프로세스
+        goal: 폭포수와 애자일의 차이를 설명하고, 스크럼의 한 스프린트가 어떻게 흘러가는지 말할 수 있다.
+        terms: [waterfall, agile-scrum, kanban, backlog, retrospective]
+      - title: 요구 사항
+        goal: 요구 사항을 사용자 스토리와 유스케이스로 적고, 기능·비기능 요구를 구분할 수 있다.
+        terms: [requirements-spec, user-story, use-case, mvp]
+      - title: 설계와 모델링
+        goal: UML 로 구조와 흐름을 그리고, 결합도와 응집도로 설계를 평가할 수 있다.
+        terms: [uml-class-diagram, sequence-diagram, erd, c4-model, coupling-cohesion, solid]
+      - title: 아키텍처
+        goal: 계층형·MVC·클린 아키텍처가 각각 무엇을 분리하려는지 설명할 수 있다.
+        terms: [layered-architecture, mvc-mvvm, clean-architecture, design-pattern, trade-off]
+      - title: 테스트
+        goal: 단위·통합·시스템 테스트를 구분하고, 블랙박스 기법으로 테스트 케이스를 뽑을 수 있다.
+        terms: [testing-levels, black-white-box-testing, tdd, mocking, code-coverage]
+      - title: 유지보수와 형상 관리
+        goal: 코드 스멜을 찾아 리팩터링하고, 브랜치 전략과 자동 배포가 왜 필요한지 설명할 수 있다.
+        terms: [refactoring, code-smell, technical-debt, legacy-code, git-flow, ci-cd]
+
+  - id: programming-languages
+    year: 3
+    track: elective
+    name: 프로그래밍 언어론
+    aka: [프로그래밍 언어, 프로그래밍 언어 개념, 프로그래밍 언어 구조론]
+    summary: 언어마다 다른 겉모습 아래의 공통 개념 — 문법, 타입, 스코프, 평가 전략, 패러다임.
+    why: 새 언어를 배울 때마다 처음부터 외우는 대신 "이 언어의 타입 시스템은 이쪽, 평가는 이쪽"으로 분류하게 된다. 함수형 개념(클로저, 불변, 고차 함수)은 요즘 모든 언어에 들어와 있다.
+    prereq: [object-oriented-programming, discrete-math]
+    units:
+      - title: 언어를 정의하는 법
+        goal: BNF 문법을 읽고 문장의 파스 트리를 그릴 수 있다.
+        terms: [programming-paradigm, context-free-grammar, ast, compiler-interpreter]
+      - title: 이름과 스코프
+        goal: 정적 스코프에서 변수가 어디를 가리키는지 추적하고, 클로저가 무엇을 붙잡는지 설명할 수 있다.
+        terms: [scope, closure, call-by-value-reference, stack-heap-memory]
+      - title: 타입 시스템
+        goal: 정적·동적, 강한·약한 타입을 구분하고, 타입 추론과 제네릭이 주는 이점을 말할 수 있다.
+        terms: [type-system, static-dynamic-typing, type-inference, structural-typing, generics]
+      - title: 함수형 프로그래밍
+        goal: 고차 함수와 불변 데이터로 코드를 짜고, 람다 계산이 무엇의 모델인지 설명할 수 있다.
+        terms: [functional-programming, higher-order-function, immutability, lambda-calculus, tail-recursion, lazy-evaluation]
+      - title: 메모리와 실행
+        goal: 가비지 컬렉션 방식들을 비교하고, 예외와 비동기가 제어 흐름을 어떻게 바꾸는지 말할 수 있다.
+        terms: [garbage-collection, exception, generator-iterator, metaprogramming]
+
+  - id: automata-theory
+    year: 3
+    track: elective
+    name: 오토마타와 계산 이론
+    aka: [형식언어와 오토마타, 계산 이론, 오토마타 이론]
+    summary: 유한 오토마타 → 푸시다운 오토마타 → 튜링 기계. 컴퓨터가 풀 수 있는 문제의 경계를 긋는 이론.
+    why: 정규 표현식이 왜 괄호 짝을 못 맞추는지, 왜 "모든 프로그램의 버그를 찾아 주는 프로그램"은 만들 수 없는지를 증명으로 배운다. 컴파일러의 렉서·파서가 이 과목의 직접적인 응용이다.
+    prereq: [discrete-math]
+    units:
+      - title: 유한 오토마타와 정규 언어
+        goal: 간단한 언어를 받아들이는 DFA 를 그리고, NFA 를 DFA 로 바꿀 수 있다.
+        terms: [finite-automata, dfa-nfa, regular-language, regex]
+      - title: 정규 언어의 한계
+        goal: 펌핑 보조정리로 어떤 언어가 정규 언어가 아님을 보일 수 있다.
+        terms: [pumping-lemma]
+      - title: 문맥 자유 언어
+        goal: 문맥 자유 문법을 쓰고, 스택이 있어야 받아들일 수 있는 언어의 예를 들 수 있다.
+        terms: [context-free-grammar, pushdown-automata, chomsky-hierarchy]
+      - title: 튜링 기계와 계산 가능성
+        goal: 튜링 기계의 동작을 설명하고, 정지 문제가 결정 불가능한 이유를 줄거리로 말할 수 있다.
+        terms: [turing-machine, church-turing-thesis, decidability, halting-problem]
+      - title: 계산 복잡도
+        goal: 환원으로 문제의 어려움을 비교하고, P 와 NP 의 관계가 왜 미해결 문제인지 설명할 수 있다.
+        terms: [reduction, p-vs-np, np-complete]
+
+  - id: compilers
+    year: 3
+    track: elective
+    name: 컴파일러
+    aka: [컴파일러 구성, 컴파일러 설계, 컴파일러 개론]
+    summary: 소스 코드를 토큰 → 트리 → 중간 표현 → 기계어로 바꾸는 단계를 직접 구현해 본다.
+    why: 오류 메시지가 왜 그렇게 나오는지, 최적화 옵션이 무엇을 하는지, 린터와 트랜스파일러가 어떻게 동작하는지 알게 된다. 오토마타 이론과 컴퓨터구조가 한 프로그램 안에서 만나는 과목이다.
+    prereq: [automata-theory, computer-architecture]
+    units:
+      - title: 전체 구조
+        goal: 컴파일러의 단계들을 순서대로 대고, 인터프리터·JIT 과의 차이를 설명할 수 있다.
+        terms: [compilation-pipeline, compiler-interpreter, transpiler]
+      - title: 어휘 분석
+        goal: 정규 표현식으로 토큰을 정의하고 렉서가 그것을 오토마타로 처리함을 설명할 수 있다.
+        terms: [lexer, regex, finite-automata]
+      - title: 구문 분석
+        goal: 문법에서 파스 트리를 만들고, 하향식(LL)과 상향식(LR) 파싱의 차이를 말할 수 있다.
+        terms: [parser, context-free-grammar, ll-lr-parsing, ast]
+      - title: 의미 분석
+        goal: 심벌 테이블로 이름을 찾고 타입 검사를 하는 과정을 설명할 수 있다.
+        terms: [semantic-analysis, symbol-table, type-system]
+      - title: 중간 표현과 최적화
+        goal: 코드를 3-주소 코드로 옮기고, 대표적인 최적화 두세 가지가 무엇을 없애는지 설명할 수 있다.
+        terms: [ir, ssa-three-address-code, compiler-optimization, llvm]
+      - title: 코드 생성과 실행 환경
+        goal: 변수를 레지스터에 배정하는 문제와 함수 호출 규약, 바이트코드 가상 머신의 동작을 설명할 수 있다.
+        terms: [code-generation, register-allocation, calling-convention, linker, bytecode-vm, jit]
+
+  - id: artificial-intelligence
+    year: 3
+    track: elective
+    name: 인공지능
+    aka: [인공지능 개론, 인공지능 기초]
+    summary: 탐색·게임·제약 만족·확률 추론·강화 학습. 학습 이전부터 있던 "생각하는 프로그램"의 고전 기법과 머신러닝 입문.
+    why: 머신러닝·딥러닝 과목으로 가기 전에 "문제를 상태와 행동으로 모델링한다"는 사고방식을 배운다. A* 는 길 찾기·게임에, MDP 는 강화 학습에 그대로 쓰인다.
+    prereq: [data-structures, probability-statistics]
+    units:
+      - title: 탐색으로 문제 풀기
+        goal: 문제를 상태 공간으로 표현하고, 휴리스틱이 좋으면 A* 가 왜 빨라지는지 설명할 수 있다.
+        terms: [state-space-search, bfs-dfs, a-star]
+      - title: 게임과 제약
+        goal: 미니맥스 트리에서 가지치기되는 부분을 표시하고, 스도쿠를 제약 만족 문제로 적을 수 있다.
+        terms: [minimax, constraint-satisfaction, backtracking]
+      - title: 불확실성 다루기
+        goal: 베이즈 정리로 믿음을 갱신하고, 베이지안 네트워크가 변수 사이의 의존을 어떻게 그리는지 설명할 수 있다.
+        terms: [bayes-theorem, bayesian-network]
+      - title: 순차적 의사 결정
+        goal: MDP 의 구성 요소를 대고, 강화 학습이 보상으로 정책을 배우는 과정을 설명할 수 있다.
+        terms: [markov-decision-process, reinforcement-learning]
+      - title: 학습으로 넘어가기
+        goal: 지도·비지도·강화 학습을 구분하고, 신경망이 무엇을 조정하며 배우는지 말할 수 있다.
+        terms: [machine-learning, learning-paradigms, classification-regression, neural-network]
+
+  - id: embedded-systems
+    year: 3
+    track: elective
+    name: 임베디드 시스템
+    aka: [마이크로프로세서, 마이크로프로세서 응용, 임베디드 소프트웨어]
+    summary: 운영체제 없이(또는 아주 작은 OS 위에서) 마이크로컨트롤러의 핀·타이머·통신을 직접 제어하는 프로그래밍.
+    why: 가전·자동차·로봇·IoT 기기 안에서 도는 소프트웨어다. 레지스터에 값을 써서 LED 를 켜 보면 컴퓨터구조에서 배운 메모리 맵·인터럽트가 실물로 확인된다.
+    prereq: [digital-logic, computer-architecture]
+    units:
+      - title: 마이크로컨트롤러와 개발 환경
+        goal: MCU 와 일반 PC 의 차이를 대고, PC 에서 빌드한 코드를 보드에 올리는 과정을 설명할 수 있다.
+        terms: [microcontroller, firmware, bare-metal-programming, cross-compile, bootloader, arduino, raspberry-pi]
+      - title: 입출력 제어
+        goal: 레지스터에 값을 써서 핀을 제어하고, 아날로그 신호를 읽고 PWM 으로 밝기를 조절할 수 있다.
+        terms: [memory-mapped-io, gpio, adc, pwm]
+      - title: 타이머와 인터럽트
+        goal: 폴링과 인터럽트 방식의 차이를 설명하고, 타이머 인터럽트로 주기 작업을 만들 수 있다.
+        terms: [timer-counter, interrupt, polling, watchdog-timer]
+      - title: 통신
+        goal: UART·I2C·SPI 의 선 수와 속도, 용도를 비교할 수 있다.
+        terms: [uart, i2c-spi, ble, mqtt, iot]
+      - title: 실시간 운영체제
+        goal: RTOS 가 일반 OS 와 다르게 보장하는 것과 디바이스 드라이버의 역할을 설명할 수 있다.
+        terms: [rtos, device-driver, scheduler]
+
+  - id: mobile-programming
+    year: 3
+    track: elective
+    name: 모바일 프로그래밍
+    aka: [모바일 앱 프로그래밍, 안드로이드 프로그래밍, 앱 프로그래밍]
+    summary: Android 나 iOS 앱을 직접 만들어 화면·생명주기·저장·알림·배포까지 한 바퀴 돌아 본다.
+    why: 앱은 화면이 언제든 꺼지고 다시 켜지는 환경에서 돈다. 생명주기와 권한을 이해하지 못하면 "화면을 돌리면 데이터가 날아가는" 버그를 만든다. 캡스톤에서 앱을 고르는 팀이 많다.
+    prereq: [object-oriented-programming]
+    units:
+      - title: 플랫폼 고르기
+        goal: 네이티브와 크로스 플랫폼의 장단점을 대고 프로젝트에 맞는 것을 고를 수 있다.
+        terms: [android, ios, native-vs-cross-platform, flutter, react-native]
+      - title: 언어와 UI
+        goal: 선언형 UI 로 화면을 만들고 상태가 바뀌면 화면이 다시 그려지는 흐름을 설명할 수 있다.
+        terms: [kotlin, swift, jetpack-compose, swiftui, mvc-mvvm]
+      - title: 생명주기와 데이터
+        goal: 앱이 백그라운드로 갈 때 무엇을 저장해야 하는지, 기기 안 저장소의 종류를 구분할 수 있다.
+        terms: [app-lifecycle, mobile-local-storage, mobile-permissions]
+      - title: 서버와 연결
+        goal: REST API 를 호출해 목록을 보여 주고, 푸시 알림과 딥링크가 동작하는 구조를 설명할 수 있다.
+        terms: [rest, json, push-notification, deep-link, webview]
+      - title: 출시
+        goal: 앱 서명과 스토어 심사 절차를 알고, 출시 후 크래시를 추적하는 방법을 말할 수 있다.
+        terms: [app-signing, app-store-review, mobile-crash-reporting]
+
+  # ------------------------------------------------------------------ 4학년
+  - id: machine-learning
+    year: 4
+    track: elective
+    name: 기계학습
+    aka: [머신러닝, 기계학습 개론, 패턴 인식]
+    summary: 데이터에서 규칙을 배우는 모델 — 회귀, 분류, 군집 — 과 그것을 올바르게 평가하는 방법.
+    why: 딥러닝 이전의 모델(선형 회귀, 결정 트리, SVM)은 지금도 표 형태 데이터에서 가장 먼저 시도하는 기준선이다. 과적합·검증·데이터 누수 같은 개념은 딥러닝과 LLM 을 다룰 때도 그대로 적용된다.
+    prereq: [linear-algebra, probability-statistics, artificial-intelligence]
+    units:
+      - title: 학습이란
+        goal: 지도·비지도 학습을 구분하고, 데이터를 학습·검증·시험용으로 나누는 이유를 설명할 수 있다.
+        terms: [machine-learning, learning-paradigms, train-validation-test, classification-regression]
+      - title: 선형 모델
+        goal: 선형 회귀와 로지스틱 회귀가 무엇을 예측하고 어떤 손실을 줄이는지 설명할 수 있다.
+        terms: [linear-regression, logistic-regression, loss-function, gradient-descent]
+      - title: 일반화
+        goal: 편향-분산 절충으로 과적합을 설명하고, 정규화와 교차 검증으로 대응할 수 있다.
+        terms: [overfitting, bias-variance-tradeoff, regularization, cross-validation, hyperparameter]
+      - title: 평가
+        goal: 정확도가 속이는 경우를 들고, 정밀도·재현율 중 무엇을 볼지 상황에 따라 고를 수 있다.
+        terms: [precision-recall-f1, data-leakage, feature-engineering]
+      - title: 고전 모델
+        goal: 결정 트리·앙상블·SVM·k-NN·나이브 베이즈가 각각 어떻게 경계를 긋는지 한 문장씩 설명할 수 있다.
+        terms: [decision-tree, ensemble-learning, svm, knn, naive-bayes]
+      - title: 비지도 학습
+        goal: k-평균으로 군집을 나누고, PCA 로 차원을 줄이는 이유를 설명할 수 있다.
+        terms: [k-means, svd-pca]
+
+  - id: deep-learning
+    year: 4
+    track: elective
+    name: 딥러닝
+    aka: [심층학습, 딥러닝 개론, 인공신경망]
+    summary: 신경망을 깊게 쌓아 이미지·글·소리를 다루는 방법. 역전파부터 CNN, RNN, 트랜스포머까지.
+    why: 지금의 AI 서비스(LLM, 이미지 생성, 음성 인식)가 전부 이 과목의 모델이다. 구조를 알아야 "왜 GPU 메모리가 모자란지", "왜 학습이 안 되는지"를 추측이 아니라 원인으로 따질 수 있다.
+    prereq: [machine-learning]
+    units:
+      - title: 신경망의 기본
+        goal: 뉴런 한 개의 계산을 식으로 쓰고, 활성화 함수가 없으면 왜 층을 쌓아도 소용없는지 설명할 수 있다.
+        terms: [neural-network, activation-function, loss-function, model-parameters]
+      - title: 학습시키기
+        goal: 역전파가 연쇄 법칙으로 기울기를 구하는 과정을 작은 그래프에서 손으로 계산할 수 있다.
+        terms: [backpropagation, gradient-descent, optimizer, batch-epoch, hyperparameter]
+      - title: 학습이 잘 되게 하는 기법
+        goal: 기울기 소실이 생기는 이유를 말하고, 정규화 층과 드롭아웃이 각각 무엇을 막는지 설명할 수 있다.
+        terms: [vanishing-gradient, batch-normalization, dropout, overfitting, data-augmentation]
+      - title: 이미지 — CNN
+        goal: 합성곱 필터가 이미지에서 무엇을 뽑는지, 층이 깊어지면 무엇을 보게 되는지 설명할 수 있다.
+        terms: [cnn, transfer-learning]
+      - title: 순서 데이터 — RNN 에서 트랜스포머로
+        goal: RNN 의 한계와 어텐션이 그것을 푸는 방식을 설명하고, 트랜스포머의 구성 요소를 댈 수 있다.
+        terms: [rnn, lstm, attention, transformer, embedding]
+      - title: 생성 모델과 실전
+        goal: 생성 모델의 대표 방식을 구분하고, 사전 학습 모델을 미세 조정해 쓰는 흐름을 설명할 수 있다.
+        terms: [generative-model, fine-tuning, pytorch, gpu-cuda, checkpoint]
+
+  - id: information-security
+    year: 4
+    track: elective
+    name: 정보보호
+    aka: [컴퓨터 보안, 정보보안, 정보보호 개론, 암호학]
+    summary: 암호·인증·접근 제어의 원리와, 소프트웨어·웹·네트워크가 실제로 뚫리는 방식.
+    why: 보안은 따로 붙이는 기능이 아니라 설계 단계의 습관이다. 비밀번호를 어떻게 저장하고 입력을 어떻게 검증하는지 모르면 평범한 웹 과제도 사고가 난다. 정보보안기사와 보안 직무의 기초 과목이다.
+    prereq: [computer-networks, operating-systems]
+    units:
+      - title: 보안의 목표
+        goal: 기밀성·무결성·가용성을 예로 구분하고, 최소 권한 원칙이 왜 피해를 줄이는지 설명할 수 있다.
+        terms: [cia-triad, least-privilege, zero-trust]
+      - title: 암호
+        goal: 대칭키와 공개키 암호의 차이, 둘을 섞어 쓰는 이유, 키 교환이 푸는 문제를 설명할 수 있다.
+        terms: [encryption, symmetric-encryption, public-key-cryptography, diffie-hellman, hashing-vs-encryption]
+      - title: 무결성과 신원 확인
+        goal: 해시·MAC·전자 서명이 각각 무엇을 보증하는지 구분하고, 인증서 체인을 설명할 수 있다.
+        terms: [hash, hmac, digital-signature, certificate, tls]
+      - title: 인증과 접근 제어
+        goal: 비밀번호를 안전하게 저장하는 방법을 대고, 접근 제어 모델을 구분할 수 있다.
+        terms: [authentication-authorization, password-hashing, salt, mfa, access-control-models, rbac]
+      - title: 소프트웨어와 웹 취약점
+        goal: 버퍼 오버플로·SQL 인젝션·XSS·CSRF 가 각각 어떤 신뢰를 악용하는지 설명하고 방어법을 댈 수 있다.
+        terms: [buffer-overflow, sql-injection, xss, csrf, input-validation, owasp-top-10]
+      - title: 네트워크 공격과 방어
+        goal: 방화벽과 침입 탐지의 역할을 구분하고, 악성 코드와 사회공학 공격의 대표 유형을 댈 수 있다.
+        terms: [firewall, ids-ips, ddos, malware, social-engineering, penetration-test]
+
+  - id: distributed-systems
+    year: 4
+    track: elective
+    name: 분산 시스템과 클라우드
+    aka: [분산 시스템, 클라우드 컴퓨팅, 분산 컴퓨팅]
+    summary: 여러 컴퓨터가 하나처럼 동작하게 만들 때 생기는 문제(장애, 시계, 일관성)와 그 위에 세운 클라우드.
+    why: 사용자가 늘면 서버 한 대로는 버틸 수 없고, 여러 대가 되는 순간 "일부만 죽는" 장애가 일상이 된다. 대규모 서비스의 설계 면접 질문은 대부분 이 과목의 절충(일관성 대 가용성)을 묻는다.
+    prereq: [operating-systems, computer-networks, database-systems]
+    units:
+      - title: 분산 시스템이 어려운 이유
+        goal: 네트워크는 믿을 수 없다는 전제에서 어떤 문제가 생기는지 예를 들 수 있다.
+        terms: [distributed-system, fallacies-of-distributed-computing, heartbeat, split-brain]
+      - title: 시간과 순서
+        goal: 컴퓨터마다 시계가 다를 때 사건의 순서를 논리 시계로 정하는 방법을 설명할 수 있다.
+        terms: [clock-skew, logical-clock]
+      - title: 복제와 일관성
+        goal: CAP 정리가 강요하는 선택을 설명하고, 강한 일관성과 최종 일관성의 차이를 예로 들 수 있다.
+        terms: [replication, consistency-models, eventual-consistency, cap-theorem, quorum]
+      - title: 합의
+        goal: 여러 노드가 하나의 값에 합의해야 하는 이유와 Raft 의 리더 선출·로그 복제를 설명할 수 있다.
+        terms: [consensus, leader-election, raft, paxos, two-phase-commit]
+      - title: 확장
+        goal: 데이터를 여러 서버에 나누는 방법과, 서버가 늘거나 줄 때 일관된 해싱이 주는 이점을 설명할 수 있다.
+        terms: [scale-up-out, sharding, consistent-hashing, load-balancer, mapreduce]
+      - title: 클라우드
+        goal: 가상화와 컨테이너의 차이, IaaS·PaaS·SaaS 의 책임 범위를 구분할 수 있다.
+        terms: [virtualization, vm-vs-container, docker, kubernetes, iaas-paas-saas, autoscaling, serverless]
+      - title: 서비스 아키텍처
+        goal: 마이크로서비스가 주는 이점과 비용, 메시지 큐가 서비스 사이를 어떻게 느슨하게 잇는지 설명할 수 있다.
+        terms: [microservices, message-queue, idempotency, circuit-breaker]
+
+  - id: computer-graphics
+    year: 4
+    track: elective
+    name: 컴퓨터 그래픽스
+    aka: [컴퓨터 그래픽스 개론, 3D 그래픽스, 게임 프로그래밍]
+    summary: 3차원 장면이 좌표 변환·래스터화·셰이딩을 거쳐 화면의 픽셀이 되는 과정.
+    why: 게임·3D·AR/VR·시각화의 바탕이다. 선형대수가 "행렬 곱 = 회전과 이동"으로 눈에 보이는 과목이기도 하다.
+    prereq: [linear-algebra, data-structures]
+    units:
+      - title: 그래픽스 파이프라인
+        goal: 정점이 화면의 픽셀이 되기까지의 단계를 순서대로 댈 수 있다.
+        terms: [graphics-pipeline, graphics-api, mesh-polygon]
+      - title: 변환
+        goal: 이동·회전·투영을 4×4 행렬 하나로 표현하는 이유를 설명할 수 있다.
+        terms: [homogeneous-coordinates, coordinate-transform, linear-transformation]
+      - title: 래스터화와 가시성
+        goal: 삼각형을 픽셀로 채우는 과정과, 깊이 버퍼가 가려진 면을 처리하는 방법을 설명할 수 있다.
+        terms: [rasterization, z-buffer, anti-aliasing, lod-culling]
+      - title: 빛과 재질
+        goal: 퐁 조명 모델의 세 성분을 구분하고, 텍스처와 셰이더가 표면을 어떻게 꾸미는지 설명할 수 있다.
+        terms: [lighting-shading, texture-mapping, shader]
+      - title: 광선 추적과 실시간 렌더링
+        goal: 래스터화와 광선 추적의 차이를 설명하고, 게임 루프가 한 프레임에 하는 일을 댈 수 있다.
+        terms: [ray-tracing, game-loop, frame-rate, delta-time]
+
+  - id: data-science
+    year: 4
+    track: elective
+    name: 데이터 과학과 빅데이터
+    aka: [빅데이터 처리, 데이터 마이닝, 데이터 분석, 데이터 사이언스 개론]
+    summary: 데이터를 모으고 다듬고 분석하는 과정과, 한 대에 안 들어가는 데이터를 여러 대로 처리하는 기술.
+    why: 모델보다 데이터가 결과를 좌우한다. 결측치와 이상치를 어떻게 다뤘는지, 통계를 어떻게 읽었는지가 분석의 신뢰도를 정한다. 데이터 엔지니어·분석가 직무의 기초다.
+    prereq: [probability-statistics, database-systems]
+    units:
+      - title: 데이터 다듬기
+        goal: 표 데이터를 불러와 결측치와 이상치를 처리하고 그 선택의 근거를 댈 수 있다.
+        terms: [pandas-numpy, csv-parquet, missing-data, outlier, data-validation]
+      - title: 탐색과 통계
+        goal: 기술 통계와 시각화로 데이터를 요약하고, 검정 결과를 과장 없이 해석할 수 있다.
+        terms: [descriptive-stats, visualization, hypothesis-test, correlation-causation]
+      - title: 패턴 찾기
+        goal: 군집과 연관 규칙이 각각 어떤 질문에 답하는지 설명할 수 있다.
+        terms: [k-means, association-rule, feature-engineering]
+      - title: 저장과 파이프라인
+        goal: 거래용 DB 와 분석용 DB 를 나누는 이유와 ETL 파이프라인의 단계를 설명할 수 있다.
+        terms: [olap-oltp, data-warehouse, etl-pipeline, orchestration, data-lineage]
+      - title: 대용량 처리
+        goal: 맵리듀스가 일을 나누고 합치는 방식과, 배치 처리·스트림 처리의 차이를 설명할 수 있다.
+        terms: [mapreduce, hadoop-spark, stream-processing, message-queue]
+
+  - id: computer-vision
+    year: 4
+    track: elective
+    name: 영상 처리와 컴퓨터 비전
+    aka: [디지털 영상 처리, 컴퓨터 비전, 영상 처리]
+    summary: 이미지를 숫자 배열로 다루는 고전 기법(필터, 에지)과, 딥러닝으로 물체를 찾고 나누는 방법.
+    why: 자율주행·의료 영상·공장 검사·얼굴 인식이 모두 이 분야다. 고전 필터를 알면 CNN 의 합성곱이 무엇을 흉내 내는지 보인다.
+    prereq: [linear-algebra, programming-basics]
+    units:
+      - title: 디지털 영상
+        goal: 이미지가 픽셀·채널·비트 깊이로 저장되는 방식과 색 공간을 바꾸는 이유를 설명할 수 있다.
+        terms: [digital-image, color-space, image-histogram]
+      - title: 필터링
+        goal: 합성곱 커널로 흐림·선명화 필터를 적용하고, 에지 검출이 무엇의 변화를 찾는지 설명할 수 있다.
+        terms: [convolution-filter, edge-detection]
+      - title: 이진화와 형태
+        goal: 임계값으로 물체와 배경을 나누고, 침식·팽창으로 잡음을 정리할 수 있다.
+        terms: [thresholding-morphology]
+      - title: 특징
+        goal: 특징점과 기술자가 두 이미지의 같은 지점을 찾는 데 어떻게 쓰이는지 설명할 수 있다.
+        terms: [feature-descriptor]
+      - title: 딥러닝 기반 비전
+        goal: 분류·검출·분할 과제의 출력 형태를 구분하고, 사전 학습 모델을 가져다 쓰는 흐름을 설명할 수 있다.
+        terms: [cnn, object-detection, image-segmentation, data-augmentation, transfer-learning]
+
+  - id: natural-language-processing
+    year: 4
+    track: elective
+    name: 자연어 처리
+    aka: [자연어 처리 개론, 텍스트 마이닝, 언어 지능]
+    summary: 글을 숫자로 바꾸는 방법(토큰, 임베딩)부터 언어 모델, 트랜스포머, LLM 활용까지.
+    why: 검색·번역·챗봇·요약이 모두 여기서 나온다. LLM 을 API 로만 쓰더라도 토큰·컨텍스트·환각이 왜 생기는지 알아야 설계할 수 있다.
+    prereq: [machine-learning]
+    units:
+      - title: 글을 숫자로
+        goal: 문장을 토큰으로 나누고, 단어 빈도 기반 표현(TF-IDF)의 장점과 한계를 설명할 수 있다.
+        terms: [tokenization, token, tf-idf]
+      - title: 단어의 의미를 벡터로
+        goal: 비슷한 단어가 가까운 벡터가 되도록 학습하는 원리를 설명할 수 있다.
+        terms: [word2vec, embedding]
+      - title: 언어 모델
+        goal: 다음 단어의 확률을 예측한다는 관점에서 n-gram 과 신경망 언어 모델을 비교할 수 있다.
+        terms: [n-gram, rnn, seq2seq, attention]
+      - title: 트랜스포머와 사전 학습
+        goal: BERT 계열과 GPT 계열의 학습 방식 차이를 설명할 수 있다.
+        terms: [transformer, pretrained-language-model, fine-tuning, llm]
+      - title: LLM 활용과 평가
+        goal: 프롬프트와 검색 증강으로 답의 품질을 올리는 방법과, 생성 결과를 평가하는 지표의 한계를 설명할 수 있다.
+        terms: [context-window, prompt-engineering, rag, hallucination, bleu-rouge, llm-eval]
+
+  - id: human-computer-interaction
+    year: 4
+    track: elective
+    name: 인간-컴퓨터 상호작용
+    aka: [HCI, UX 디자인, 사용자 인터페이스 설계]
+    summary: 사람이 화면을 어떻게 보고 누르고 헷갈리는지에 근거해 인터페이스를 설계하고 검증하는 방법.
+    why: 기능이 다 돼도 쓰기 어려우면 아무도 쓰지 않는다. 캡스톤 발표에서 가장 먼저 평가받는 것도 화면이다. 사용성 테스트는 "내 생각엔 편하다"를 데이터로 바꾸는 방법이다.
+    prereq: [web-programming]
+    units:
+      - title: 사람을 이해하기
+        goal: 사용자의 머릿속 모델과 실제 동작이 어긋날 때 생기는 문제를 예로 들 수 있다.
+        terms: [ux-ui, mental-model, affordance, fitts-law, gestalt-principles]
+      - title: 조사와 정의
+        goal: 인터뷰·관찰 결과를 퍼소나와 사용자 흐름으로 정리할 수 있다.
+        terms: [user-research, persona, user-flow, information-architecture]
+      - title: 설계와 프로토타입
+        goal: 와이어프레임에서 프로토타입까지 충실도를 높여 가는 이유를 설명할 수 있다.
+        terms: [wireframe, prototype, visual-hierarchy, typography, design-system]
+      - title: 평가
+        goal: 휴리스틱 평가와 사용성 테스트를 구분하고, 테스트 과제를 설계할 수 있다.
+        terms: [heuristic-evaluation, usability-test, ab-test]
+      - title: 모두를 위한 설계
+        goal: 색 대비와 키보드 접근 같은 접근성 기준을 점검하고, 다크 패턴을 알아볼 수 있다.
+        terms: [a11y, color-contrast, dark-pattern]
+
+  - id: capstone-design
+    year: 4
+    track: core
+    name: 캡스톤 디자인
+    aka: [졸업 프로젝트, 종합 설계, 졸업 작품]
+    summary: 팀으로 주제를 정해 기획·설계·구현·발표까지 한 학기 이상 진행하는 졸업 프로젝트.
+    why: 4년 동안 배운 것을 하나의 결과물로 묶는 과목이고, 취업 포트폴리오의 중심이 된다. 무엇을 만들었는가보다 "왜 그렇게 결정했고 문제를 어떻게 풀었는가"를 설명할 수 있어야 한다.
+    prereq: [software-engineering, database-systems]
+    units:
+      - title: 주제와 범위
+        goal: 문제를 한 문장으로 정의하고, 한 학기 안에 끝낼 수 있는 최소 범위를 정할 수 있다.
+        terms: [prd, requirements-spec, mvp, user-story]
+      - title: 기술 결정
+        goal: 기술 스택을 고른 이유를 대안과 비교해 기록으로 남길 수 있다.
+        terms: [tech-stack-selection, trade-off, adr, erd, api]
+      - title: 팀으로 일하기
+        goal: 작업을 나누고 브랜치·리뷰·회고로 팀의 속도를 유지할 수 있다.
+        terms: [kanban, git-flow, pull-request, coding-convention, retrospective]
+      - title: 품질과 배포
+        goal: 테스트와 자동 배포를 붙여, 발표 당일에도 같은 결과가 나오게 만들 수 있다.
+        terms: [testing-levels, ci-cd, environments, logging]
+      - title: 기록과 발표
+        goal: README 와 문제 해결 기록을 포트폴리오로 쓸 수 있게 정리할 수 있다.
+        terms: [readme, troubleshooting-story, tech-decision-rationale, postmortem, portfolio]

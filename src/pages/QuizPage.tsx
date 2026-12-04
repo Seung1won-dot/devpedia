@@ -3,6 +3,7 @@ import type { Term } from '../types'
 import type { PageContext } from '../App'
 import { toHash } from '../lib/route'
 import { englishName } from '../lib/terms'
+import { courseTerms } from '../lib/curriculum'
 import { isAskable, makeQuiz, scoreByCategory, OPTION_COUNT, QUIZ_SIZE, type QuizQuestion, type Rng } from '../lib/quiz'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { SectionHead } from '../components/SectionHead'
@@ -13,11 +14,15 @@ import { Icon } from '../components/Icon'
 type Phase = 'setup' | 'play' | 'done'
 const ALL = 'all'
 const STARRED = 'starred'
+/** 과목 범위는 분야 코드와 겹치지 않게 접두어를 붙인다 */
+const COURSE = 'course:'
 
 interface Props {
   ctx: PageContext
   /** #/quiz/<code> 로 들어오면 그 분야가 미리 골라져 있다 */
   code?: string
+  /** #/quiz/course/<id> 로 들어오면 그 과목이 미리 골라져 있다 */
+  course?: string
   /** 테스트에서 문제·보기 순서를 고정할 때만 넣는다 */
   rng?: Rng
 }
@@ -35,11 +40,12 @@ function verdict(correct: number, total: number): string {
 }
 
 /** 랜덤 퀴즈 — 한 줄 정의를 보고 맞는 용어를 고르는 4지선다 10문제. 점수는 저장하지 않는다. */
-export function QuizPage({ ctx, code, rng }: Props) {
+export function QuizPage({ ctx, code, course, rng }: Props) {
   const { data, stars, toggleStar } = ctx
   const { terms, categories } = data.bundle
 
-  const [scope, setScope] = useState<string>(code ?? ALL)
+  const courses = data.bundle.curriculum?.courses ?? []
+  const [scope, setScope] = useState<string>(course ? COURSE + course : (code ?? ALL))
   const [phase, setPhase] = useState<Phase>('setup')
   const [questions, setQuestions] = useState<QuizQuestion[]>([])
   const [index, setIndex] = useState(0)
@@ -56,10 +62,23 @@ export function QuizPage({ ctx, code, rng }: Props) {
   const scopeTerms = useMemo(() => {
     if (scope === ALL) return terms
     if (scope === STARRED) return terms.filter((t) => stars.has(t.id))
+    if (scope.startsWith(COURSE)) {
+      const c = courses.find((x) => x.id === scope.slice(COURSE.length))
+      return c ? courseTerms(c, data.byId) : []
+    }
     return terms.filter((t) => t.category === scope)
-  }, [terms, stars, scope])
-  const available = scope === ALL ? askable.length : scope === STARRED ? starredAskable.length : (askableByCategory.get(scope) ?? 0)
-  const scopeName = scope === ALL ? '전체 분야' : scope === STARRED ? '별표한 용어' : (data.categories.get(scope)?.name ?? scope)
+  }, [terms, stars, scope, courses, data.byId])
+  const scopeCourse = scope.startsWith(COURSE) ? courses.find((x) => x.id === scope.slice(COURSE.length)) : undefined
+  const available =
+    scope === ALL
+      ? askable.length
+      : scope === STARRED
+        ? starredAskable.length
+        : scope.startsWith(COURSE)
+          ? scopeTerms.filter(isAskable).length
+          : (askableByCategory.get(scope) ?? 0)
+  const scopeName =
+    scope === ALL ? '전체 분야' : scope === STARRED ? '별표한 용어' : scopeCourse ? scopeCourse.name : (data.categories.get(scope)?.name ?? scope)
 
   const questionRef = useRef<HTMLHeadingElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -310,6 +329,15 @@ export function QuizPage({ ctx, code, rng }: Props) {
             <select value={scope} onChange={(e) => setScope(e.target.value)}>
               <option value={ALL}>전체 분야</option>
               <option value={STARRED}>별표한 용어</option>
+              {courses.length > 0 && (
+                <optgroup label="과목 (로드맵)">
+                  {courses.map((c) => (
+                    <option key={c.id} value={COURSE + c.id}>
+                      {c.year}학년 · {c.name}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
               <optgroup label="분야">
                 {categories.map((c) => (
                   <option key={c.code} value={c.code}>
