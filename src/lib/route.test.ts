@@ -16,6 +16,7 @@ describe('parseHash', () => {
     expect(parseHash('#/quiz/network')).toEqual({ kind: 'quiz', code: 'network' })
     expect(parseHash('#/quiz/Bad_Code').kind).toBe('notFound')
     expect(parseHash('#/quiz/course/os')).toEqual({ kind: 'quiz', course: 'os' })
+    expect(parseHash('#/quiz/review')).toEqual({ kind: 'quiz', review: true })
     expect(parseHash('#/roadmap')).toEqual({ kind: 'roadmap' })
     expect(parseHash('#/roadmap/operating-systems')).toEqual({ kind: 'course', id: 'operating-systems' })
     expect(parseHash('#/prep')).toEqual({ kind: 'prep' })
@@ -54,6 +55,7 @@ describe('toHash / canonicalHash', () => {
       { kind: 'quiz' },
       { kind: 'quiz', code: 'infra' },
       { kind: 'quiz', course: 'data-structures' },
+      { kind: 'quiz', review: true },
       { kind: 'roadmap' },
       { kind: 'prep' },
       { kind: 'prep', stage: 'summer-1' },

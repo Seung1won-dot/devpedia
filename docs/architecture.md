@@ -29,6 +29,7 @@ terms/**/*.md ──validate(zod)──▶ scripts/build-terms.ts ──▶ publ
 | `#/roadmap` | 전공 로드맵 (학년별 과목) |
 | `#/roadmap/operating-systems` | 과목 하나 (단원 순서대로 카드) |
 | `#/prep` · `#/prep/before-2` | 방학 · 입학 전 준비 (시기 하나로 바로 이동) |
+| `#/quiz/review` | 오늘 복습할 카드만 내는 퀴즈 (간격 반복) |
 
 예전 주소 `#ssh` `#/ssh` `#c/network` `#starred` `#stats` 는 방문 기록을 쌓지 않고 새 주소로 바뀐다. 없는 주소는 404 화면(비슷한 용어 추천).
 

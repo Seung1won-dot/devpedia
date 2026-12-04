@@ -24,6 +24,8 @@ import { RoadmapPage } from './pages/RoadmapPage'
 import { CoursePage } from './pages/CoursePage'
 import { PrepPage } from './pages/PrepPage'
 import { useSeen } from './hooks/useSeen'
+import { useStudy, type StudyApi } from './hooks/useStudy'
+import { isAskable } from './lib/quiz'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { APP_NAME } from './config'
 import { PAGE } from './lib/motion'
@@ -39,6 +41,8 @@ export interface PageContext {
   toggleStar: (id: string) => void
   /** 읽은 카드 (로드맵 진도) */
   seen: Set<string>
+  /** 복습 일정 · 방학 준비 체크 · 내 학년 */
+  study: StudyApi
   recentTerms: string[]
   openSearch: () => void
 }
@@ -106,6 +110,8 @@ export function App() {
   const [route, navigate] = useRoute()
   const { stars, toggle: toggleStar } = useStars()
   const { seen, mark: markSeen } = useSeen()
+  const study = useStudy()
+  const enqueueReview = study.enqueue
   const theme = useTheme()
   const recentTerms = useRecentList(RECENT_TERMS_KEY, 12)
   const [paletteOpen, setPaletteOpen] = useState(false)
@@ -160,8 +166,11 @@ export function App() {
     if (data.state === 'ready' && route.kind === 'term' && data.byId.has(route.id)) {
       pushRecent(route.id)
       markSeen(route.id)
+      // 읽은 카드는 내일 복습 목록에 올린다 (퀴즈로 낼 수 있는 카드만)
+      const t = data.byId.get(route.id)
+      if (t && isAskable(t)) enqueueReview(route.id)
     }
-  }, [data, route, pushRecent, markSeen])
+  }, [data, route, pushRecent, markSeen, enqueueReview])
 
   useEffect(() => {
     if (data.state === 'ready') document.title = titleFor(route, data)
@@ -195,7 +204,7 @@ export function App() {
     )
   } else {
     const courses = data.bundle.curriculum?.courses ?? []
-    const ctx: PageContext = { data, route, navigate, stars, toggleStar, seen, recentTerms: recentTerms.list, openSearch }
+    const ctx: PageContext = { data, route, navigate, stars, toggleStar, seen, study, recentTerms: recentTerms.list, openSearch }
     switch (route.kind) {
       case 'home':
         page = <HomePage ctx={ctx} />
@@ -217,7 +226,7 @@ export function App() {
       case 'quiz':
         if (route.course && !courses.some((c) => c.id === route.course)) page = <NotFoundPage ctx={ctx} what="과목" name={route.course} />
         else if (route.code && !data.categories.has(route.code)) page = <NotFoundPage ctx={ctx} what="분야" name={route.code} />
-        else page = <QuizPage ctx={ctx} code={route.code} course={route.course} />
+        else page = <QuizPage key={route.review ? 'review' : 'quiz'} ctx={ctx} code={route.code} course={route.course} review={route.review} />
         break
       case 'roadmap':
         page = <RoadmapPage ctx={ctx} />

@@ -4,6 +4,7 @@ import type { PageContext } from '../App'
 import { toHash } from '../lib/route'
 import { englishName } from '../lib/terms'
 import { courseTerms } from '../lib/curriculum'
+import { daysBetween, nextDue } from '../lib/study'
 import { isAskable, makeQuiz, scoreByCategory, OPTION_COUNT, QUIZ_SIZE, type QuizQuestion, type Rng } from '../lib/quiz'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { SectionHead } from '../components/SectionHead'
@@ -14,6 +15,7 @@ import { Icon } from '../components/Icon'
 type Phase = 'setup' | 'play' | 'done'
 const ALL = 'all'
 const STARRED = 'starred'
+const REVIEW = 'review'
 /** 과목 범위는 분야 코드와 겹치지 않게 접두어를 붙인다 */
 const COURSE = 'course:'
 
@@ -23,6 +25,8 @@ interface Props {
   code?: string
   /** #/quiz/course/<id> 로 들어오면 그 과목이 미리 골라져 있다 */
   course?: string
+  /** #/quiz/review 로 들어오면 오늘 복습할 카드가 미리 골라져 있다 */
+  review?: boolean
   /** 테스트에서 문제·보기 순서를 고정할 때만 넣는다 */
   rng?: Rng
 }
@@ -32,6 +36,11 @@ function isTyping(el: EventTarget | null) {
   return Boolean(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable))
 }
 
+/** 며칠 뒤인지를 말로 */
+function whenLabel(days: number): string {
+  return days <= 1 ? '내일' : `${days}일 뒤`
+}
+
 function verdict(correct: number, total: number): string {
   if (correct === total) return '전부 맞혔어요.'
   if (correct >= total * 0.7) return '거의 다 알고 있어요. 틀린 용어만 다시 보면 돼요.'
@@ -39,13 +48,13 @@ function verdict(correct: number, total: number): string {
   return '아직 낯선 용어가 많아요. 아래 카드를 먼저 읽어 보세요.'
 }
 
-/** 랜덤 퀴즈 — 한 줄 정의를 보고 맞는 용어를 고르는 4지선다 10문제. 점수는 저장하지 않는다. */
-export function QuizPage({ ctx, code, course, rng }: Props) {
-  const { data, stars, toggleStar } = ctx
+/** 퀴즈 — 한 줄 정의를 보고 맞는 용어를 고르는 4지선다 10문제. 답한 결과는 복습 일정(study)에 반영된다. */
+export function QuizPage({ ctx, code, course, review, rng }: Props) {
+  const { data, stars, toggleStar, study } = ctx
   const { terms, categories } = data.bundle
 
   const courses = data.bundle.curriculum?.courses ?? []
-  const [scope, setScope] = useState<string>(course ? COURSE + course : (code ?? ALL))
+  const [scope, setScope] = useState<string>(review ? REVIEW : course ? COURSE + course : (code ?? ALL))
   const [phase, setPhase] = useState<Phase>('setup')
   const [questions, setQuestions] = useState<QuizQuestion[]>([])
   const [index, setIndex] = useState(0)
@@ -59,26 +68,31 @@ export function QuizPage({ ctx, code, course, rng }: Props) {
     return m
   }, [askable])
 
+  const dueTerms = useMemo(() => study.due.map((id) => data.byId.get(id)).filter((t): t is Term => Boolean(t) && isAskable(t as Term)), [study.due, data.byId])
+
   const scopeTerms = useMemo(() => {
     if (scope === ALL) return terms
+    if (scope === REVIEW) return dueTerms
     if (scope === STARRED) return terms.filter((t) => stars.has(t.id))
     if (scope.startsWith(COURSE)) {
       const c = courses.find((x) => x.id === scope.slice(COURSE.length))
       return c ? courseTerms(c, data.byId) : []
     }
     return terms.filter((t) => t.category === scope)
-  }, [terms, stars, scope, courses, data.byId])
+  }, [terms, stars, scope, courses, data.byId, dueTerms])
   const scopeCourse = scope.startsWith(COURSE) ? courses.find((x) => x.id === scope.slice(COURSE.length)) : undefined
   const available =
     scope === ALL
       ? askable.length
       : scope === STARRED
         ? starredAskable.length
-        : scope.startsWith(COURSE)
+        : scope === REVIEW
+          ? dueTerms.length
+          : scope.startsWith(COURSE)
           ? scopeTerms.filter(isAskable).length
           : (askableByCategory.get(scope) ?? 0)
   const scopeName =
-    scope === ALL ? '전체 분야' : scope === STARRED ? '별표한 용어' : scopeCourse ? scopeCourse.name : (data.categories.get(scope)?.name ?? scope)
+    scope === ALL ? '전체 분야' : scope === STARRED ? '별표한 용어' : scope === REVIEW ? '오늘 복습' : scopeCourse ? scopeCourse.name : (data.categories.get(scope)?.name ?? scope)
 
   const questionRef = useRef<HTMLHeadingElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -99,7 +113,8 @@ export function QuizPage({ ctx, code, course, rng }: Props) {
   }
 
   const pick = (id: string) => {
-    if (phase !== 'play' || answered) return
+    if (phase !== 'play' || answered || !current) return
+    study.grade(current.term.id, id === current.term.id)
     setAnswers((prev) => {
       const next = [...prev]
       next[index] = id
@@ -257,10 +272,20 @@ export function QuizPage({ ctx, code, course, rng }: Props) {
             <span className="sr-only">문제 맞힘</span>
           </h1>
           <p className="quiz__verdict">{verdict(correctCount, total)}</p>
+          <p className="quiz__note" data-testid="quiz-schedule">
+            {missed.length > 0 ? `틀린 ${missed.length}개는 내일 다시 나와요. ` : ''}
+            {scope === REVIEW && dueTerms.length > 0 ? `오늘 복습할 카드가 ${dueTerms.length}개 더 남았어요.` : scope === REVIEW ? '오늘 복습은 끝났어요.' : '맞힌 카드는 간격을 늘려 가며 복습 목록에 다시 나와요.'}
+          </p>
           <div className="quiz__actions">
-            <button type="button" className="btn btn--primary" onClick={start}>
-              다시 풀기
-            </button>
+            {scope === REVIEW && dueTerms.length === 0 ? (
+              <a className="btn btn--primary" href={toHash({ kind: 'roadmap' })}>
+                로드맵에서 이어 읽기
+              </a>
+            ) : (
+              <button type="button" className="btn btn--primary" onClick={start}>
+                {scope === REVIEW ? '남은 복습 이어서' : '다시 풀기'}
+              </button>
+            )}
             <button type="button" className="btn" onClick={() => setPhase('setup')}>
               범위 바꾸기
             </button>
@@ -311,6 +336,8 @@ export function QuizPage({ ctx, code, course, rng }: Props) {
   }
 
   const count = Math.min(QUIZ_SIZE, available)
+  const nextKey = nextDue(study.state, study.today)
+  const nextReview = nextKey ? whenLabel(daysBetween(study.today, nextKey)) : null
   return (
     <div className="container page">
       {crumbs}
@@ -329,6 +356,7 @@ export function QuizPage({ ctx, code, course, rng }: Props) {
             <select value={scope} onChange={(e) => setScope(e.target.value)}>
               <option value={ALL}>전체 분야</option>
               <option value={STARRED}>별표한 용어</option>
+              <option value={REVIEW}>오늘 복습할 카드 ({dueTerms.length})</option>
               {courses.length > 0 && (
                 <optgroup label="과목 (로드맵)">
                   {courses.map((c) => (
@@ -352,7 +380,11 @@ export function QuizPage({ ctx, code, course, rng }: Props) {
         <p className="quiz__count" role="status">
           {available > 0
             ? `낼 수 있는 문제 ${available}개 중 ${count}문제를 무작위로 내요.`
-            : scope === STARRED
+            : scope === REVIEW
+              ? nextReview
+                ? `오늘 복습할 카드는 다 했어요. 다음 복습은 ${nextReview}${nextReview === '내일' ? '이에요' : '예요'}.`
+                : '아직 복습할 카드가 없어요. 카드를 읽거나 다른 범위로 퀴즈를 풀면 내일부터 생겨요.'
+              : scope === STARRED
               ? '별표한 용어가 없어요. 용어 페이지에서 별표를 누르거나 다른 범위를 골라 주세요.'
               : '이 범위에서는 낼 수 있는 문제가 없어요. 다른 범위를 골라 주세요.'}
         </p>
@@ -361,7 +393,9 @@ export function QuizPage({ ctx, code, course, rng }: Props) {
             시작하기
           </button>
         </div>
-        <p className="quiz__note">정의 안에 이름이 그대로 나오는 용어는 문제에서 빼요. 점수는 저장하지 않아요.</p>
+        <p className="quiz__note">
+          답한 카드는 복습 일정에 올라가요. 맞히면 3일 → 7일 → 14일 → 30일 뒤에, 틀리면 내일 다시 나와요. 기록은 이 기기의 브라우저에만 남아요.
+        </p>
       </div>
     </div>
   )

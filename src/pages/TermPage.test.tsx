@@ -2,6 +2,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { TermPage } from './TermPage'
+import { IDLE_STUDY } from '../hooks/useStudy'
 import type { PageContext } from '../App'
 import { TERMS, CATEGORIES, BODY_MAP, BUNDLE } from '../test/fixtures'
 import { indexById } from '../lib/terms'
@@ -24,6 +25,7 @@ function ctxWith(over: Partial<PageContext> = {}, withBodies = true): PageContex
     navigate: vi.fn(),
     stars: new Set(),
     seen: new Set(),
+    study: IDLE_STUDY,
     toggleStar: vi.fn(),
     recentTerms: [],
     openSearch: vi.fn(),

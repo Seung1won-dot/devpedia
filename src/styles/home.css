@@ -400,3 +400,107 @@
   margin-left: var(--space-2);
   background: var(--line);
 }
+
+/* ---------- 지금 할 일 (TodayPanel) ---------- */
+
+.nowyear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nowyear__label {
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
+.nowyear select {
+  height: 36px;
+}
+
+.nowgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+}
+
+.nowgrid > li {
+  display: grid;
+}
+
+.nowtile {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-2);
+  min-height: 184px;
+  padding: var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.nowtile:hover {
+  background: var(--surface-2);
+  border-color: var(--line-focus);
+}
+
+.nowtile--primary {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.nowtile__label {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.nowtile__main {
+  color: var(--text-2);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.nowtile__main strong {
+  margin-right: 2px;
+  color: var(--text);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-display);
+}
+
+.nowtile__main--text {
+  color: var(--text);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  word-break: keep-all;
+}
+
+.nowtile__sub {
+  color: var(--text-2);
+  font-size: var(--text-md);
+  line-height: 1.6;
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nowtile__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.nowtile--primary .nowtile__cta {
+  color: var(--accent);
+}

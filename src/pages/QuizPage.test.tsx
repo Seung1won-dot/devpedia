@@ -2,6 +2,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import { QuizPage } from './QuizPage'
+import { IDLE_STUDY } from '../hooks/useStudy'
 import type { PageContext } from '../App'
 import { TERMS, CATEGORIES, BODY_MAP, BUNDLE } from '../test/fixtures'
 import { indexById } from '../lib/terms'
@@ -23,6 +24,7 @@ function ctxWith(over: Partial<PageContext> = {}): PageContext {
     navigate: vi.fn(),
     stars: new Set(),
     seen: new Set(),
+    study: IDLE_STUDY,
     toggleStar: vi.fn(),
     recentTerms: [],
     openSearch: vi.fn(),
@@ -57,6 +59,39 @@ describe('QuizPage', () => {
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'starred' } })
     expect((screen.getByRole('button', { name: '시작하기' }) as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByText(/별표한 용어가 없어요/)).toBeTruthy()
+  })
+
+  it('records each answer in the review schedule', () => {
+    const grade = vi.fn()
+    render(<QuizPage ctx={ctxWith({ study: { ...IDLE_STUDY, grade } })} />)
+    start()
+    const first = answerOf()
+    fireEvent.click(optionFor(first.term))
+    expect(grade).toHaveBeenLastCalledWith(first.id, true)
+    fireEvent.click(screen.getByRole('button', { name: /다음 문제/ }))
+    const second = answerOf()
+    const wrong = TERMS.find((t) => t.id !== second.id)!
+    fireEvent.click(optionFor(wrong.term))
+    expect(grade).toHaveBeenLastCalledWith(second.id, false)
+    expect(grade).toHaveBeenCalledTimes(2)
+  })
+
+  it('asks only the cards that are due when opened as today’s review', () => {
+    render(<QuizPage ctx={ctxWith({ study: { ...IDLE_STUDY, due: ['ssh', 'nope'] } })} review />)
+    expect((screen.getByRole('combobox') as HTMLSelectElement).value).toBe('review')
+    expect(screen.getByText(/낼 수 있는 문제 1개 중 1문제/)).toBeTruthy()
+    start()
+    expect(answerOf().id).toBe('ssh')
+  })
+
+  it('says when the next review is if nothing is due today', () => {
+    const study = { ...IDLE_STUDY, today: '2026-12-04', state: { ...IDLE_STUDY.state, review: { ssh: { box: 1, due: '2026-12-07' } } } }
+    render(<QuizPage ctx={ctxWith({ study })} review />)
+    expect(screen.getByText('오늘 복습할 카드는 다 했어요. 다음 복습은 3일 뒤예요.')).toBeTruthy()
+    expect((screen.getByRole('button', { name: '시작하기' }) as HTMLButtonElement).disabled).toBe(true)
+    cleanup()
+    render(<QuizPage ctx={ctxWith()} review />)
+    expect(screen.getByText(/아직 복습할 카드가 없어요/)).toBeTruthy()
   })
 
   it('shows a definition with four options and marks a right answer', () => {

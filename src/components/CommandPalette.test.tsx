@@ -65,7 +65,7 @@ describe('CommandPalette', () => {
     await ready()
     await user.keyboard('/')
     await user.keyboard('s')
-    const input = screen.getByRole('combobox')
+    const input = screen.getByRole('combobox', { name: '용어 검색' })
     const first = options()[0]
     expect(first.getAttribute('aria-selected')).toBe('true')
     expect(input.getAttribute('aria-activedescendant')).toBe(first.id)

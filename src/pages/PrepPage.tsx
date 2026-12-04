@@ -3,6 +3,7 @@ import type { PrepStage } from '../types'
 import type { PageContext } from '../App'
 import { toHash } from '../lib/route'
 import { EMPTY_CURRICULUM } from '../lib/curriculum'
+import { checkKey, stageProgress } from '../lib/study'
 import { Breadcrumb } from '../components/Breadcrumb'
 import { SectionHead } from '../components/SectionHead'
 import { EmptyState } from '../components/EmptyState'
@@ -12,21 +13,32 @@ import { Icon } from '../components/Icon'
 export const stageAnchor = (id: string) => `prep-${id}`
 
 function Stage({ stage, ctx }: { stage: PrepStage; ctx: PageContext }) {
-  const { data, seen } = ctx
+  const { data, seen, study } = ctx
+  const done = stageProgress(stage, study.state.checks)
+  const checks = new Set(study.state.checks)
   const courses = data.bundle.curriculum?.courses ?? []
   const hid = `h-${stageAnchor(stage.id)}`
   return (
     <section id={stageAnchor(stage.id)} className="section prep__stage" aria-labelledby={hid}>
-      <SectionHead id={hid} eyebrow={stage.when} title={stage.title} lead={stage.summary} aside={`${stage.items.length}가지`} />
+      <SectionHead id={hid} eyebrow={stage.when} title={stage.title} lead={stage.summary} aside={<span data-testid={`prep-count-${stage.id}`}>{done.done} / {done.total} 완료</span>} />
       <ol className="prep__items">
         {stage.items.map((item, i) => {
           const linkedCourses = item.courses.map((id) => courses.find((c) => c.id === id)).filter((c) => c !== undefined)
           const linkedTerms = item.terms.map((id) => data.byId.get(id)).filter((t) => t !== undefined)
+          const key = checkKey(stage.id, item.title)
+          const checked = checks.has(key)
           return (
-            <li key={item.title} className="prep__item">
-              <span className="prep__num" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
+            <li key={item.title} className={`prep__item${checked ? ' is-done' : ''}`}>
+              <button
+                type="button"
+                className="prep__check"
+                role="checkbox"
+                aria-checked={checked}
+                aria-label={`${item.title} — 했어요`}
+                onClick={() => study.toggleCheck(key)}
+              >
+                {checked ? <Icon name="check" size={16} /> : <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>}
+              </button>
               <div className="prep__body">
                 <h3 className="prep__title">{item.title}</h3>
                 <p className="prep__detail">{item.detail}</p>
@@ -112,7 +124,7 @@ export function PrepPage({ ctx, stage }: { ctx: PageContext; stage?: string }) {
         className="sechead--page"
         eyebrow="방학 · 입학 전 준비"
         title="학기 사이에 해 두면 좋은 것"
-        lead="입학 전부터 졸업 전까지, 방학마다 무엇을 해 두면 다음 학기가 쉬워지는지 시기 순서로 정리했어요. 전부 할 필요는 없고, 시기마다 위에서부터 한두 가지만 골라도 충분해요."
+        lead="입학 전부터 졸업 전까지, 방학마다 무엇을 해 두면 다음 학기가 쉬워지는지 시기 순서로 정리했어요. 한 것은 번호를 눌러 체크해 두세요. 전부 할 필요는 없고, 시기마다 한두 가지만 골라도 충분해요."
         aside={`${stages.length}개 시기`}
       />
 
@@ -123,6 +135,9 @@ export function PrepPage({ ctx, stage }: { ctx: PageContext; stage?: string }) {
               <a href={toHash({ kind: 'prep', stage: s.id })} aria-current={s.id === stage ? 'true' : undefined}>
                 <span className="prep__navwhen">{s.when}</span>
                 <span className="prep__navtitle">{s.title}</span>
+                <span className="prep__navcount">
+                  {stageProgress(s, ctx.study.state.checks).done} / {s.items.length}
+                </span>
               </a>
             </li>
           ))}

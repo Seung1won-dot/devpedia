@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { render, screen, cleanup, within } from '@testing-library/react'
+import { render, screen, cleanup, within, fireEvent } from '@testing-library/react'
 import { RoadmapPage } from './RoadmapPage'
 import { CoursePage } from './CoursePage'
 import { PrepPage } from './PrepPage'
+import { IDLE_STUDY } from '../hooks/useStudy'
 import type { PageContext } from '../App'
 import { TERMS, CATEGORIES, BODY_MAP, BUNDLE, CURRICULUM } from '../test/fixtures'
 import { indexById } from '../lib/terms'
@@ -25,6 +26,7 @@ function ctxWith(over: Partial<PageContext> = {}, bundle = BUNDLE): PageContext 
     navigate: vi.fn(),
     stars: new Set(),
     seen: new Set(),
+    study: IDLE_STUDY,
     toggleStar: vi.fn(),
     recentTerms: [],
     openSearch: vi.fn(),
@@ -83,6 +85,19 @@ describe('PrepPage', () => {
     expect(within(first).getByText('알고리즘 선행.')).toBeTruthy()
     // skip 이 없는 시기에는 상자가 없다
     expect(within(screen.getByRole('region', { name: '실전 경험 하나' })).queryByText('지금은 안 해도 되는 것')).toBeNull()
+  })
+
+  it('lets me tick off what I have done and counts it', () => {
+    const toggleCheck = vi.fn()
+    const state = { ...IDLE_STUDY.state, checks: ['before-admission/포트 번호 알아 두기'] }
+    render(<PrepPage ctx={ctxWith({ route: { kind: 'prep' }, study: { ...IDLE_STUDY, state, toggleCheck } })} />)
+    const done = screen.getByRole('checkbox', { name: /포트 번호 알아 두기/ })
+    expect(done.getAttribute('aria-checked')).toBe('true')
+    expect(screen.getByTestId('prep-count-before-admission').textContent).toBe('1 / 1 완료')
+    const todo = screen.getByRole('checkbox', { name: /원격 접속 연습/ })
+    expect(todo.getAttribute('aria-checked')).toBe('false')
+    fireEvent.click(todo)
+    expect(toggleCheck).toHaveBeenCalledWith('summer-3/원격 접속 연습')
   })
 
   it('marks the stage from the address in the nav', () => {

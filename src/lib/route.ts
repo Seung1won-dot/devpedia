@@ -4,7 +4,7 @@
 //   #/t/<id>        용어
 //   #/starred       별표
 //   #/stats         통계
-//   #/quiz          퀴즈 (선택: #/quiz/<code> 분야 하나만, #/quiz/course/<id> 과목 하나만)
+//   #/quiz          퀴즈 (선택: #/quiz/<code> 분야 하나만, #/quiz/course/<id> 과목 하나만, #/quiz/review 오늘 복습)
 //   #/roadmap       전공 로드맵 (학년별 과목)
 //   #/roadmap/<id>  과목 하나 (단원 순서대로 카드)
 //   #/prep          입학 전·방학 준비 (선택: #/prep/<id> 그 시기로 바로 이동)
@@ -15,7 +15,7 @@ export type Route =
   | { kind: 'term'; id: string }
   | { kind: 'starred' }
   | { kind: 'stats' }
-  | { kind: 'quiz'; code?: string; course?: string }
+  | { kind: 'quiz'; code?: string; course?: string; review?: true }
   | { kind: 'roadmap' }
   | { kind: 'course'; id: string }
   | { kind: 'prep'; stage?: string }
@@ -56,6 +56,7 @@ export function parseHash(hash: string): Route {
       return p && ID.test(p) ? { kind: 'category', code: b, preview: p } : { kind: 'category', code: b }
     }
     if (a === 't' && ID.test(b)) return { kind: 'term', id: b }
+    if (a === 'quiz' && b === 'review') return { kind: 'quiz', review: true }
     if (a === 'quiz' && SLUG.test(b)) return { kind: 'quiz', code: b }
     if (a === 'roadmap' && SLUG.test(b)) return { kind: 'course', id: b }
     if (a === 'prep' && SLUG.test(b)) return { kind: 'prep', stage: b }
@@ -80,7 +81,7 @@ export function toHash(r: Route): string {
     case 'stats':
       return '#/stats'
     case 'quiz':
-      return r.course ? `#/quiz/course/${r.course}` : r.code ? `#/quiz/${r.code}` : '#/quiz'
+      return r.review ? '#/quiz/review' : r.course ? `#/quiz/course/${r.course}` : r.code ? `#/quiz/${r.code}` : '#/quiz'
     case 'roadmap':
       return '#/roadmap'
     case 'course':
