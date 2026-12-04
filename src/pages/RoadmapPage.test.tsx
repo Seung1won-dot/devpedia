@@ -3,6 +3,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen, cleanup, within } from '@testing-library/react'
 import { RoadmapPage } from './RoadmapPage'
 import { CoursePage } from './CoursePage'
+import { PrepPage } from './PrepPage'
 import type { PageContext } from '../App'
 import { TERMS, CATEGORIES, BODY_MAP, BUNDLE, CURRICULUM } from '../test/fixtures'
 import { indexById } from '../lib/terms'
@@ -43,6 +44,14 @@ describe('RoadmapPage', () => {
     expect(within(y3).getByRole('link', { name: /서버 운영/ }).textContent).toContain('단원 2 · 카드 3')
   })
 
+  it('links each year to its break guides', () => {
+    render(<RoadmapPage ctx={ctxWith()} />)
+    const y1 = screen.getByRole('region', { name: '기초' })
+    expect(within(y1).getByRole('link', { name: /입학 전/ }).getAttribute('href')).toBe('#/prep/before-admission')
+    const y3 = screen.getByRole('region', { name: '핵심 전공' })
+    expect(within(y3).getByRole('link', { name: /3학년 여름방학/ }).getAttribute('href')).toBe('#/prep/summer-3')
+  })
+
   it('counts each read card once across courses', () => {
     render(<RoadmapPage ctx={ctxWith({ seen: new Set(['port', 'rag']) })} />)
     // port 는 두 과목에 나오지만 전체에서는 한 장, rag 는 로드맵에 없는 카드
@@ -54,6 +63,37 @@ describe('RoadmapPage', () => {
   it('explains itself when the cached data has no curriculum', () => {
     render(<RoadmapPage ctx={ctxWith({}, { ...BUNDLE, curriculum: undefined })} />)
     expect(screen.getByRole('heading', { level: 1, name: '로드맵을 불러오지 못했어요' })).toBeTruthy()
+  })
+})
+
+describe('PrepPage', () => {
+  afterEach(() => cleanup())
+
+  it('lists every stage in order with links to courses and cards', () => {
+    render(<PrepPage ctx={ctxWith({ route: { kind: 'prep' }, seen: new Set(['port']) })} />)
+    expect(screen.getByRole('heading', { level: 1, name: '학기 사이에 해 두면 좋은 것' })).toBeTruthy()
+    const nav = screen.getByRole('navigation', { name: '시기 바로 가기' })
+    expect(within(nav).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/prep/before-admission', '#/prep/summer-3'])
+
+    const first = screen.getByRole('region', { name: '겁먹지 않을 만큼만' })
+    expect(within(first).getByRole('heading', { level: 3, name: '포트 번호 알아 두기' })).toBeTruthy()
+    expect(within(first).getByRole('link', { name: '네트워크 기초' }).getAttribute('href')).toBe('#/roadmap/net-basics')
+    expect(within(first).getByRole('link', { name: /포트/ }).getAttribute('href')).toBe('#/t/port')
+    expect(within(first).getByRole('link', { name: /포트/ }).textContent).toContain('읽음')
+    expect(within(first).getByText('알고리즘 선행.')).toBeTruthy()
+    // skip 이 없는 시기에는 상자가 없다
+    expect(within(screen.getByRole('region', { name: '실전 경험 하나' })).queryByText('지금은 안 해도 되는 것')).toBeNull()
+  })
+
+  it('marks the stage from the address in the nav', () => {
+    render(<PrepPage ctx={ctxWith({ route: { kind: 'prep', stage: 'summer-3' } })} stage="summer-3" />)
+    const nav = screen.getByRole('navigation', { name: '시기 바로 가기' })
+    expect(within(nav).getByRole('link', { name: /3학년 여름방학/ }).getAttribute('aria-current')).toBe('true')
+  })
+
+  it('explains itself when the cached data has no guide', () => {
+    render(<PrepPage ctx={ctxWith({}, { ...BUNDLE, curriculum: { ...CURRICULUM, prep: undefined } })} />)
+    expect(screen.getByRole('heading', { level: 1, name: '준비 가이드를 불러오지 못했어요' })).toBeTruthy()
   })
 })
 

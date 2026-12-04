@@ -61,6 +61,22 @@ describe('validateCurriculum', () => {
     expect(errors('years: [')[0]).toContain('YAML')
   })
 
+  it('accepts break guides and checks their course and card references', () => {
+    const prep = (body: string) => `${base}prep:\n${body}`
+    const stage = (id: string, slot: string, extra = '') =>
+      `  - { id: ${id}, year: 1, slot: ${slot}, when: 입학 전, title: 제목, summary: 요약, items: [{ title: 항목, detail: 설명${extra} }] }\n`
+
+    const ok = validateCurriculum(prep(stage('before-admission', 'before', ', courses: [intro], terms: [a]')), IDS)
+    expect(ok.issues).toEqual([])
+    expect(ok.curriculum?.prep?.[0].items[0]).toEqual({ title: '항목', detail: '설명', courses: ['intro'], terms: ['a'] })
+    expect(validateCurriculum(base, IDS).curriculum?.prep).toEqual([])
+
+    expect(errors(prep(stage('s1', 'before', ', courses: [nope]')))).toEqual(['준비 항목 "항목" 의 과목 "nope" 이 없음'])
+    expect(errors(prep(stage('s1', 'before', ', terms: [zzz]')))).toEqual(['준비 항목 "항목" 의 카드 "zzz" 가 없음'])
+    expect(errors(prep(stage('s1', 'before') + stage('s1', 'summer')))).toEqual(['준비 단계 id 중복'])
+    expect(errors(prep(stage('s1', 'before') + stage('s2', 'before')))).toEqual(['1학년 before 준비 단계가 두 번 나옴'])
+  })
+
   it('warns when a unit is too long to read in one go', () => {
     const many = Array.from({ length: UNIT_MAX_TERMS + 1 }, (_, i) => `t${i}`)
     const r = validateCurriculum(base.replace('terms: [c]', `terms: [${many.join(', ')}]`), new Set([...IDS, ...many]))

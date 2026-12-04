@@ -7,6 +7,7 @@
 //   #/quiz          퀴즈 (선택: #/quiz/<code> 분야 하나만, #/quiz/course/<id> 과목 하나만)
 //   #/roadmap       전공 로드맵 (학년별 과목)
 //   #/roadmap/<id>  과목 하나 (단원 순서대로 카드)
+//   #/prep          입학 전·방학 준비 (선택: #/prep/<id> 그 시기로 바로 이동)
 // 예전 주소(#ssh, #/ssh, #c/os, #starred, #stats)도 그대로 읽고, useRoute 가 새 주소로 바꿔 준다(replaceState).
 export type Route =
   | { kind: 'home' }
@@ -17,6 +18,7 @@ export type Route =
   | { kind: 'quiz'; code?: string; course?: string }
   | { kind: 'roadmap' }
   | { kind: 'course'; id: string }
+  | { kind: 'prep'; stage?: string }
   | { kind: 'notFound'; path: string }
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -44,6 +46,7 @@ export function parseHash(hash: string): Route {
     if (a === 'stats') return { kind: 'stats' }
     if (a === 'quiz') return { kind: 'quiz' }
     if (a === 'roadmap') return { kind: 'roadmap' }
+    if (a === 'prep') return { kind: 'prep' }
     if (ID.test(a) && a !== 'c' && a !== 't') return { kind: 'term', id: a } // 예전 공유 링크 #ssh
   }
   if (segs.length === 2) {
@@ -55,6 +58,7 @@ export function parseHash(hash: string): Route {
     if (a === 't' && ID.test(b)) return { kind: 'term', id: b }
     if (a === 'quiz' && SLUG.test(b)) return { kind: 'quiz', code: b }
     if (a === 'roadmap' && SLUG.test(b)) return { kind: 'course', id: b }
+    if (a === 'prep' && SLUG.test(b)) return { kind: 'prep', stage: b }
   }
   if (segs.length === 3) {
     const [a, b, c] = segs
@@ -81,6 +85,8 @@ export function toHash(r: Route): string {
       return '#/roadmap'
     case 'course':
       return `#/roadmap/${r.id}`
+    case 'prep':
+      return r.stage ? `#/prep/${r.stage}` : '#/prep'
     case 'notFound':
       return `#/${r.path.replace(/^\/+/, '')}`
   }
@@ -97,7 +103,7 @@ export function canonicalHash(hash: string): string | null {
 
 /** 스크롤 복원·페이지 전환 단위. 미리보기 패널(?p=)만 바뀌면 같은 페이지다. */
 export function pageKey(r: Route): string {
-  return r.kind === 'category' ? `c/${r.code}` : toHash(r)
+  return r.kind === 'category' ? `c/${r.code}` : r.kind === 'prep' ? 'prep' : toHash(r)
 }
 
 export function sameRoute(a: Route, b: Route): boolean {

@@ -88,6 +88,17 @@ export const CURRICULUM: Curriculum = {
       ],
     },
   ],
+  prep: [
+    {
+      id: 'before-admission', year: 1, slot: 'before', when: '입학 전', title: '겁먹지 않을 만큼만', summary: '3월까지.',
+      items: [{ title: '포트 번호 알아 두기', detail: '주소와 포트를 구분한다.', courses: ['net-basics'], terms: ['port'] }],
+      skip: '알고리즘 선행.',
+    },
+    {
+      id: 'summer-3', year: 3, slot: 'summer', when: '3학년 여름방학', title: '실전 경험 하나', summary: '인턴 준비.',
+      items: [{ title: '원격 접속 연습', detail: '서버에 들어가 본다.', courses: ['server-ops'], terms: ['ssh'] }],
+    },
+  ],
 }
 
 export const BUNDLE: Bundle = {

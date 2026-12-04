@@ -10,7 +10,7 @@ export const SECTION_NAMES = {
 } as const
 
 /** 해시 라우트가 쓰는 예약어. 용어 id 로 쓸 수 없다. (카테고리 코드도 마찬가지) */
-export const RESERVED_IDS = ['c', 'starred', 'stats', 'all', 'quiz', 'roadmap']
+export const RESERVED_IDS = ['c', 'starred', 'stats', 'all', 'quiz', 'roadmap', 'prep']
 
 export const DEFINITION_MAX_CHARS = 60
 export const MIN_CARDS_PER_CATEGORY = 10

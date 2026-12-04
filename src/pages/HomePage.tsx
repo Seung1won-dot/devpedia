@@ -153,6 +153,11 @@ function RoadmapTeaser({ ctx }: { ctx: PageContext }) {
         <a className="btn" href={toHash({ kind: 'roadmap' })}>
           로드맵 전체 보기
         </a>
+        {(cur.prep?.length ?? 0) > 0 && (
+          <a className="btn" href={toHash({ kind: 'prep' })}>
+            방학 · 입학 전 준비
+          </a>
+        )}
       </p>
     </Reveal>
   )

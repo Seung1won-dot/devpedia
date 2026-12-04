@@ -22,6 +22,7 @@ import { StatsPage } from './pages/StatsPage'
 import { QuizPage } from './pages/QuizPage'
 import { RoadmapPage } from './pages/RoadmapPage'
 import { CoursePage } from './pages/CoursePage'
+import { PrepPage } from './pages/PrepPage'
 import { useSeen } from './hooks/useSeen'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { APP_NAME } from './config'
@@ -65,6 +66,8 @@ function titleFor(route: Route, data: ReadyData): string {
       return `퀴즈 · ${APP_NAME}`
     case 'roadmap':
       return `전공 로드맵 · ${APP_NAME}`
+    case 'prep':
+      return `방학 준비 · ${APP_NAME}`
     case 'course': {
       const c = data.bundle.curriculum?.courses.find((x) => x.id === route.id)
       return c ? `${c.name} · ${APP_NAME}` : `찾을 수 없음 · ${APP_NAME}`
@@ -219,6 +222,12 @@ export function App() {
       case 'roadmap':
         page = <RoadmapPage ctx={ctx} />
         break
+      case 'prep': {
+        const stages = data.bundle.curriculum?.prep ?? []
+        if (route.stage && stages.length > 0 && !stages.some((s) => s.id === route.stage)) page = <NotFoundPage ctx={ctx} what="페이지" name={`prep/${route.stage}`} />
+        else page = <PrepPage ctx={ctx} stage={route.stage} />
+        break
+      }
       case 'course': {
         const c = courses.find((x) => x.id === route.id)
         page = c ? <CoursePage ctx={ctx} course={c} /> : <NotFoundPage ctx={ctx} what="과목" name={route.id} />

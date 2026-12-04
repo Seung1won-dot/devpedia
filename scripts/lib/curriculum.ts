@@ -31,6 +31,24 @@ const schema = z
         })
         .strict(),
     ),
+    prep: z
+      .array(
+        z
+          .object({
+            id: z.string().regex(ID_RE),
+            year,
+            slot: z.enum(['before', 'summer']),
+            when: text,
+            title: text,
+            summary: text,
+            items: z
+              .array(z.object({ title: text, detail: text, courses: z.array(z.string()).default([]), terms: z.array(z.string()).default([]) }).strict())
+              .min(1),
+            skip: text.optional(),
+          })
+          .strict(),
+      )
+      .default([]),
   })
   .strict()
 
@@ -87,6 +105,21 @@ export function validateCurriculum(source: string, termIds: ReadonlySet<string>)
         if (inCourse.has(t)) err(`카드 "${t}" 가 한 과목 안에 두 번 나옴`, c.id)
         inCourse.add(t)
       }
+    }
+  }
+
+  const seenStage = new Set<string>()
+  const seenSlot = new Set<string>()
+  for (const s of cur.prep ?? []) {
+    if (seenStage.has(s.id)) err('준비 단계 id 중복', s.id)
+    seenStage.add(s.id)
+    const slot = `${s.year}-${s.slot}`
+    if (seenSlot.has(slot)) err(`${s.year}학년 ${s.slot} 준비 단계가 두 번 나옴`, s.id)
+    seenSlot.add(slot)
+    if (!years.has(s.year)) err(`years 에 ${s.year}학년 설명이 없음`, s.id)
+    for (const item of s.items) {
+      for (const c of item.courses) if (!byId.has(c)) err(`준비 항목 "${item.title}" 의 과목 "${c}" 이 없음`, s.id)
+      for (const t of item.terms) if (!termIds.has(t)) err(`준비 항목 "${item.title}" 의 카드 "${t}" 가 없음`, s.id)
     }
   }
   return { curriculum: issues.some((i) => i.level === 'error') ? null : cur, issues }

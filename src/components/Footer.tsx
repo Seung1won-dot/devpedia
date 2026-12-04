@@ -14,6 +14,7 @@ export function Footer({ generatedAt }: { generatedAt: string | null }) {
         <ul className="footer__links">
           <li>
             <a href={toHash({ kind: 'roadmap' })}>로드맵</a>
+            <a href={toHash({ kind: 'prep' })}>방학 준비</a>
           </li>
           <li>
             <a href={toHash({ kind: 'quiz' })}>퀴즈</a>

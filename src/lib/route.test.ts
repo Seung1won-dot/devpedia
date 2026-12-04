@@ -18,6 +18,8 @@ describe('parseHash', () => {
     expect(parseHash('#/quiz/course/os')).toEqual({ kind: 'quiz', course: 'os' })
     expect(parseHash('#/roadmap')).toEqual({ kind: 'roadmap' })
     expect(parseHash('#/roadmap/operating-systems')).toEqual({ kind: 'course', id: 'operating-systems' })
+    expect(parseHash('#/prep')).toEqual({ kind: 'prep' })
+    expect(parseHash('#/prep/before-admission')).toEqual({ kind: 'prep', stage: 'before-admission' })
   })
 
   it('still reads legacy share links', () => {
@@ -53,6 +55,8 @@ describe('toHash / canonicalHash', () => {
       { kind: 'quiz', code: 'infra' },
       { kind: 'quiz', course: 'data-structures' },
       { kind: 'roadmap' },
+      { kind: 'prep' },
+      { kind: 'prep', stage: 'summer-1' },
       { kind: 'course', id: 'data-structures' },
     ]
     for (const r of routes) expect(parseHash(toHash(r))).toEqual(r)

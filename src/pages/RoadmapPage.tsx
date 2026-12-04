@@ -7,6 +7,7 @@ import { Breadcrumb } from '../components/Breadcrumb'
 import { SectionHead } from '../components/SectionHead'
 import { EmptyState } from '../components/EmptyState'
 import { ProgressBar } from '../components/ProgressBar'
+import { Icon } from '../components/Icon'
 
 const TRACKS = ['foundation', 'core', 'elective'] as const
 
@@ -91,6 +92,7 @@ export function RoadmapPage({ ctx }: { ctx: PageContext }) {
       {cur.years.map((y) => {
         const courses = cur.courses.filter((c) => c.year === y.year)
         if (courses.length === 0) return null
+        const stages = (cur.prep ?? []).filter((s) => s.year === y.year)
         return (
           <section key={y.year} className="section roadmap__year" aria-labelledby={`h-year-${y.year}`}>
             <SectionHead id={`h-year-${y.year}`} eyebrow={`${y.year}학년`} title={y.title} lead={y.summary} aside={`${courses.length}과목`} />
@@ -101,6 +103,15 @@ export function RoadmapPage({ ctx }: { ctx: PageContext }) {
                 </li>
               ))}
             </ul>
+            {stages.length > 0 && (
+              <p className="roadmap__prep">
+                {stages.map((s) => (
+                  <a key={s.id} className="roadmap__preplink" href={toHash({ kind: 'prep', stage: s.id })}>
+                    <strong>{s.when}</strong> {s.title} <Icon name="arrow-right" size={14} />
+                  </a>
+                ))}
+              </p>
+            )}
           </section>
         )
       })}

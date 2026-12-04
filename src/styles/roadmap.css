@@ -502,3 +502,168 @@
   gap: var(--space-2);
   margin-top: var(--space-5);
 }
+
+/* ---------- 방학 · 입학 전 준비 (PrepPage) ---------- */
+
+.prep__nav ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-2);
+}
+
+.prep__nav a {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.prep__nav a:hover,
+.prep__nav a[aria-current] {
+  background: var(--surface-2);
+  border-color: var(--line-focus);
+}
+
+.prep__navwhen {
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.prep__navtitle {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.prep__stage {
+  scroll-margin-top: 88px;
+}
+
+.prep__nav + .prep__stage {
+  margin-top: var(--space-16);
+}
+
+.prep__items {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prep__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.prep__num {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.9;
+}
+
+.prep__body {
+  max-width: var(--prose-max);
+}
+
+.prep__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  word-break: keep-all;
+}
+
+.prep__detail {
+  margin-top: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-md);
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+.prep__links {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.prep__linklabel {
+  margin-right: var(--space-1);
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
+.prep__links .chip.is-seen {
+  border-style: dashed;
+}
+
+.prep__skip {
+  margin-top: var(--space-5);
+  max-width: var(--prose-max);
+  padding: var(--space-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-2);
+  font-size: var(--text-md);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.prep__skip strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.prep__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* 로드맵 학년 섹션 안의 "이 시기 준비" 링크 */
+.roadmap__prep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.roadmap__preplink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.roadmap__preplink:hover {
+  color: var(--text);
+  border-color: var(--line-focus);
+}
+
+.roadmap__preplink strong {
+  color: var(--accent);
+  font-weight: var(--weight-bold);
+}

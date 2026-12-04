@@ -89,10 +89,37 @@ export interface CurriculumYear {
   summary: string
 }
 
+export interface PrepItem {
+  title: string
+  detail: string
+  /** 이어지는 과목 id */
+  courses: string[]
+  /** 같이 읽을 카드 id */
+  terms: string[]
+}
+
+/** 입학 전·방학에 해 두면 좋은 것 한 묶음 */
+export interface PrepStage {
+  id: string
+  /** 이 준비가 향하는 학년 */
+  year: 1 | 2 | 3 | 4
+  /** before: 그 학년이 시작되기 전 겨울 · summer: 그 학년의 여름방학 */
+  slot: 'before' | 'summer'
+  /** 화면에 보이는 시기 이름 ("입학 전", "1학년 여름방학") */
+  when: string
+  title: string
+  summary: string
+  items: PrepItem[]
+  /** 지금은 안 해도 되는 것 */
+  skip?: string
+}
+
 /** 전공 로드맵 (taxonomy/curriculum.yml). 학년 → 과목 → 단원 → 카드 */
 export interface Curriculum {
   years: CurriculumYear[]
   courses: Course[]
+  /** 예전에 캐시된 terms.json 에는 없을 수 있다 */
+  prep?: PrepStage[]
 }
 
 export interface Bundle {
