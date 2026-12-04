@@ -95,7 +95,7 @@ describe('App shell', () => {
     expect(btn.getAttribute('aria-expanded')).toBe('false')
   })
 
-  it('cycles the theme system → light → dark → system and shows the state as text', async () => {
+  it('cycles the theme system → light → dark → system and keeps the state in the button name', async () => {
     const user = userEvent.setup()
     render(<App />)
     await screen.findAllByRole('heading', { level: 1 })

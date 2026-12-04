@@ -403,6 +403,12 @@ kbd {
   border-color: var(--line);
 }
 
+.hbtn--icon {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
 .hbtn__chev {
   opacity: 0.7;
   transition: transform var(--dur-fast) var(--ease);
