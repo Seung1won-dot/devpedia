@@ -105,4 +105,13 @@ describe('HomePage', () => {
     await screen.findByRole('heading', { level: 1, name: 'SSH' })
     expect(JSON.parse(localStorage.getItem('devpedia:recent-terms') ?? '[]')).toEqual(['ssh'])
   })
+  it('다른 파일을 고르면 받지 않고 알려 준다', async () => {
+    render(<App />)
+    await screen.findByRole('heading', { level: 1 })
+    const input = screen.getByTestId('backup-file') as HTMLInputElement
+    const file = new File(['{"app":"other"}'], 'x.json', { type: 'application/json' })
+    file.text = async () => '{"app":"other"}'
+    fireEvent.change(input, { target: { files: [file] } })
+    expect(await screen.findByText(/devpedia 기록 파일이 아니에요/)).toBeTruthy()
+  })
 })

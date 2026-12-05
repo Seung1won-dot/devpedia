@@ -430,6 +430,29 @@
   display: grid;
 }
 
+.backupbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.backupbar__label {
+  margin-right: var(--space-1);
+  color: var(--text-3);
+  font-size: var(--text-sm);
+}
+
+.backupbar__note {
+  color: var(--text-2);
+  font-size: var(--text-sm);
+}
+
+.backupbar__note:empty {
+  display: none;
+}
+
 .nowtile {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
