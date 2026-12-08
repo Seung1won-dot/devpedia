@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { Category } from '../types'
 import { toHash } from '../lib/route'
 import { groupCategories } from '../lib/groups'
+import { useDismissable } from '../hooks/useDismissable'
 import { Icon } from './Icon'
 import { m } from 'motion/react'
 import { SPRING } from '../lib/motion'
@@ -19,33 +20,14 @@ export function CategoryMenu({ categories, counts, activeCode }: Props) {
   const btnRef = useRef<HTMLButtonElement | null>(null)
   const panelId = useId()
 
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        btnRef.current?.focus()
-      }
-    }
-    document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
-    // 열리면 첫 링크로 포커스
-    rootRef.current?.querySelector<HTMLAnchorElement>('.catmenu__item')?.focus()
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
+  const close = useCallback(() => setOpen(false), [])
+  useDismissable(open, close, { rootRef, triggerRef: btnRef, focusFirst: '.catmenu__item' })
 
   // 라우트가 바뀌면 닫는다
   useEffect(() => {
-    const close = () => setOpen(false)
     window.addEventListener('hashchange', close)
     return () => window.removeEventListener('hashchange', close)
-  }, [])
+  }, [close])
 
   return (
     <div className="catmenu" ref={rootRef}>
@@ -82,7 +64,7 @@ export function CategoryMenu({ categories, counts, activeCode }: Props) {
                       className="catmenu__item"
                       href={toHash({ kind: 'category', code: c.code })}
                       aria-current={activeCode === c.code ? 'page' : undefined}
-                      onClick={() => setOpen(false)}
+                      onClick={close}
                     >
                       <span className="catmenu__name">{c.name}</span>
                       <span className="catmenu__count">{counts[c.code] ?? 0}</span>

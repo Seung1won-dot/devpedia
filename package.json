@@ -2,9 +2,6 @@
   "name": "devpedia",
   "version": "0.1.0",
   "description": "컴퓨터공학 1~4학년 과목을 단원 순서로 읽고 퀴즈로 확인하는 전공 로드맵과 용어 사전",
-  "directories": {
-    "doc": "docs"
-  },
   "scripts": {
     "dev": "tsx scripts/build-terms.ts --lenient && vite --host",
     "build": "tsx scripts/build-terms.ts && vite build",

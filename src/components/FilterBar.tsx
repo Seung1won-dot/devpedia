@@ -1,8 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { m } from 'motion/react'
 import { SPRING } from '../lib/motion'
 import type { Level } from '../types'
 import { LEVEL_LABEL, LEVELS, SORT_LABEL, type SortMode } from '../lib/terms'
+import { useDismissable } from '../hooks/useDismissable'
 import { Icon } from './Icon'
 
 const TOP_TAGS = 8
@@ -63,25 +64,8 @@ function TagMore({ tags, tag, onTag }: { tags: { tag: string; count: number }[];
   const ref = useRef<HTMLDivElement | null>(null)
   const btn = useRef<HTMLButtonElement | null>(null)
   const id = useId()
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false)
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        btn.current?.focus()
-      }
-    }
-    document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
-    ref.current?.querySelector<HTMLButtonElement>('.tagpop .chip')?.focus()
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
+  const close = useCallback(() => setOpen(false), [])
+  useDismissable(open, close, { rootRef: ref, triggerRef: btn, focusFirst: '.tagpop .chip' })
   return (
     <div className="tagmore" ref={ref}>
       <button ref={btn} type="button" className="chip chip--ghost" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
@@ -191,7 +175,7 @@ export function FilterBar({ level, onLevel, levelCounts, total, tags, tag, onTag
           )}
           <label className="sortsel">
             <span className="sr-only">정렬</span>
-            <select value={sort} onChange={(e) => onSort(e.target.value as SortMode)} aria-label="정렬">
+            <select value={sort} onChange={(e) => onSort(e.target.value as SortMode)}>
               {SORTS.map((s) => (
                 <option key={s} value={s}>
                   {SORT_LABEL[s]}순

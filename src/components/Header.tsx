@@ -2,6 +2,7 @@ import type { Category } from '../types'
 import type { ThemePref } from '../lib/theme'
 import type { Route } from '../lib/route'
 import { toHash } from '../lib/route'
+import { isMac } from '../lib/platform'
 import { APP_NAME } from '../config'
 import { Icon } from './Icon'
 import { ThemeToggle } from './ThemeToggle'
@@ -16,8 +17,6 @@ interface Props {
   themePref: ThemePref
   onCycleTheme: () => void
 }
-
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 
 export function Header({ route, categories, counts, starredCount, onOpenSearch, themePref, onCycleTheme }: Props) {
   const activeCode = route.kind === 'category' ? route.code : null

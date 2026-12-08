@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Icon } from './Icon'
 
@@ -7,15 +7,23 @@ const OFFLINE_TOAST_MS = 3000
 
 /** 서비스 워커 상태 토스트: 새 버전이면 새로고침 제안, 첫 설치 후엔 오프라인 준비 알림. (스펙 F-09) */
 export function UpdatePrompt() {
+  const [registration, setRegistration] = useState<ServiceWorkerRegistration>()
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     offlineReady: [offlineReady, setOfflineReady],
     updateServiceWorker,
   } = useRegisterSW({
-    onRegisteredSW(_url, registration) {
-      if (registration) window.setInterval(() => registration.update(), CHECK_INTERVAL_MS)
+    onRegisteredSW(_url, r) {
+      setRegistration(r)
     },
   })
+
+  // 열어 둔 탭도 한 시간마다 새 버전을 확인한다
+  useEffect(() => {
+    if (!registration) return
+    const t = window.setInterval(() => registration.update(), CHECK_INTERVAL_MS)
+    return () => window.clearInterval(t)
+  }, [registration])
 
   useEffect(() => {
     if (!offlineReady) return

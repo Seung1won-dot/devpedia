@@ -202,101 +202,100 @@ export function TermPage({ ctx, term }: { ctx: PageContext; term: Term }) {
               <Skeleton lines={6} className="skeleton--block" />
             </div>
           ) : (
-          <>
-          <section className="doc__section" id="sec-analogy" tabIndex={-1} aria-labelledby="h-analogy">
-            <h2 id="h-analogy">비유</h2>
-            {body ? <div className="prose prose--analogy" dangerouslySetInnerHTML={{ __html: body.analogyHtml }} /> : <Skeleton lines={2} />}
-          </section>
+            <>
+              <section className="doc__section" id="sec-analogy" tabIndex={-1} aria-labelledby="h-analogy">
+                <h2 id="h-analogy">비유</h2>
+                {body ? <div className="prose prose--analogy" dangerouslySetInnerHTML={{ __html: body.analogyHtml }} /> : <Skeleton lines={2} />}
+              </section>
 
-          <section className="doc__section" id="sec-example" tabIndex={-1} aria-labelledby="h-example">
-            <h2 id="h-example">예시</h2>
-            {body ? <div className="prose" dangerouslySetInnerHTML={{ __html: body.exampleHtml }} /> : <Skeleton lines={5} />}
-          </section>
+              <section className="doc__section" id="sec-example" tabIndex={-1} aria-labelledby="h-example">
+                <h2 id="h-example">예시</h2>
+                {body ? <div className="prose" dangerouslySetInnerHTML={{ __html: body.exampleHtml }} /> : <Skeleton lines={5} />}
+              </section>
 
-          {body?.confusionsHtml && (
-            <section className="doc__section" id="sec-confusions" tabIndex={-1} aria-labelledby="h-confusions">
-              <h2 id="h-confusions">헷갈리기 쉬운 것</h2>
-              <div className="prose prose--confusions" dangerouslySetInnerHTML={{ __html: body.confusionsHtml }} />
-            </section>
-          )}
+              {body?.confusionsHtml && (
+                <section className="doc__section" id="sec-confusions" tabIndex={-1} aria-labelledby="h-confusions">
+                  <h2 id="h-confusions">헷갈리기 쉬운 것</h2>
+                  <div className="prose prose--confusions" dangerouslySetInnerHTML={{ __html: body.confusionsHtml }} />
+                </section>
+              )}
 
-          {data.bodiesError && !body && (
-            <p className="doc__missing" role="status">
-              본문을 불러오지 못했어요 ({data.bodiesError}). 한 줄 정의만 보여요.
-            </p>
-          )}
+              {data.bodiesError && !body && (
+                <p className="doc__missing" role="status">
+                  본문을 불러오지 못했어요 ({data.bodiesError}). 한 줄 정의만 보여요.
+                </p>
+              )}
 
-          <section className="doc__section" id="sec-related" tabIndex={-1} aria-labelledby="h-related">
-            <h2 id="h-related">관련 용어</h2>
-            <RelatedGrid ids={term.related} ctx={ctx} label="관련 용어" />
-          </section>
+              <section className="doc__section" id="sec-related" tabIndex={-1} aria-labelledby="h-related">
+                <h2 id="h-related">관련 용어</h2>
+                <RelatedGrid ids={term.related} ctx={ctx} label="관련 용어" />
+              </section>
 
-          {term.backlinks.length > 0 && (
-            <section className="doc__section" id="sec-backlinks" tabIndex={-1} aria-labelledby="h-backlinks">
-              <h2 id="h-backlinks">이 용어를 참조하는 카드</h2>
-              <RelatedGrid key={term.id} ids={term.backlinks} ctx={ctx} label="이 용어를 참조하는 카드" collapsible />
-            </section>
-          )}
+              {term.backlinks.length > 0 && (
+                <section className="doc__section" id="sec-backlinks" tabIndex={-1} aria-labelledby="h-backlinks">
+                  <h2 id="h-backlinks">이 용어를 참조하는 카드</h2>
+                  <RelatedGrid key={term.id} ids={term.backlinks} ctx={ctx} label="이 용어를 참조하는 카드" collapsible />
+                </section>
+              )}
 
-          {term.seeAlso.length > 0 && (
-            <section className="doc__section" id="sec-more" tabIndex={-1} aria-labelledby="h-more">
-              <h2 id="h-more">더 읽기</h2>
-              <ul className="doc__links">
-                {term.seeAlso.map((url) => (
-                  <li key={url}>
-                    <a href={url} target="_blank" rel="noopener noreferrer">
-                      {url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-                      <Icon name="external" size={13} />
+              {term.seeAlso.length > 0 && (
+                <section className="doc__section" id="sec-more" tabIndex={-1} aria-labelledby="h-more">
+                  <h2 id="h-more">더 읽기</h2>
+                  <ul className="doc__links">
+                    {term.seeAlso.map((url) => (
+                      <li key={url}>
+                        <a href={url} target="_blank" rel="noopener noreferrer">
+                          {url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                          <Icon name="external" size={13} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              <CourseTrail ctx={ctx} term={term} />
+
+              {(prev || next) && (
+                <nav className="pager" aria-label={`${cat?.name ?? '같은 분야'} 안에서 이동`}>
+                  {prev ? (
+                    <a className="pager__link" href={toHash({ kind: 'term', id: prev.id })} rel="prev">
+                      <span className="pager__dir">
+                        <Icon name="arrow-left" size={14} /> 이전
+                      </span>
+                      <span className="pager__term">{prev.term}</span>
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          <CourseTrail ctx={ctx} term={term} />
-
-          {(prev || next) && (
-            <nav className="pager" aria-label={`${cat?.name ?? '같은 분야'} 안에서 이동`}>
-              {prev ? (
-                <a className="pager__link" href={toHash({ kind: 'term', id: prev.id })} rel="prev">
-                  <span className="pager__dir">
-                    <Icon name="arrow-left" size={14} /> 이전
-                  </span>
-                  <span className="pager__term">{prev.term}</span>
-                </a>
-              ) : (
-                <span />
+                  ) : (
+                    <span />
+                  )}
+                  {next && (
+                    <a className="pager__link pager__link--next" href={toHash({ kind: 'term', id: next.id })} rel="next">
+                      <span className="pager__dir">
+                        다음 <Icon name="arrow-right" size={14} />
+                      </span>
+                      <span className="pager__term">{next.term}</span>
+                    </a>
+                  )}
+                </nav>
               )}
-              {next && (
-                <a className="pager__link pager__link--next" href={toHash({ kind: 'term', id: next.id })} rel="next">
-                  <span className="pager__dir">
-                    다음 <Icon name="arrow-right" size={14} />
-                  </span>
-                  <span className="pager__term">{next.term}</span>
-                </a>
-              )}
-            </nav>
-          )}
-
-          </>
+            </>
           )}
 
           {!pending && (
-          <footer className="doc__foot">
-            {status && <p className="doc__status">{status}</p>}
-            <p className="doc__footmeta">
-              <span>
-                갱신 <time dateTime={term.updated}>{term.updated}</time>
-              </span>
-              <code>terms/{term.category}/{term.id}.md</code>
-              {REPO_URL && (
-                <a href={`${REPO_URL.replace(/\/$/, '')}/edit/main/terms/${term.category}/${term.id}.md`} target="_blank" rel="noopener noreferrer">
-                  <Icon name="github" size={14} /> GitHub에서 편집
-                </a>
-              )}
-            </p>
-          </footer>
+            <footer className="doc__foot">
+              {status && <p className="doc__status">{status}</p>}
+              <p className="doc__footmeta">
+                <span>
+                  갱신 <time dateTime={term.updated}>{term.updated}</time>
+                </span>
+                <code>terms/{term.category}/{term.id}.md</code>
+                {REPO_URL && (
+                  <a href={`${REPO_URL.replace(/\/$/, '')}/edit/main/terms/${term.category}/${term.id}.md`} target="_blank" rel="noopener noreferrer">
+                    <Icon name="github" size={14} /> GitHub에서 편집
+                  </a>
+                )}
+              </p>
+            </footer>
           )}
         </article>
 

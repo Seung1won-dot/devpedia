@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import type { Level } from '../types'
+import type { Category, Level } from '../types'
 import type { PageContext } from '../App'
 import { toHash } from '../lib/route'
 import { filterTerms, levelCounts, sortTerms, tagsIn, LEVEL_LABEL, type SortMode } from '../lib/terms'
@@ -31,9 +31,17 @@ function jumpTo(key: string) {
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
 }
 
-export function CategoryPage({ ctx, code, preview }: { ctx: PageContext; code: string; preview?: string }) {
+interface Props {
+  ctx: PageContext
+  /** 보여 줄 분야. 있는 분야인지는 App 이 확인하고 넘긴다. */
+  category: Category
+  /** 넓은 화면에서 옆에 미리 볼 용어 id */
+  preview?: string
+}
+
+export function CategoryPage({ ctx, category: cat, preview }: Props) {
   const { data, navigate } = ctx
-  const cat = data.categories.get(code)!
+  const { code } = cat
   const [level, setLevel] = useState<Level | null>(null)
   const [tag, setTag] = useState<string | null>(null)
   const [sort, setSortState] = useState<SortMode>(loadSort)
@@ -81,9 +89,7 @@ export function CategoryPage({ ctx, code, preview }: { ctx: PageContext; code: s
         size="lg"
         className="sechead--page"
         eyebrow={cat.group ?? '분야'}
-        title={
-cat.name
-        }
+        title={cat.name}
         lead={cat.description}
         aside={`${scoped.length}개 용어 · ${LEVEL_LABEL[1]} ${counts[1]} · ${LEVEL_LABEL[2]} ${counts[2]} · ${LEVEL_LABEL[3]} ${counts[3]}`}
       />

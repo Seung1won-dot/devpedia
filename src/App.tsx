@@ -3,6 +3,7 @@ import { LazyMotion, MotionConfig, m } from 'motion/react'
 import type { Term } from './types'
 import { pageKey, type Route } from './lib/route'
 import { RECENT_TERMS_KEY } from './lib/storage'
+import { isTyping } from './lib/dom'
 import { useBundle, type BundleState } from './hooks/useBundle'
 import { useRoute } from './hooks/useRoute'
 import { useStars } from './hooks/useStars'
@@ -45,11 +46,6 @@ export interface PageContext {
   study: StudyApi
   recentTerms: string[]
   openSearch: () => void
-}
-
-function isTyping(el: EventTarget | null) {
-  const t = el as HTMLElement | null
-  return Boolean(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable))
 }
 
 function titleFor(route: Route, data: ReadyData): string {
@@ -209,9 +205,11 @@ export function App() {
       case 'home':
         page = <HomePage ctx={ctx} />
         break
-      case 'category':
-        page = data.categories.has(route.code) ? <CategoryPage ctx={ctx} code={route.code} preview={route.preview} /> : <NotFoundPage ctx={ctx} what="분야" name={route.code} />
+      case 'category': {
+        const cat = data.categories.get(route.code)
+        page = cat ? <CategoryPage ctx={ctx} category={cat} preview={route.preview} /> : <NotFoundPage ctx={ctx} what="분야" name={route.code} />
         break
+      }
       case 'term': {
         const t: Term | undefined = data.byId.get(route.id)
         page = t ? <TermPage ctx={ctx} term={t} /> : <NotFoundPage ctx={ctx} what="용어" name={route.id} />
@@ -249,30 +247,37 @@ export function App() {
 
   return (
     <LazyMotion features={loadMotionFeatures}>
-    <MotionConfig reducedMotion="user">
-    <div className="app">
-      <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>
-        본문으로 건너뛰기
-      </a>
-      <Header
-        route={route}
-        categories={ready ? data.bundle.categories : []}
-        counts={ready ? data.bundle.stats.byCategory : {}}
-        starredCount={starredCount}
-        onOpenSearch={openSearch}
-        themePref={theme.pref}
-        onCycleTheme={theme.cycle}
-      />
-      <main id="main" className="main" tabIndex={-1}>
-        {/* 화면 전환: 새 화면만 짧게 떠오른다 (나가는 화면은 기다리지 않는다 — 스크롤 복원과 다투지 않게) */}
-        <m.div key={key} className="page-enter" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={PAGE}>
-          {page}
-        </m.div>
-      </main>
-      {data.state !== 'loading' && <Footer generatedAt={ready ? data.bundle.generatedAt : null} />}
-      {paletteOpen && <CommandPalette data={data} onClose={closeSearch} navigate={navigate} recentTerms={recentTerms.list} />}
-    </div>
-    </MotionConfig>
+      <MotionConfig reducedMotion="user">
+        <div className="app">
+          <a
+            className="skip-link"
+            href="#main"
+            onClick={(e) => {
+              e.preventDefault()
+              document.getElementById('main')?.focus()
+            }}
+          >
+            본문으로 건너뛰기
+          </a>
+          <Header
+            route={route}
+            categories={ready ? data.bundle.categories : []}
+            counts={ready ? data.bundle.stats.byCategory : {}}
+            starredCount={starredCount}
+            onOpenSearch={openSearch}
+            themePref={theme.pref}
+            onCycleTheme={theme.cycle}
+          />
+          <main id="main" className="main" tabIndex={-1}>
+            {/* 화면 전환: 새 화면만 짧게 떠오른다 (나가는 화면은 기다리지 않는다 — 스크롤 복원과 다투지 않게) */}
+            <m.div key={key} className="page-enter" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={PAGE}>
+              {page}
+            </m.div>
+          </main>
+          {data.state !== 'loading' && <Footer generatedAt={ready ? data.bundle.generatedAt : null} />}
+          {paletteOpen && <CommandPalette data={data} onClose={closeSearch} navigate={navigate} recentTerms={recentTerms.list} />}
+        </div>
+      </MotionConfig>
     </LazyMotion>
   )
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import type { PrepStage } from '../types'
-import { EMPTY_STUDY, INTERVALS, MAX_BOX, addDays, checkKey, dayKey, daysBetween, dueIds, enqueue, grade, nextDue, parseStudy, stageFor, stageProgress, toggleCheck } from './study'
+import { EMPTY_STUDY, INTERVALS, MAX_BOX, addDays, checkKey, dayKey, daysBetween, dueIds, enqueue, grade, nextDue, parseStudy, stageFor, stageProgress, toggleCheck, whenLabel } from './study'
 
 const T = '2026-12-04'
 
@@ -11,6 +11,11 @@ describe('dates', () => {
     expect(addDays('2028-02-28', 1)).toBe('2028-02-29')
     expect(daysBetween('2026-12-04', '2026-12-11')).toBe(7)
     expect(daysBetween('2026-12-04', '2026-12-01')).toBe(-3)
+  })
+
+  it('says how far away a day is', () => {
+    expect(whenLabel(1)).toBe('내일')
+    expect(whenLabel(3)).toBe('3일 뒤')
   })
 })
 

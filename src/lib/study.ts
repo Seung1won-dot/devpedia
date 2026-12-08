@@ -47,6 +47,11 @@ export function daysBetween(a: string, b: string): number {
   return Math.round((at(b) - at(a)) / 86_400_000)
 }
 
+/** 며칠 뒤인지를 말로 */
+export function whenLabel(days: number): string {
+  return days <= 1 ? '내일' : `${days}일 뒤`
+}
+
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/
 
 /** 저장된 값을 믿지 않고 모양을 확인한다 (손으로 고쳤거나 예전 버전일 수 있다) */
