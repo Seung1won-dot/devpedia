@@ -76,7 +76,6 @@
   --page-max: 1200px;
   --prose-max: 680px;
   --header-h: 60px;
-  --filter-h: 56px;
 
   /* ---- 반경: 각지게. 카드 8, 큰 패널 12, 칩·작은 조각 4 ---- */
   --radius-sm: 4px;
@@ -121,7 +120,6 @@
   --meter-off: rgb(255 255 255 / 0.14);
 
   /* 유리 카드: 아주 약한 흰색 사선 그라데이션을 면 위에 겹친다 */
-  --glass-bg: linear-gradient(transparent, transparent); /* 유리 그라데이션 끔 — 평평한 면만 */
 
   --scrim: rgb(0 0 0 / 0.64);
   --shadow-pop: 0 16px 48px rgb(0 0 0 / 0.5), 0 0 0 1px var(--line-strong);
@@ -156,7 +154,6 @@
     --meter-on: #3a3934;
     --meter-off: rgb(23 23 25 / 0.14);
 
-    --glass-bg: linear-gradient(transparent, transparent);
 
     --scrim: rgb(23 23 25 / 0.36);
     --shadow-pop: 0 16px 48px rgb(23 23 25 / 0.14), 0 0 0 1px var(--line-strong);
@@ -190,7 +187,6 @@
   --meter-on: #3a3934;
   --meter-off: rgb(23 23 25 / 0.14);
 
-  --glass-bg: linear-gradient(transparent, transparent);
 
   --scrim: rgb(23 23 25 / 0.36);
   --shadow-pop: 0 16px 48px rgb(23 23 25 / 0.14), 0 0 0 1px var(--line-strong);

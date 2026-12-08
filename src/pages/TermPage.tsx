@@ -105,7 +105,7 @@ function RelatedGrid({ ids, ctx, label, collapsible = false }: { ids: string[]; 
 
 /**
  * 용어 페이지. 본문 HTML 은 빌드 때 이 저장소의 Markdown 을 렌더한 것만 들어온다(terms/*.md → terms-body.json).
- * 외부 입력이 아니고 validate 가 raw HTML 을 막으므로 dangerouslySetInnerHTML 을 쓴다. README "콘텐츠 신뢰 경계".
+ * 외부 입력이 아니고 validate 가 raw HTML 을 막으므로 dangerouslySetInnerHTML 을 쓴다. docs/architecture.md "콘텐츠 신뢰 경계".
  */
 export function TermPage({ ctx, term }: { ctx: PageContext; term: Term }) {
   const { data, stars, toggleStar } = ctx

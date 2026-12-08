@@ -31,7 +31,7 @@ import { APP_NAME } from './config'
 import { PAGE } from './lib/motion'
 import { preloadIntro } from './lib/intro'
 
-export type ReadyData = Extract<BundleState, { state: 'ready' }>
+type ReadyData = Extract<BundleState, { state: 'ready' }>
 
 export interface PageContext {
   data: ReadyData

@@ -21,7 +21,7 @@
   padding: var(--space-6);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: var(--glass-bg), var(--surface-1);
+  background: var(--surface-1);
 }
 
 .kpi__label {

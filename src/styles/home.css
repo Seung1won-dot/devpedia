@@ -144,10 +144,6 @@
   padding-bottom: var(--section-gap);
 }
 
-.section__note {
-  color: var(--text-3);
-  font-size: var(--text-sm);
-}
 
 /* ---------- 오늘의 용어 ---------- */
 

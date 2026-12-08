@@ -91,13 +91,32 @@ export function CommandPalette({ data, onClose, navigate, recentTerms }: Props) 
       e.preventDefault()
       const t = items[active]
       if (t) open(t)
-    } else if (e.key === 'Escape') {
+    }
+  }
+
+  /**
+   * 대화상자 전체에서 받는 키. 입력창에만 걸어 두면 "지우기" 같은 버튼에 초점이 있을 때 Esc 가 먹지 않는다.
+   * Tab 은 대화상자 안의 조작 요소(입력창 · 지우기 · 최근 검색)를 돌고 밖으로는 나가지 않는다.
+   */
+  function onDialogKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (e.key === 'Escape') {
       e.preventDefault()
       e.stopPropagation()
       onClose()
-    } else if (e.key === 'Tab') {
-      // 대화상자 안에 머문다 (조작은 입력창 하나로 충분)
+      return
+    }
+    if (e.key !== 'Tab') return
+    const focusable = [...e.currentTarget.querySelectorAll<HTMLElement>('input, button:not([disabled])')]
+    if (focusable.length === 0) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    const current = document.activeElement
+    if (e.shiftKey && (current === first || !e.currentTarget.contains(current))) {
       e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && (current === last || !e.currentTarget.contains(current))) {
+      e.preventDefault()
+      first.focus()
     }
   }
 
@@ -149,7 +168,7 @@ export function CommandPalette({ data, onClose, navigate, recentTerms }: Props) 
   return (
     <div className="palette-wrap">
       <div className="palette-scrim" onClick={onClose} aria-hidden="true" />
-      <div className="palette" role="dialog" aria-modal="true" aria-label="용어 검색">
+      <div className="palette" role="dialog" aria-modal="true" aria-label="용어 검색" onKeyDown={onDialogKeyDown}>
         <div className="palette__field">
           <Icon name="search" size={18} className="palette__icon" />
           <input
@@ -200,7 +219,15 @@ export function CommandPalette({ data, onClose, navigate, recentTerms }: Props) 
                 <div className="palette__group">
                   <div className="palette__grouphead">
                     <span>최근 검색</span>
-                    <button type="button" className="palette__clear" onClick={searches.clear}>
+                    <button
+                      type="button"
+                      className="palette__clear"
+                      onClick={() => {
+                        searches.clear()
+                        // 이 버튼은 목록과 함께 사라진다. 초점을 입력창으로 돌려놓지 않으면 키보드 조작이 끊긴다.
+                        inputRef.current?.focus()
+                      }}
+                    >
                       지우기
                     </button>
                   </div>

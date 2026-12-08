@@ -44,7 +44,6 @@ export function playHeroIntro(root: HTMLElement, waitMs = 700): () => void {
     const { createTimeline, stagger } = anime
     const chars = root.querySelectorAll<HTMLElement>('.hero__char')
     const after = root.querySelectorAll<HTMLElement>('[data-intro]')
-    const glow = root.querySelector<HTMLElement>('.hero__glow')
     const tl = createTimeline({
       defaults: { ease: 'outExpo' },
       onComplete: () => {
@@ -52,7 +51,6 @@ export function playHeroIntro(root: HTMLElement, waitMs = 700): () => void {
         reveal()
       },
     })
-    if (glow) tl.add(glow, { opacity: [0, 1], duration: 1400, ease: 'outQuad' }, 0)
     tl.add(chars, { opacity: [0, 1], y: ['0.55em', '0em'], duration: 900, delay: stagger(34) }, 80)
     tl.add(after, { opacity: [0, 1], y: [10, 0], duration: 700, delay: stagger(90) }, '-=650')
     revert = () => tl.revert()

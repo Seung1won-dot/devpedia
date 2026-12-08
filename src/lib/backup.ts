@@ -58,6 +58,11 @@ export function mergeStudy(mine: StudyState, theirs: StudyState): StudyState {
 export interface ImportResult {
   /** 새로 들어온 복습 카드 · 읽은 카드 · 별표 · 체크 수 */
   added: number
+  /**
+   * 저장된 기록이 하나라도 달라졌는지. 새 항목이 없어도(added 0) 같은 카드의 복습 일정이
+   * 더 진행된 쪽으로 바뀌거나 학년이 채워지면 true 다. 화면을 다시 읽을지는 이 값으로 정한다.
+   */
+  changed: boolean
 }
 
 /** 백업을 지금 기록에 합쳐 저장한다. 화면 상태는 호출한 쪽에서 새로 읽어야 한다. */
@@ -74,10 +79,15 @@ export function importBackup(backup: Backup): ImportResult {
     (merged.checks.length - study.checks.length) +
     (nextSeen.size - seen.size) +
     (nextStars.size - stars.size)
+  const reviewMoved = Object.entries(merged.review).some(([id, e]) => {
+    const cur = study.review[id]
+    return !cur || cur.box !== e.box || cur.due !== e.due
+  })
+  const changed = added > 0 || reviewMoved || merged.year !== study.year
   saveStudy(merged)
   saveSeen(nextSeen)
   saveStars(nextStars)
-  return { added }
+  return { added, changed }
 }
 
 export function backupFileName(now: Date = new Date()): string {

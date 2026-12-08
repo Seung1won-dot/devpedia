@@ -5,14 +5,14 @@
 ## 데이터 흐름
 
 ```
-terms/**/*.md ──validate(zod)──▶ scripts/build-terms.ts ──▶ public/terms.json       (인덱스: 목록·검색·카드 헤더, ~135KB)
-                                                          └─▶ public/terms-body.json  (본문 HTML + 본문 검색 텍스트, ~600KB)
+terms/**/*.md ──validate(zod)──▶ scripts/build-terms.ts ──▶ public/terms.json       (인덱스: 목록·검색·카드 헤더, gzip ~180KB)
+                                                          └─▶ public/terms-body.json  (본문 HTML + 본문 검색 텍스트, gzip ~975KB)
                                                                      │ ① 인덱스 → 목록 즉시   ② 본문 → 상세·본문 검색
 브라우저 / PWA ◀── vite build (index.html + app.js + sw.js + manifest) ◀──┘
   MiniSearch 메모리 인덱스 · 해시 라우팅 · localStorage(별표·테마) · Service Worker 가 둘 다 프리캐시
 ```
 
-- **서버 없음.** JSON 두 개를 내려 클라이언트에서 검색한다. 인덱스가 먼저 와서 화면이 뜨고, 본문은 필요할 때(용어 페이지·미리보기·검색) 또는 한가할 때 받는다(도착 전엔 상세가 스켈레톤, 검색은 제목·정의·태그만). 검색 인덱스도 첫 검색 때 만든다. GitHub Pages 는 gzip 으로 보내므로 실제 전송량은 760장 기준 인덱스·본문 합쳐 수백 KB (비압축 terms.json 491KB · terms-body.json 2744KB).
+- **서버 없음.** JSON 두 개를 내려 클라이언트에서 검색한다. 인덱스가 먼저 와서 화면이 뜨고, 본문은 필요할 때(용어 페이지·미리보기·검색) 또는 한가할 때 받는다(도착 전엔 상세가 스켈레톤, 검색은 제목·정의·태그만). 검색 인덱스도 첫 검색 때 만든다. GitHub Pages 는 gzip 으로 보내므로 실제 전송량은 936장 기준 인덱스 약 180KB · 본문 약 975KB(원본 700KB / 3.9MB).
 - **콘텐츠와 코드 분리.** `terms/` 만 만지면 사이트가 갱신된다. 마크다운은 빌드 때 한 번만 렌더한다.
 - **검증이 곧 품질.** `scripts/lib/validate.ts` 가 아래 [카드 규칙](cards.md#카드-형식)을 검사한다. CI 에서 실패하면 배포되지 않는다.
 

@@ -52,6 +52,25 @@ describe('backup', () => {
     expect(Object.keys(loadStudy().review).sort()).toEqual(['a', 'b'])
     expect([...loadSeen()].sort()).toEqual(['a', 'b'])
     expect([...loadStars()]).toEqual(['b'])
-    expect(importBackup(buildBackup(loadStudy(), loadSeen(), loadStars())).added).toBe(0)
+    expect(res.changed).toBe(true)
+    const again = importBackup(buildBackup(loadStudy(), loadSeen(), loadStars()))
+    expect(again.added).toBe(0)
+    expect(again.changed).toBe(false)
+  })
+
+  it('새 카드가 없어도 복습 일정이 앞선 쪽으로 바뀌면 changed 다', () => {
+    saveStudy(study({ review: { a: { box: 1, due: '2026-12-08' } } }))
+    const res = importBackup(buildBackup(study({ review: { a: { box: 3, due: '2026-12-20' } } }), [], []))
+    expect(res.added).toBe(0)
+    expect(res.changed).toBe(true)
+    expect(loadStudy().review.a).toEqual({ box: 3, due: '2026-12-20' })
+  })
+
+  it('비어 있던 학년이 채워져도 changed 다', () => {
+    saveStudy(study({}))
+    const res = importBackup(buildBackup(study({ year: 2 }), [], []))
+    expect(res.added).toBe(0)
+    expect(res.changed).toBe(true)
+    expect(loadStudy().year).toBe(2)
   })
 })

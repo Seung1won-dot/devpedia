@@ -272,13 +272,22 @@ function BackupBar() {
     const file = e.target.files?.[0]
     e.target.value = ''
     if (!file) return
-    const backup = parseBackup(await file.text())
+    let text: string
+    try {
+      text = await file.text()
+    } catch {
+      setNote('파일을 읽지 못했어요. 다시 골라 주세요.')
+      return
+    }
+    const backup = parseBackup(text)
     if (!backup) {
       setNote('devpedia 기록 파일이 아니에요. 여기서 내보낸 .json 파일을 골라 주세요.')
       return
     }
-    const { added } = importBackup(backup)
-    if (added === 0) {
+    // added 가 0 이어도 복습 일정이 앞선 쪽으로 바뀌었을 수 있다. 그때 화면을 다시 읽지 않으면
+    // 화면이 쥐고 있던 옛 기록이 다음 저장 때 합친 기록을 덮어쓴다.
+    const { changed } = importBackup(backup)
+    if (!changed) {
       setNote('새로 더할 기록이 없어요. 이미 같은 기록이에요.')
       return
     }

@@ -99,7 +99,7 @@ npm run build && npm run preview   # http://localhost:4173
 ## 프로젝트 구조
 
 ```text
-taxonomy/   분야 24개(5개 그룹) · 허용 태그 목록
+taxonomy/   분야 24개(5개 그룹) · 허용 태그 목록 · 전공 로드맵(curriculum.yml)
 terms/      용어 카드 Markdown (<category>/<id>.md) · _inbox.md 수집함
 scripts/    카드 검증 · terms.json 빌드 · 스캐폴드 · 아이콘 생성
 src/        React 앱 — pages/ · components/ · lib/(검색·한글·라우팅·모션) · styles/
@@ -115,8 +115,8 @@ docs/       설계 스펙 · 카드 작성법 · 동작 방식 · 리디자인 �
 - [기여 가이드](CONTRIBUTING.md) — 수집 → 초안 → 검토·발행 워크플로, 커밋 규칙
 - [리디자인 · 모션 기록](docs/redesign/README.md) — 디자인 토큰과 대비 측정, Lighthouse 결과, 모션 규칙(2026-11)
 - [진행 현황 · 카드 추가 기록 · 로드맵](docs/status.md)
-- [설계 문서](docs/superpowers/specs/2026-09-25-devpedia-design.md) · [LLM 초안 프롬프트](docs/llm-draft-prompt.md)
+- [설계 문서](docs/design/2026-09-25-devpedia-design.md) · [LLM 초안 프롬프트](docs/llm-draft-prompt.md)
 
 ## 라이선스
 
-코드는 [MIT](LICENSE), 용어 카드 콘텐츠는 CC BY 4.0입니다.
+코드는 [MIT](LICENSE), 용어 카드 콘텐츠(`terms/`)는 [CC BY 4.0](terms/LICENSE)입니다.

@@ -106,7 +106,3 @@ export function canonicalHash(hash: string): string | null {
 export function pageKey(r: Route): string {
   return r.kind === 'category' ? `c/${r.code}` : r.kind === 'prep' ? 'prep' : toHash(r)
 }
-
-export function sameRoute(a: Route, b: Route): boolean {
-  return toHash(a) === toHash(b)
-}

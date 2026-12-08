@@ -220,25 +220,6 @@ kbd {
   margin-bottom: var(--space-10);
 }
 
-.pagehead__title {
-  font-size: var(--text-h1);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-title);
-  line-height: var(--leading-tight);
-}
-
-.pagehead__desc {
-  color: var(--text-2);
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-  max-width: 60ch;
-}
-
-.pagehead__meta {
-  color: var(--text-3);
-  font-size: var(--text-sm);
-}
-
 .grid {
   display: grid;
   gap: var(--space-4);
@@ -1206,14 +1187,6 @@ kbd {
 
 .tab[aria-pressed='true'] .tab__count {
   color: inherit;
-}
-
-/* ---------- 유리 카드 (강조용) ---------- */
-
-.card--glass {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--glass-bg), var(--surface-1);
 }
 
 /* ---------- 섹션 진입 페이드인 (Reveal 컴포넌트) ---------- */

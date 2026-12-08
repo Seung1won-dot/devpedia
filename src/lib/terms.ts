@@ -52,13 +52,6 @@ export function englishName(t: Term): string | null {
   return t.aliases.find((a) => /^[A-Za-z0-9.]/.test(a) && !/[가-힣]/.test(a) && a !== t.term) ?? null
 }
 
-/** 한글 표시 이름이 아니면 한글 별칭을, 아니면 영문명을 보조 이름으로 */
-export function subtitleOf(t: Term): string | null {
-  const en = englishName(t)
-  if (en) return en
-  return t.aliases.find((a) => /[가-힣]/.test(a) && a !== t.term) ?? null
-}
-
 export function levelCounts(terms: Term[]): Record<Level, number> {
   const out: Record<Level, number> = { 1: 0, 2: 0, 3: 0 }
   for (const t of terms) out[t.level]++

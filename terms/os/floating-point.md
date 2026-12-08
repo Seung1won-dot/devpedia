@@ -62,4 +62,4 @@ print(f"{bits:032b}")            # 0 01111011 10011001100110011001101
 ## 헷갈리기 쉬운 것
 
 - **float16 vs bfloat16**: 둘 다 16비트지만 float16 은 정밀도, bfloat16 은 범위를 택했다. 학습 중 기울기가 아주 작아지는 걸 견디려면 범위가 중요해서 bf16 이 표준이 됐다.
-- **NaN 과 inf**: `0.0 / 0.0` 은 예외가 아니라 NaN 이고 `NaN == NaN` 도 False 다. 학습 loss 가 NaN 이 되면 어딘가 오버플로나 0 으로 나누기가 있었다는 신호.
+- **NaN 과 inf**: IEEE 754 를 그대로 따르는 C·JavaScript·NumPy 에서 `0.0 / 0.0` 은 예외가 아니라 NaN 이다(순수 파이썬은 `ZeroDivisionError` 를 낸다). NaN 은 자기 자신과도 같지 않아서 `float('nan') == float('nan')` 도 False 다. 학습 loss 가 NaN 이 되면 어딘가 오버플로나 0 으로 나누기가 있었다는 신호.

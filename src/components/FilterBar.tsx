@@ -108,7 +108,6 @@ function TagMore({ tags, tag, onTag }: { tags: { tag: string; count: number }[];
   )
 }
 
-/** 스크롤하면 헤더 아래에 붙는 필터 바 */
 /** 붙어 있는 필터 바 높이를 --filter-stick 으로 알려 준다 (섹션 스크롤 여백·미리보기 패널 위치) */
 function useStickHeight() {
   const ref = useRef<HTMLDivElement | null>(null)
@@ -126,6 +125,7 @@ function useStickHeight() {
   return ref
 }
 
+/** 스크롤하면 헤더 아래에 붙는 필터 바 */
 export function FilterBar({ level, onLevel, levelCounts, total, tags, tag, onTag, sort, onSort, resultCount, index }: Props) {
   const barRef = useStickHeight()
   const tabsRef = useRef<HTMLDivElement | null>(null)

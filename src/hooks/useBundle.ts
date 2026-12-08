@@ -44,7 +44,7 @@ function onIdle(fn: () => void): () => void {
 
 /**
  * 두 단계 로딩: terms.json(인덱스) → 목록 즉시 → terms-body.json(본문) → 상세·본문 검색.
- * 본문 JSON(gzip 600KB 안팎)은 첫 화면과 대역폭을 다투지 않도록, 필요해질 때(용어 페이지·미리보기·검색) 또는 한가할 때 받는다.
+ * 본문 JSON(936장 기준 gzip 1MB 안팎)은 첫 화면과 대역폭을 다투지 않도록, 필요해질 때(용어 페이지·미리보기·검색) 또는 한가할 때 받는다.
  * 서버 로직 없음. 둘 다 서비스 워커가 프리캐시해 오프라인에서도 열린다.
  */
 export function useBundle(): BundleState {

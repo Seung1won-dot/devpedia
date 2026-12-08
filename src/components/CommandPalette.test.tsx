@@ -4,6 +4,7 @@ import { render, screen, cleanup, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from '../App'
 import { BUNDLE, BODY_BUNDLE } from '../test/fixtures'
+import { RECENT_SEARCHES_KEY } from '../lib/storage'
 
 function stub() {
   vi.stubGlobal('fetch', vi.fn(async (u: RequestInfo | URL) => ({ ok: true, status: 200, json: async () => (String(u).endsWith('terms-body.json') ? BODY_BUNDLE : BUNDLE) })))
@@ -107,5 +108,29 @@ describe('CommandPalette', () => {
     await user.keyboard('/')
     await user.keyboard('오픈북')
     expect(options()[0].textContent).toContain('RAG')
+  })
+
+  it('Tab 은 대화상자 안을 돌고, 최근 검색을 지운 뒤에도 Esc 로 닫힌다', async () => {
+    localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(['프록시']))
+    const user = userEvent.setup()
+    await ready()
+    await user.keyboard('/')
+    const input = screen.getByRole('combobox', { name: '용어 검색' })
+    expect(document.activeElement).toBe(input)
+
+    await user.tab()
+    const clear = screen.getByRole('button', { name: '지우기' })
+    expect(document.activeElement).toBe(clear)
+    await user.tab({ shift: true })
+    expect(document.activeElement).toBe(input)
+    await user.tab({ shift: true }) // 첫 요소에서 거꾸로 가면 마지막 요소로 — 대화상자 밖으로 나가지 않는다
+    expect(dialog()!.contains(document.activeElement)).toBe(true)
+    expect(document.activeElement).not.toBe(input)
+
+    await user.click(clear)
+    expect(screen.queryByRole('button', { name: '지우기' })).toBeNull()
+    expect(document.activeElement).toBe(input)
+    await user.keyboard('{Escape}')
+    expect(dialog()).toBeNull()
   })
 })
