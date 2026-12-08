@@ -53,7 +53,7 @@ lab.example.com {
 }
 ```
 
-소유 확인은 두 가지다. **HTTP-01** 은 Let's Encrypt 가 `http://도메인/.well-known/acme-challenge/...` 로 직접 접속해 보므로 80번 포트가 인터넷에 열려 있어야 한다. 연구실처럼 포트를 안 열고 Tailscale 로만 들어가는 서버는 **DNS-01** — DNS 에 TXT 레코드를 넣어 증명하므로 Caddy 의 DNS 플러그인이나 `certbot-dns-cloudflare` 에 DNS 업체 API 토큰을 준다(`tailscale cert` 도 같은 원리). 유효기간은 90일이라 [확인 필요] 손으로 갱신하면 반드시 까먹으니 자동화가 전제다.
+소유 확인은 주로 두 가지를 쓴다(443번 포트로 하는 TLS-ALPN-01 도 있다). **HTTP-01** 은 Let's Encrypt 가 `http://도메인/.well-known/acme-challenge/...` 로 직접 접속해 보므로 80번 포트가 인터넷에 열려 있어야 한다. 연구실처럼 포트를 안 열고 Tailscale 로만 들어가는 서버는 **DNS-01** — DNS 에 TXT 레코드를 넣어 증명하므로 Caddy 의 DNS 플러그인이나 `certbot-dns-cloudflare` 에 DNS 업체 API 토큰을 준다(`tailscale cert` 도 같은 원리). 유효기간은 90일이라 [확인 필요] 손으로 갱신하면 반드시 까먹으니 자동화가 전제다.
 
 ## 헷갈리기 쉬운 것
 

@@ -49,7 +49,7 @@ AWS 에서 **가상 서버·파일 저장·DB·함수 실행·가상 네트워�
 aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,State.Name]'
 aws s3 cp ./dist s3://devpedia-site/ --recursive          # Vite 빌드 결과를 S3 에 (정적 호스팅)
 aws rds describe-db-instances --query 'DBInstances[].Endpoint.Address'
-aws lambda invoke --function-name notify-slack --payload '{"text":"배포 완료"}' out.json
+aws lambda invoke --function-name notify-slack --cli-binary-format raw-in-base64-out --payload '{"text":"배포 완료"}' out.json
 ```
 
 Ender Chest 를 AWS 로 옮긴다면 프론트는 S3(+CloudFront CDN), DB 는 RDS Postgres, Slack 알림은 Lambda, 전부 VPC 안에서 — 라고 대응시켜 보면 다섯 개가 어떻게 맞물리는지 보인다. 연구실은 같은 구조를 Proxmox 위에 직접 짠 것이라 개념은 그대로 통한다. 함께 자주 나오는 IAM(누가 무엇을 할 수 있나)과 CloudFront(CDN)까지 알면 기본은 된다.

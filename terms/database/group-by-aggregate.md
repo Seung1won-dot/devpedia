@@ -49,7 +49,7 @@ HAVING COUNT(*) >= 10                       -- 3) 묶은 뒤 묶음을 거른다
 ORDER BY cards DESC;
 ```
 
-결과는 카테고리마다 한 행씩 — `database | 26 | 2.1` 같은 식이다. 실행 순서가 WHERE → GROUP BY → HAVING 이라서 `WHERE COUNT(*) >= 10` 은 에러다(아직 안 묶였으니 셀 수가 없다). 반대로 `HAVING status = 'review'` 는 되긴 해도 묶은 뒤에 거르니 손해다. Postgres 는 SELECT 에 쓴 열이 GROUP BY 에도 없으면 `must appear in the GROUP BY clause` 에러를 낸다. 면접에서는 "WHERE 와 HAVING 의 차이는?" 으로 거의 그대로 나온다.
+결과는 카테고리마다 한 행씩 — `database | 26 | 2.1` 같은 식이다. 실행 순서가 WHERE → GROUP BY → HAVING 이라서 `WHERE COUNT(*) >= 10` 은 에러다(아직 안 묶였으니 셀 수가 없다). 반대로 `HAVING category = 'database'` 처럼 묶는 기준 열의 조건은 HAVING 에 써도 되긴 하지만 묶은 뒤에 거르니 손해다(`HAVING status = 'review'` 는 Postgres 에서 에러). Postgres 는 SELECT 에 쓴 열이 GROUP BY 에도 없으면 `must appear in the GROUP BY clause` 에러를 낸다. 면접에서는 "WHERE 와 HAVING 의 차이는?" 으로 거의 그대로 나온다.
 
 ## 헷갈리기 쉬운 것
 

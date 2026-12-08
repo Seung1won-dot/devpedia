@@ -52,7 +52,7 @@ out = model.generate(**inputs, max_new_tokens=60)
 print(tok.decode(out[0][inputs["input_ids"].shape[-1]:], skip_special_tokens=True))
 ```
 
-`from_pretrained("조직/모델")` 한 줄이 허브에서 가중치·토크나이저·설정 파일을 받아 PyTorch 모델로 만들어 준다. 라이브러리 가족은 역할별로 나뉜다 — `transformers`(모델), `datasets`(데이터), `peft`(LoRA), `trl`(파인튜닝), `accelerate`(멀티 GPU). 폐쇄망 GPU 서버는 인터넷이 없으니 노트북에서 `huggingface-cli download Qwen/Qwen2.5-0.5B-Instruct` 로 받아 옮기고 `HF_HUB_OFFLINE=1` 로 돌린다. Llama 처럼 라이선스 동의가 필요한 gated 모델은 `huggingface-cli login` 뒤에만 받아진다.
+`from_pretrained("조직/모델")` 한 줄이 허브에서 가중치·토크나이저·설정 파일을 받아 PyTorch 모델로 만들어 준다. 라이브러리 가족은 역할별로 나뉜다 — `transformers`(모델), `datasets`(데이터), `peft`(LoRA), `trl`(파인튜닝), `accelerate`(멀티 GPU). 폐쇄망 GPU 서버는 인터넷이 없으니 노트북에서 `hf download Qwen/Qwen2.5-0.5B-Instruct` 로 받아 옮기고 `HF_HUB_OFFLINE=1` 로 돌린다. Llama 처럼 라이선스 동의가 필요한 gated 모델은 `hf auth login` 뒤에만 받아진다.
 
 ## 헷갈리기 쉬운 것
 

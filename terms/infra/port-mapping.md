@@ -40,7 +40,7 @@ updated: 2026-10-02
 
 ```bash
 docker run -d -p 8080:80 nginx               # 호스트 8080 → 컨테이너 80
-docker run -d -p 127.0.0.1:8000:8000 my-api  # 호스트의 로컬에서만 → Caddy 뒤에 둘 때
+docker run -d --name my-api -p 127.0.0.1:8000:8000 my-api  # 호스트의 로컬에서만 → Caddy 뒤에 둘 때
 docker port my-api                           # 지금 매핑된 포트 확인
 ```
 

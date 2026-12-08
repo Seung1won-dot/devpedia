@@ -48,7 +48,7 @@ clf = LogisticRegression().fit(X_lab, y_diabetes)
 group = KMeans(n_clusters=3).fit_predict(X_lab)
 
 # 강화: 정답 대신 보상 — 행동하고 점수를 받아 점수가 오르는 쪽으로 정책을 고친다
-obs, reward, done, _ = env.step(action)      # 게임 점수. RLHF 는 "사람이 매긴 선호" 가 보상
+obs, reward, terminated, truncated, _ = env.step(action)   # 게임 점수. RLHF 는 "사람이 매긴 선호" 가 보상
 ```
 
 지도학습은 답이 범주면 분류(당뇨/정상), 숫자면 회귀(공복 혈당 예측)로 나뉘고, 비지도학습에는 군집 말고도 차원 축소(PCA 로 검사 항목 100개를 2차원 그림으로)가 있다. 강화학습은 알파고, 그리고 ChatGPT 를 사람 취향에 맞추는 RLHF 단계(답변 둘 중 사람이 고른 쪽을 보상으로)에 쓰인다. LLM 사전학습은 자기지도학습인데, "다음 단어를 가리고 맞히기" 처럼 정답을 데이터 자체에서 만들어 내므로 라벨링 없이 인터넷 규모 텍스트를 쓸 수 있다.

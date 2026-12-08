@@ -47,7 +47,7 @@ val launcher = registerForActivityResult(ActivityResultContracts.RequestPermissi
 cameraButton.setOnClickListener { launcher.launch(Manifest.permission.CAMERA) }
 ```
 
-선언과 요청은 따로다. Android 는 `AndroidManifest.xml` 에 `uses-permission` 을, iOS 는 `Info.plist` 에 `NSCameraUsageDescription` 같은 **사용 이유 문구**를 적어 둬야 하고, 실제 팝업은 기능을 쓰는 순간 코드로 띄운다. 앱 시작하자마자 권한 다섯 개를 몰아서 묻는 것이 대표적인 실수로, 거절률이 높고 심사 반려 사유도 된다. 두 번 이상 거절하면 OS 가 더는 팝업을 안 띄우므로, 그때는 설정 화면으로 안내해야 한다.
+선언과 요청은 따로다. Android 는 `AndroidManifest.xml` 에 `uses-permission` 을, iOS 는 `Info.plist` 에 `NSCameraUsageDescription` 같은 **사용 이유 문구**를 적어 둬야 하고, 실제 팝업은 기능을 쓰는 순간 코드로 띄운다. 앱 시작하자마자 권한 다섯 개를 몰아서 묻는 것이 대표적인 실수로, 거절률이 높고 심사 반려 사유도 된다. Android 는 두 번, iOS 는 한 번 거절하면 OS 가 더는 팝업을 안 띄우므로, 그때는 설정 화면으로 안내해야 한다.
 
 ## 헷갈리기 쉬운 것
 

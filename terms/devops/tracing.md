@@ -60,7 +60,7 @@ def ask(q: str):
         return generate(q, docs)
 ```
 
-`opentelemetry-instrument python main.py` 로 띄우고 Jaeger 나 Grafana Tempo 로 보내면, 질문 하나가 임베딩 40ms·검색 20ms·LLM 3.8초로 쪼개진 폭포수 그래프가 뜬다. 핵심은 trace ID 가 HTTP 헤더(`traceparent`)에 실려 다음 서비스까지 전파되는 것 — 그래서 API 가 임베딩 서버와 vLLM 을 거쳐도 한 줄로 이어진다. 트레이드오프: 서비스가 FastAPI 하나뿐이면 로그에 요청 ID 를 찍는 것으로 충분한 경우가 많고, 수집기 운영과 샘플링 설정이 비용으로 붙는다. 서비스가 서너 개를 넘고 "어디가 느린지 모르겠다"가 반복될 때 도입하는 게 맞다.
+`opentelemetry-instrument uvicorn main:app` 로 띄우고 Jaeger 나 Grafana Tempo 로 보내면, 질문 하나가 임베딩 40ms·검색 20ms·LLM 3.8초로 쪼개진 폭포수 그래프가 뜬다. 핵심은 trace ID 가 HTTP 헤더(`traceparent`)에 실려 다음 서비스까지 전파되는 것 — 그래서 API 가 임베딩 서버와 vLLM 을 거쳐도 한 줄로 이어진다. 트레이드오프: 서비스가 FastAPI 하나뿐이면 로그에 요청 ID 를 찍는 것으로 충분한 경우가 많고, 수집기 운영과 샘플링 설정이 비용으로 붙는다. 서비스가 서너 개를 넘고 "어디가 느린지 모르겠다"가 반복될 때 도입하는 게 맞다.
 
 ## 헷갈리기 쉬운 것
 

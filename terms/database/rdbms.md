@@ -44,7 +44,7 @@ CREATE TABLE items (id serial PRIMARY KEY, owner_id uuid REFERENCES users(id), n
 SELECT u.email, i.name FROM items i JOIN users u ON u.id = i.owner_id;
 ```
 
-대표 제품: PostgreSQL, MySQL, SQLite, Oracle. 셋 다 같은 SQL 을 알아듣는다.
+대표 제품: PostgreSQL, MySQL, SQLite, Oracle. 넷 다 SQL 을 알아듣지만 세부 문법(방언)은 조금씩 다르다.
 
 ## 헷갈리기 쉬운 것
 

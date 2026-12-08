@@ -47,7 +47,7 @@ uname -r                   # 커널 버전 — 배포판 버전과는 별개
 
 ```text
 Debian 계열 : Debian → Ubuntu → Linux Mint, Pop!_OS        apt / .deb
-RHEL 계열   : RHEL → Rocky, AlmaLinux, Fedora(실험장)       dnf / .rpm
+RHEL 계열   : Fedora(실험장) → RHEL → Rocky, AlmaLinux       dnf / .rpm
 그 외       : Arch(pacman), Alpine(apk — 도커 이미지에 흔함), NixOS
 ```
 

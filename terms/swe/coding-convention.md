@@ -64,7 +64,7 @@ line-length = 100
 select = ["E", "F", "I", "N"]   # 스타일 오류 · 미사용 import · import 정렬 · PEP 8 네이밍
 ```
 
-`ruff format . && ruff check --fix .` 한 줄이면 전부 맞춰진다(TypeScript 쪽은 ESLint + Prettier 가 같은 역할). 탭이냐 스페이스냐에 정답은 없고, 중요한 건 **정했으면 사람이 아니라 도구가 강제한다**는 것 — 코드 리뷰에서 공백 지적이 오가면 그 시간이 전부 낭비다. pre-commit 훅이나 CI 에 걸어 두면 어긋난 코드는 아예 머지되지 않는다. 도구가 못 잡는 건 이름 규칙이라 README 에 한 줄로 적어 둔다: Python 은 `snake_case`, JS/TS 는 `camelCase`, 클래스는 `PascalCase`, 상수는 `UPPER_SNAKE`.
+`ruff format . && ruff check --fix .` 한 줄이면 전부 맞춰진다(TypeScript 쪽은 ESLint + Prettier 가 같은 역할). 탭이냐 스페이스냐에 정답은 없고, 중요한 건 **정했으면 사람이 아니라 도구가 강제한다**는 것 — 코드 리뷰에서 공백 지적이 오가면 그 시간이 전부 낭비다. pre-commit 훅이나 CI 에 걸어 두면 어긋난 코드는 아예 머지되지 않는다. 이름의 대소문자 규칙도 린터(ruff 의 N 규칙 등)가 잡지만, 한눈에 보이게 README 에 한 줄로 적어 둔다: Python 은 `snake_case`, JS/TS 는 `camelCase`, 클래스는 `PascalCase`, 상수는 `UPPER_SNAKE`.
 
 ## 헷갈리기 쉬운 것
 

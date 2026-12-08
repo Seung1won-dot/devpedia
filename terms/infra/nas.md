@@ -45,7 +45,7 @@ sudo mount -t nfs nas.lab.internal:/volume1/datasets /mnt/datasets
 echo "nas.lab.internal:/volume1/datasets /mnt/datasets nfs defaults,_netdev 0 0" | sudo tee -a /etc/fstab
 ```
 
-Windows 노트북에서는 탐색기에 `\nas.lab.internal\datasets` 라고 치면 같은 폴더가 SMB 로 열린다. 연구실에서는 DICOM 데이터셋과 Proxmox 백업(`vzdump --storage nas-backup`)을 NAS 에 두어, GPU 서버와 노트북이 파일을 복사하지 않고 같은 데이터를 본다. 디스크 2개 이상을 RAID 로 묶어 한 개가 죽어도 버티게 하지만, 실수로 지운 파일이나 랜섬웨어는 RAID 가 못 막으니 NAS 자체도 다른 곳에 백업한다.
+Windows 노트북에서는 탐색기에 `\\nas.lab.internal\datasets` 라고 치면 같은 폴더가 SMB 로 열린다. 연구실에서는 DICOM 데이터셋과 Proxmox 백업(`vzdump --storage nas-backup`)을 NAS 에 두어, GPU 서버와 노트북이 파일을 복사하지 않고 같은 데이터를 본다. 디스크 2개 이상을 RAID 로 묶어 한 개가 죽어도 버티게 하지만, 실수로 지운 파일이나 랜섬웨어는 RAID 가 못 막으니 NAS 자체도 다른 곳에 백업한다.
 
 ## 헷갈리기 쉬운 것
 

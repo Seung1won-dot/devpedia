@@ -49,7 +49,7 @@ spec:
   template:
     metadata: { labels: { app: lab-api } }
     spec:
-      containers: [{ name: api, image: ghcr.io/eclab/lab-api:0.1 }]
+      containers: [{ name: api, image: "ghcr.io/eclab/lab-api:0.1" }]
 ```
 
 ```bash

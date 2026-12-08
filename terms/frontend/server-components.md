@@ -66,7 +66,7 @@ export function StarButton({ id }: { id: string }) {
 }
 ```
 
-서버 컴포넌트는 `useState`·`onClick` 을 못 쓰는 대신 **async/await 로 DB·파일·비밀 키에 직접 접근**하고, 그 결과만 브라우저로 보낸다. 그래서 "`/api/terms` 엔드포인트 + `useEffect` + 로딩 state" 3단 구조가 사라지고, 마크다운 파서 같은 무거운 라이브러리를 번들에서 뺄 수 있다. 트레이드오프: Node 서버(또는 Vercel 류 플랫폼)가 반드시 필요해 GitHub Pages 같은 정적 호스팅에는 못 올리고, `'use client'` 경계를 잘못 그으면 "서버 전용 모듈을 클라이언트에서 import" 류의 에러와 씨름한다. 상호작용이 적은 콘텐츠 사이트에서 이득이 크고, 거의 모든 것이 인터랙티브한 대시보드에서는 이득이 작다. 지금은 Next.js App Router 가 가장 성숙한 구현이고 React Router·Waku 등이 뒤따르고 있다 [확인 필요].
+서버 컴포넌트는 `useState`·`onClick` 을 못 쓰는 대신 **async/await 로 DB·파일·비밀 키에 직접 접근**하고, 그 결과만 브라우저로 보낸다. 그래서 "`/api/terms` 엔드포인트 + `useEffect` + 로딩 state" 3단 구조가 사라지고, 마크다운 파서 같은 무거운 라이브러리를 번들에서 뺄 수 있다. 트레이드오프: 요청마다 새로 그리려면 Node 서버(또는 Vercel 류 플랫폼)가 필요하고(빌드 때만 실행하는 정적 export 는 GitHub Pages 에도 올라간다), `'use client'` 경계를 잘못 그으면 "서버 전용 모듈을 클라이언트에서 import" 류의 에러와 씨름한다. 상호작용이 적은 콘텐츠 사이트에서 이득이 크고, 거의 모든 것이 인터랙티브한 대시보드에서는 이득이 작다. 지금은 Next.js App Router 가 가장 성숙한 구현이고 React Router·Waku 등이 뒤따르고 있다 [확인 필요].
 
 ## 헷갈리기 쉬운 것
 

@@ -47,7 +47,7 @@ class Sensor:
 
 temp = Sensor("병실 온도")
 temp.add(24.1); temp.add(24.8)
-print(temp.mean())   # 24.45 — 리스트가 어디 있는지 몰라도 된다
+print(round(temp.mean(), 2))   # 24.45 — 리스트가 어디 있는지 몰라도 된다
 ```
 
 ## 헷갈리기 쉬운 것

@@ -46,7 +46,7 @@ import { lazy, Suspense } from 'react'
 const StatsPage = lazy(() => import('./pages/StatsPage'))
 
 <Suspense fallback={<p>불러오는 중</p>}>
-  <Route path="/stats" element={<StatsPage />} />
+  <Routes><Route path="/stats" element={<StatsPage />} /></Routes>
 </Suspense>
 ```
 

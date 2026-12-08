@@ -41,7 +41,7 @@ import torch, monai
 model = monai.networks.nets.UNet(spatial_dims=3, in_channels=1, out_channels=3,
                                  channels=(16, 32, 64, 128), strides=(2, 2, 2))
 x = torch.randn(1, 1, 96, 96, 96)   # (batch, channel, D, H, W) — CT 볼륨 패치
-y = model(x)                         # (1, 3, 96, 96, 96): 배경/간/종양 확률 맵
+y = model(x)                         # (1, 3, 96, 96, 96): 배경/간/종양 로짓 (softmax 를 거치면 확률 맵)
 ```
 
 전형적 연구실 파이프라인: PACS 에서 DICOM 반출 → 가명화 → NIfTI 변환 → 의사가 그린 정답 마스크(라벨링) → 폐쇄망 GPU 서버에서 U-Net/nnU-Net 학습 → Dice 계수로 평가. 3D 볼륨이라 VRAM 을 많이 먹어서 패치 단위로 자르고, 라벨링 비용 때문에 데이터가 수백 케이스 수준인 게 보통이라 과적합을 늘 의심해야 한다.

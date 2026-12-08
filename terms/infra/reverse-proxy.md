@@ -29,7 +29,7 @@ updated: 2026-10-02
 
 ## 예시
 
-Proxmox 에 VM 이 3개(웹 3000, API 8000, Grafana 3001) 있을 때, Caddy 하나만 80/443 을 열고:
+VM 한 대에 서비스가 3개(웹 3000, API 8000, Grafana 3001) 떠 있을 때, Caddy 하나만 80/443 을 열고:
 
 ```caddyfile
 app.lab.example.com {

@@ -55,7 +55,7 @@ spec:
 
 ```bash
 kubectl apply -f hpa.yaml
-kubectl get hpa lab-api --watch     # TARGETS 85%/70% 가 되면 REPLICAS 2 → 4 로 바뀐다
+kubectl get hpa lab-api --watch     # TARGETS 85%/70% 가 되면 REPLICAS 2 → 3 으로 바뀐다 (ceil(2×85/70))
 ```
 
 전제는 **무상태** 서버, 늘어난 서버에 요청을 나눠 줄 **로드 밸런서**, 새 서버가 준비됐는지 볼 **헬스체크** 세 가지다. 늘어나는 데 수십 초(컨테이너)~몇 분(VM)이 걸려 갑작스런 폭주에는 늦으므로 최소 대수에 여유를 두고, 상한 없이 켜 두면 트래픽 공격 한 번에 요금이 폭발한다. GPU 추론처럼 모델 로딩에 몇 분 걸리는 서비스는 0 까지 줄이면 첫 요청이 한참 걸리는 콜드 스타트를 겪는다. 연구실 Proxmox 는 호스트 자원이 고정이라 자동으로 늘릴 곳이 없다 — `docker compose up --scale api=3` 처럼 손으로 늘리면 충분하다.

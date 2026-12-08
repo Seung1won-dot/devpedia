@@ -41,11 +41,15 @@ updated: 2026-10-02
 ```ini
 # /etc/fail2ban/jail.local — 기본값(jail.conf)은 두고 여기서만 덮어쓴다
 [DEFAULT]
-ignoreip = 127.0.0.1/8 100.64.0.0/10   # 내 Tailscale 대역은 절대 차단하지 않음
-findtime = 10m                          # 10분 안에
-maxretry = 5                            # 5번 실패하면
-bantime  = 1h                           # 1시간 차단
-bantime.increment = true                # 재범이면 차단 시간이 배로 늘어남
+# 주석은 줄을 따로 쓴다 (값 뒤에 # 를 붙이면 값의 일부로 읽힌다)
+# 내 Tailscale 대역은 절대 차단하지 않음
+ignoreip = 127.0.0.1/8 100.64.0.0/10
+# 10분 안에 5번 실패하면 1시간 차단
+findtime = 10m
+maxretry = 5
+bantime  = 1h
+# 재범이면 차단 시간이 배로 늘어남
+bantime.increment = true
 
 [sshd]
 enabled = true

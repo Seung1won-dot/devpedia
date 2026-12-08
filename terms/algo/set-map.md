@@ -53,7 +53,7 @@ for p in visits:
     count[p] = count.get(p, 0) + 1
 print(count)                            # {'P001': 2, 'P002': 2, 'P003': 1}
 
-print(set("abc") & set("bcd"))          # {'b', 'c'} — 교집합. | 합집합, - 차집합도 한 글자
+print(sorted(set("abc") & set("bcd")))  # ['b', 'c'] — 교집합. | 합집합, - 차집합도 한 글자
 ```
 
 Python `set`/`dict`, JS `Set`/`Map`, Java `HashSet`/`HashMap`·`TreeMap` 이 전부 이 두 자료형의 구현이다. "있냐 없냐" 만 물으면 집합, "무엇에 무엇이 붙어 있나" 면 맵 — 코딩테스트에서 리스트 `in` 으로 시간 초과가 나면 집합으로 바꾸면 대개 풀린다. ADT(추상 자료형)는 "어떤 연산을 제공하는가" 만 약속하고 속이 해시인지 트리인지는 묻지 않는다는 뜻.

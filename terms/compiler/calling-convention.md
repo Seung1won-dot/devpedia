@@ -49,7 +49,7 @@ libm.pow.argtypes = [ctypes.c_double, ctypes.c_double]
 print(libm.pow(2.0, 10.0))               # 1024.0
 ```
 
-`argtypes`/`restype` 를 빼먹으면 Python 이 인자를 정수 레지스터에 넣어 버려 엉뚱한 값이 나온다. 실수 인자는 xmm 레지스터로 간다는 규약을 어긴 셈이다. **ABI** 는 호출 규약에 구조체 배치·이름 규칙·시스템 콜 번호까지 더한 "기계어 수준의 약속" 전체다.
+`argtypes` 를 빼먹으면 ctypes 는 실수 인자를 어떻게 넘길지 몰라 `ArgumentError` 를 내고, `restype` 을 빼먹으면 반환값을 xmm0 가 아닌 정수 레지스터에서 int 로 읽어 엉뚱한 값이 나온다. 실수 인자와 반환값은 xmm 레지스터로 오간다는 규약을 ctypes 에 알려 줘야 하는 셈이다. **ABI** 는 호출 규약에 구조체 배치·이름 규칙·시스템 콜 번호까지 더한 "기계어 수준의 약속" 전체다.
 
 ## 헷갈리기 쉬운 것
 

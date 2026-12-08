@@ -43,7 +43,7 @@ helm repo add grafana https://grafana.github.io/helm-charts && helm repo update
 helm install grafana grafana/grafana -n monitoring --create-namespace \
   --set adminPassword='change-me' --set persistence.enabled=true --set persistence.size=10Gi
 helm list -n monitoring                                  # 설치된 릴리스·차트 버전·리비전
-helm upgrade grafana grafana/grafana -n monitoring --set persistence.size=20Gi
+helm upgrade grafana grafana/grafana -n monitoring --reuse-values --set persistence.size=20Gi
 helm rollback grafana 1 -n monitoring                    # 업그레이드가 망하면 리비전 1 로
 helm template grafana grafana/grafana --set persistence.enabled=true | less   # 실제 생성될 YAML 미리 보기
 ```

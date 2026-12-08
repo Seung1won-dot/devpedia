@@ -54,7 +54,7 @@ npx tsc src/user.ts --target ES2019 --outDir dist
 export const getName = (u) => { var _a; return (_a = u === null || u === void 0 ? void 0 : u.name) !== null && _a !== void 0 ? _a : "익명"; };
 ```
 
-(출력 모양은 tsc 버전마다 조금 다르다.) 브라우저·Node 가 TypeScript 를 바로 못 읽으니, React/Vite 프로젝트는 저장할 때마다 esbuild 나 SWC 가 TS·JSX 를 JS 로 바꿔 준다. 내부적으로는 코드를 AST 로 파싱해 노드를 고친 뒤 다시 출력한다.
+(출력 모양은 tsc 버전마다 조금 다르다.) 브라우저는 TypeScript 를 바로 못 읽으니(Node 는 최근 버전부터 타입만 지워 바로 실행한다), React/Vite 프로젝트는 저장할 때마다 esbuild 나 SWC 가 TS·JSX 를 JS 로 바꿔 준다. 내부적으로는 코드를 AST 로 파싱해 노드를 고친 뒤 다시 출력한다.
 
 ## 헷갈리기 쉬운 것
 

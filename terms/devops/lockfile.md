@@ -40,7 +40,7 @@ updated: 2026-10-02
 ## 예시
 
 ```bash
-npm install react     # package.json 엔 "^19.0.0"(범위), package-lock.json 엔 실제 깔린 19.1.0 + 해시
+npm install react     # package.json 엔 "^19.1.0"(범위), package-lock.json 엔 실제 깔린 19.1.0 + 해시
 npm ci                # lock 파일 그대로 설치 — CI·서버에서는 install 대신 이것
 uv add torch          # Python(uv): pyproject.toml 에 추가 + uv.lock 갱신
 uv sync               # uv.lock 대로 정확히 설치 — GPU 서버와 노트북이 같은 버전

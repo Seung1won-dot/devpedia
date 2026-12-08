@@ -65,7 +65,7 @@ def enqueue(study_uid: str):
 celery -A tasks worker --loglevel=info --concurrency=2
 ```
 
-클라이언트는 `task_id` 로 `/tasks/{id}` 를 폴링하거나 웹훅으로 완료를 받는다. 워커는 API 서버와 다른 머신(GPU 서버)에서 따로 돌리고 따로 늘릴 수 있다. 워커가 죽거나 실패하면 큐가 작업을 다시 넘기므로, **작업은 멱등**해야 한다. Celery 는 Windows 를 공식 지원하지 않아 연구실 노트북에서는 WSL 이나 Docker 로 돌린다 [확인 필요]. 가벼운 대안으로 RQ, arq, Dramatiq 이 있다.
+클라이언트는 `task_id` 로 `/tasks/{id}` 를 폴링하거나 웹훅으로 완료를 받는다. 워커는 API 서버와 다른 머신(GPU 서버)에서 따로 돌리고 따로 늘릴 수 있다. 재전달(acks_late)이나 재시도(self.retry)를 켜면 같은 작업이 두 번 실행될 수 있으므로, **작업은 멱등**해야 한다. Celery 는 Windows 를 공식 지원하지 않아 연구실 노트북에서는 WSL 이나 Docker 로 돌린다 [확인 필요]. 가벼운 대안으로 RQ, arq, Dramatiq 이 있다.
 
 ## 헷갈리기 쉬운 것
 

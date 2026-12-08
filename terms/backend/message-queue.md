@@ -49,7 +49,7 @@ while True:
     embed_and_store(job["doc_id"])
 ```
 
-큐 덕분에 (1) 업로드 응답 시간이 GPU 작업 시간과 무관해지고, (2) 워커가 죽어도 메시지는 큐에 남고, (3) 몰릴 때 워커만 늘리면 된다. 본격적으로는 RabbitMQ·Kafka·SQS, 가볍게는 Redis 나 Postgres 테이블(`SELECT ... FOR UPDATE SKIP LOCKED`)로도 만든다.
+큐 덕분에 (1) 업로드 응답 시간이 GPU 작업 시간과 무관해지고, (2) 워커가 꺼져 있어도 아직 안 꺼낸 메시지는 큐에 남고(위 예시는 꺼낸 뒤 죽으면 그 한 건은 유실 — 확인 응답이 있는 큐가 필요), (3) 몰릴 때 워커만 늘리면 된다. 본격적으로는 RabbitMQ·Kafka·SQS, 가볍게는 Redis 나 Postgres 테이블(`SELECT ... FOR UPDATE SKIP LOCKED`)로도 만든다.
 
 ## 헷갈리기 쉬운 것
 

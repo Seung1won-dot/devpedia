@@ -44,7 +44,7 @@ updated: 2026-10-02
 ```bash
 npm audit --audit-level=high      # package-lock.json 의 모든 의존성을 대조, high 이상이면 종료코드 1
 pip-audit -r requirements.txt     # Python (pip install pip-audit)
-trivy fs .                        # 여러 언어의 lock 파일 + Dockerfile 을 한 번에
+trivy fs .                        # 여러 언어의 lock 파일을 한 번에 (Dockerfile 점검은 trivy config .)
 ```
 
 GitHub Actions 에 넣어 두면 PR 마다 자동으로 돌고, Dependabot 을 켜면 고친 버전으로 올리는 PR 까지 만들어 준다. 결과가 수십 개 떠도 당황하지 말 것 — 테스트에만 쓰는 dev 의존성인지, 취약한 함수를 실제로 호출하는지 보고 우선순위를 매긴다. `npm audit fix --force` 는 메이저 버전을 올려 앱을 깨뜨릴 수 있으니 쓰지 않는다.

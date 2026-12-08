@@ -35,11 +35,11 @@ HTTP 요청 맨 앞에 붙여 **자원에 무엇을 하려는지** 알리는 동
 ## 예시
 
 ```bash
-B=https://<ref>.supabase.co/rest/v1; H="apikey: $ANON"
+B=https://<ref>.supabase.co/rest/v1; H="apikey: $ANON"; J="Content-Type: application/json"
 curl "$B/notes?id=eq.7" -H "$H"                                          # GET    조회
-curl "$B/notes" -H "$H" -d '{"title":"GPU 백업"}'                         # POST   새로 만들기
-curl -X PATCH "$B/notes?id=eq.7" -H "$H" -d '{"title":"수정"}'            # PATCH  일부만 수정
-curl -X PUT   "$B/notes?id=eq.7" -H "$H" -d '{"id":7,"title":"수정","body":""}'   # PUT 통째로 교체
+curl "$B/notes" -H "$H" -H "$J" -d '{"title":"GPU 백업"}'                         # POST   새로 만들기
+curl -X PATCH "$B/notes?id=eq.7" -H "$H" -H "$J" -d '{"title":"수정"}'            # PATCH  일부만 수정
+curl -X PUT   "$B/notes?id=eq.7" -H "$H" -H "$J" -d '{"id":7,"title":"수정","body":""}'   # PUT 통째로 교체
 curl -X DELETE "$B/notes?id=eq.7" -H "$H"                                 # DELETE 삭제
 ```
 

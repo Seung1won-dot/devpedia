@@ -62,7 +62,7 @@ export default function App() {
 }
 ```
 
-`Link` 를 누르면 react-router 가 `history.pushState` 로 주소창만 바꾸고 맞는 `Route` 를 그린다. 서버는 이 일을 전혀 모르기 때문에 그 주소에서 **새로고침**하면 서버가 `/c/frontend/fetch` 라는 파일을 찾다 404 를 낸다 — Caddy/Nginx 라면 모든 경로를 `index.html` 로 넘기는 설정(`try_files`)으로 해결하고, 서버 설정을 못 만지는 GitHub Pages 에서는 Devpedia 처럼 **해시 라우팅**(`#fetch`, `#c/frontend`)을 쓴다. `#` 뒤는 서버로 전송되지 않아 어떤 주소든 `index.html` 하나로 받는다.
+`Link` 를 누르면 react-router 가 `history.pushState` 로 주소창만 바꾸고 맞는 `Route` 를 그린다. 서버는 이 일을 전혀 모르기 때문에 그 주소에서 **새로고침**하면 서버가 `/c/frontend/fetch` 라는 파일을 찾다 404 를 낸다 — Caddy/Nginx 라면 모든 경로를 `index.html` 로 넘기는 설정(`try_files`)으로 해결하고, 서버 설정을 못 만지는 GitHub Pages 에서는 Devpedia 처럼 **해시 라우팅**(`#/t/fetch`, `#/c/frontend`)을 쓴다. `#` 뒤는 서버로 전송되지 않아 어떤 주소든 `index.html` 하나로 받는다.
 
 ## 헷갈리기 쉬운 것
 

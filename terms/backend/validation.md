@@ -56,7 +56,7 @@ def create_vital(v: VitalIn):
     return v
 ```
 
-`{"patient_id": "abc", "heart_rate": 999}` 를 보내면 함수 몸체는 실행조차 안 되고 **422** 와 함께 "patient_id 는 정수여야 함, heart_rate 는 300 이하" 라는 필드별 에러가 돌아온다. pydantic 이 타입 힌트를 읽어 변환·범위 검사·에러 메시지 생성을 다 해 주고, 같은 모델이 OpenAPI 문서에도 그대로 실린다. 프론트(TypeScript)에서는 zod 가 같은 역할을 한다. 원칙은 **경계에서 한 번, 빨리 거절** — 깊숙한 서비스 코드에서 `if not isinstance(...)` 를 흩뿌리지 않는다.
+`{"patient_id": "abc", "heart_rate": 999, "spo2": 98}` 를 보내면 함수 몸체는 실행조차 안 되고 **422** 와 함께 "patient_id 는 정수여야 함, heart_rate 는 300 이하" 라는 필드별 에러가 돌아온다. pydantic 이 타입 힌트를 읽어 변환·범위 검사·에러 메시지 생성을 다 해 주고, 같은 모델이 OpenAPI 문서에도 그대로 실린다. 프론트(TypeScript)에서는 zod 가 같은 역할을 한다. 원칙은 **경계에서 한 번, 빨리 거절** — 깊숙한 서비스 코드에서 `if not isinstance(...)` 를 흩뿌리지 않는다.
 
 ## 헷갈리기 쉬운 것
 

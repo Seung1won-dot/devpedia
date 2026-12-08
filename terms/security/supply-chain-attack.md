@@ -38,7 +38,7 @@ updated: 2026-10-02
 
 ## 예시
 
-`pip install`, `npm install`, `FROM python:3.12`, `uses: actions/checkout@v4` — 이 한 줄 한 줄이 남의 코드를 내 서버에서 돌리겠다는 약속이다. 공격자는 유지보수자 계정을 탈취하거나(2018년 event-stream), 2년간 기여자로 신뢰를 쌓은 뒤 백도어를 넣거나(2024년 xz-utils, CVE-2024-3094), `reqeusts` 처럼 오타 이름의 가짜 패키지를 올려 둔다(타이포스쿼팅) [확인 필요].
+`pip install`, `npm install`, `FROM python:3.12`, `uses: actions/checkout@v4` — 이 한 줄 한 줄이 남의 코드를 내 서버에서 돌리겠다는 약속이다. 공격자는 방치된 패키지의 유지보수 권한을 넘겨받아 악성 의존성을 넣거나(2018년 event-stream), 2년간 기여자로 신뢰를 쌓은 뒤 백도어를 넣거나(2024년 xz-utils, CVE-2024-3094), `reqeusts` 처럼 오타 이름의 가짜 패키지를 올려 둔다(타이포스쿼팅) [확인 필요].
 
 ```bash
 npm ci                                     # package-lock 과 조금이라도 다르면 실패 — 몰래 바뀐 버전을 차단

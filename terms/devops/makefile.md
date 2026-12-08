@@ -43,10 +43,12 @@ CFLAGS = -Wall -O2
 OBJS = main.o util.o
 
 app: $(OBJS)                  # 목표: 의존 파일
-	$(CC) -o $@ $(OBJS)       # $@ = 목표 이름(app)
+# $@ = 목표 이름(app)
+	$(CC) -o $@ $(OBJS)
 
 %.o: %.c util.h               # 패턴 규칙: x.c 와 util.h 로 x.o 를 만든다
-	$(CC) $(CFLAGS) -c $<     # $< = 첫 번째 의존 파일(x.c)
+# $< = 첫 번째 의존 파일(x.c)
+	$(CC) $(CFLAGS) -c $<
 
 .PHONY: clean
 clean:

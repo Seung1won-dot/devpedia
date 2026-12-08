@@ -39,6 +39,8 @@ updated: 2026-10-02
 
 ```yaml
 # prometheus.yml — GPU 서버의 숫자를 15초마다 긁어온다
+global:
+  scrape_interval: 15s
 scrape_configs:
   - job_name: gpu-server
     static_configs:

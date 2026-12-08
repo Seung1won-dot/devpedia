@@ -57,9 +57,9 @@ volumes:
 
 ```bash
 docker volume ls
-docker volume inspect pgdata        # 실제 경로: /var/lib/docker/volumes/pgdata/_data
+docker volume inspect myproj_pgdata # Compose 는 <프로젝트명>_pgdata 로 만든다. 경로: /var/lib/docker/volumes/myproj_pgdata/_data
 # 볼륨 백업: 임시 컨테이너로 tar 로 묶어 호스트에 떨어뜨리기
-docker run --rm -v pgdata:/from -v "$PWD":/to alpine tar czf /to/pgdata.tgz -C /from .
+docker run --rm -v myproj_pgdata:/from -v "$PWD":/to alpine tar czf /to/pgdata.tgz -C /from .
 ```
 
 컨테이너 자체의 쓰기 영역은 컨테이너를 지우고 다시 만들면 사라진다 — `volumes:` 없이 Postgres 를 띄웠다가 데이터가 통째로 날아가는 것이 신입이 가장 자주 겪는 사고다. 내가 편집할 파일(설정·소스·데이터셋 폴더)은 바인드 마운트, 프로그램만 건드리는 데이터(DB·인증서·모델 캐시)는 네임드 볼륨이 기본 선택이다.

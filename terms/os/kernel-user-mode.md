@@ -44,10 +44,9 @@ top -bn1 | grep "%Cpu"
 strace -c python -c "open('/etc/hostname').read()"   # 유저→커널 전환 목록
 ```
 
-```python
-# 유저 모드에서 하드웨어 I/O 포트를 직접 건드리려 하면 CPU 가 거부한다
-import ctypes
-ctypes.CDLL(None).outb(0, 0x80)     # Segmentation fault (특권 명령 → 예외)
+```c
+// 유저 모드에서 특권 명령(hlt: CPU 멈추기)을 실행하려 하면 CPU 가 거부한다 (x86 리눅스)
+int main(void) { __asm__("hlt"); }   // Segmentation fault (특권 명령 → 일반 보호 예외 → SIGSEGV)
 ```
 
 `top` 의 `us` 는 내 코드가 돈 시간, `sy` 는 그 코드가 부탁한 일을 커널이 대신 한 시간이다. 파일 열기·네트워크·메모리 할당 요청은 전부 유저 → 커널 → 유저로 갔다 오며, 이 전환은 CPU 의 **모드 비트**(x86 은 ring 0/3)를 바꾸고 커널 스택으로 갈아타는 비용이 있어 시스템 콜을 남발하면 `sy` 가 치솟는다. Docker 컨테이너는 같은 커널을 쓰면서 유저 모드 프로그램들만 격리한 것이라, 커널 취약점 하나면 컨테이너 경계가 뚫린다. 면접에서는 "유저 모드에서 커널 모드로 전환되는 3가지 경우는?(시스템 콜·인터럽트·예외)" 로 나온다.

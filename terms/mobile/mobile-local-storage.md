@@ -43,7 +43,7 @@ updated: 2026-10-03
 |---|---|---|---|
 | 작은 설정값 | SharedPreferences / DataStore | UserDefaults | 다크 모드, 마지막 탭 |
 | 구조화 데이터 | Room(SQLite) | Core Data / SwiftData / SQLite | 오프라인 측정 기록 |
-| 비밀 | Keystore + EncryptedSharedPreferences | **Keychain** | 리프레시 토큰, 암호화 키 |
+| 비밀 | Keystore 키로 암호화한 DataStore(구 EncryptedSharedPreferences) | **Keychain** | 리프레시 토큰, 암호화 키 |
 
 ```swift
 UserDefaults.standard.set(true, forKey: "darkMode")   // OK: 설정값

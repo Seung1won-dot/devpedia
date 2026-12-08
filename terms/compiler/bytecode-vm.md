@@ -63,4 +63,4 @@ javac Add.java && javap -c Add   # static int add(int a, int b) { return a + b; 
 
 - **가상 머신(VM, infra)**: Proxmox 의 VM 은 컴퓨터 전체를 흉내 내는 시스템 VM, JVM·CPython 은 프로그램 하나를 돌리는 프로세스 VM 이다. 이름만 같다.
 - **JIT**: 바이트코드를 한 줄씩 해석하면 느리니, JVM·V8 은 자주 도는 부분을 실행 중에 기계어로 바꾼다. CPython 은 오랫동안 순수 해석 방식이었다.
-- **"Python 은 컴파일 안 한다"** 는 반만 맞다. 기계어로는 안 하지만 바이트코드로는 매번 컴파일한다.
+- **"Python 은 컴파일 안 한다"** 는 반만 맞다. 기계어로는 안 하지만 바이트코드로는 컴파일하고, 임포트한 모듈은 그 결과를 `.pyc` 로 캐시해 다시 쓴다.
