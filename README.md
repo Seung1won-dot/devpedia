@@ -1,5 +1,7 @@
 # Devpedia — 컴공 전공 로드맵과 용어 사전
 
+[![CI](https://github.com/Seung1won-dot/devpedia/actions/workflows/ci.yml/badge.svg)](https://github.com/Seung1won-dot/devpedia/actions/workflows/ci.yml)
+
 IT 용어를 "한 줄 정의 + 비유 + 예시 + 관련 용어" 카드로 정리해 분야별로 훑어보고 검색하는, 서버 없는 정적 웹 사전(PWA)입니다. 용어 뜻만 찾는 일은 AI가 더 빨리 해 주기 때문에, 컴퓨터공학 1~4학년 과목을 단원 순서로 읽고 퀴즈로 확인하는 전공 로드맵을 중심에 두었습니다.
 
 | 항목 | 내용 |
@@ -13,8 +15,12 @@ IT 용어를 "한 줄 정의 + 비유 + 예시 + 관련 용어" 카드로 정리
 
 <table>
   <tr>
-    <td width="50%" valign="top"><b>홈</b><br><img src="docs/redesign/screenshots/home-1280.png" alt="홈 화면. '모르는 용어를, 10초 안에.' 제목과 검색창, 오늘의 용어, 5개 그룹으로 묶인 24개 분야 타일"></td>
-    <td width="50%" valign="top"><b>분야 페이지</b><br><img src="docs/redesign/screenshots/category-1280.png" alt="네트워크 분야 페이지. 난이도 탭과 태그 필터, ㄱㄴㄷ 빠른 이동이 위에 붙어 있고 아래로 용어 카드가 이어진다"></td>
+    <td width="50%" valign="top"><b>전공 로드맵</b><br><img src="docs/redesign/screenshots/roadmap-1280.png" alt="로드맵 화면. '70 / 629장 읽음' 진도 막대와 1학년 과목 카드, 과목마다 읽은 비율이 표시된다"></td>
+    <td width="50%" valign="top"><b>과목 페이지</b><br><img src="docs/redesign/screenshots/course-1280.png" alt="자료구조 과목 페이지. 왜 배우는지, 읽은 진도, 이어서 읽기와 과목 퀴즈 버튼, 먼저 들으면 좋은 과목, 단원별 카드"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>퀴즈</b><br><img src="docs/redesign/screenshots/quiz-1280.png" alt="자료구조 과목 퀴즈 1번 문제. 한 줄 정의를 읽고 네 용어 중 하나를 고른다"></td>
+    <td valign="top"><b>홈</b><br><img src="docs/redesign/screenshots/home-1280.png" alt="홈 화면. '전공 4년을, 순서대로.' 제목과 검색창, 로드맵 시작 버튼, 아래로 '지금 할 일'"></td>
   </tr>
   <tr>
     <td valign="top"><b>용어 페이지</b><br><img src="docs/redesign/screenshots/term-1280.png" alt="'리버스 프록시' 용어 페이지. 한 줄 정의, 비유, 예시와 오른쪽 목차"></td>
@@ -22,7 +28,7 @@ IT 용어를 "한 줄 정의 + 비유 + 예시 + 관련 용어" 카드로 정리
   </tr>
 </table>
 
-통계·분야 메뉴·다른 화면 크기(375 · 768 · 1920px) 스크린샷은 [`docs/redesign/screenshots/`](docs/redesign/screenshots/)에 있습니다.
+분야 페이지·방학 준비·통계 화면(1280px, 2026-12 촬영)과 2026-10 리디자인 때 찍은 다른 화면 크기(375 · 768 · 1920px) 스크린샷은 [`docs/redesign/screenshots/`](docs/redesign/screenshots/)에 있습니다.
 
 ## 목차
 
